@@ -1,6 +1,6 @@
 site_title = "MyArxiv"
 limit_days = 7
-cache_url = "https://arxiv.zkkk.cn/cache.json"
+cache_url = "https://zkkk123.cn/MyArxiv/cache.json"
 
 [[sources]]
 limit = 150
