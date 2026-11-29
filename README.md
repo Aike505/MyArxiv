@@ -1,6 +1,6 @@
 # MyArxiv · 个人科研论文浏览站
 
-[个人网站](https://zkkk123.cn/MyArxiv/) | [自动更新记录](https://github.com/Aike505/MyArxiv/actions) | [上游模板](https://github.com/MLNLP-World/MyArxiv)
+[个人网站](https://arxiv.zkkk123.cn/) | [自动更新记录](https://github.com/Aike505/MyArxiv/actions) | [上游模板](https://github.com/MLNLP-World/MyArxiv)
 
 基于 arXiv API、ArxivFeed、GitHub Actions 和 GitHub Pages，保留上游阅读界面。无需模型 API、Zotero API 或邮箱密钥。
 
@@ -22,7 +22,7 @@
 2. 构建完成后检查 gh-pages 分支的 index.html 和 cache.json。
 3. 在 Settings → Pages 中选择 Deploy from a branch → gh-pages → / (root)；私有仓库需要符合 GitHub Pages 的计划要求。公开站点请勿存放秘密信息。
 4. 访问个人网站，按日期和学科展开论文；关键词只高亮，不排除其他论文。
-5. 修改 config.toml 管理检索范围、缓存和数量；修改 scripts/config.rhai 管理高亮；修改 .github/workflows/update-feed.yml 管理执行时间。缓存 URL 必须与实际发布路径一致。本项目继承个人主页域名 zkkk123.cn，项目路径为 /MyArxiv/；MyArxiv 自身的 Pages Custom domain 应留空，无需新增 DNS 记录。
+5. 修改 config.toml 管理检索范围、缓存和数量；修改 scripts/config.rhai 管理高亮；修改 .github/workflows/update-feed.yml 管理执行时间。缓存 URL 必须与实际发布路径一致。本项目使用独立子域名 arxiv.zkkk123.cn，华为云 CNAME 指向 aike505.github.io，完全由 GitHub Pages 托管，不经过博客云服务器。Pages 发布分支为 gh-pages；独立域名由 statics/CNAME 和 Actions 保持。缓存直接读取公开 gh-pages 分支中的原始 JSON，避免 HTTPS 证书签发或网站暂时不可访问时影响历史积累。
 
 ```mermaid
 flowchart LR

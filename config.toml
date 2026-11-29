@@ -1,6 +1,6 @@
 site_title = "MyArxiv"
 limit_days = 7
-cache_url = "https://zkkk123.cn/MyArxiv/cache.json"
+cache_url = "https://raw.githubusercontent.com/Aike505/MyArxiv/gh-pages/cache.json"
 
 [[sources]]
 limit = 150
