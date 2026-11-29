@@ -9,19 +9,26 @@ on:
     # Adjust refresh schedule here. By default, it runs once per day.
     # Syntax reference: https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule
     # Recommended tool: https://crontab.guru/
-    - cron: "12 5 * * *"
+    - cron: "30 0 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: myarxiv-update
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Download ArxivFeed
         env:
           GITHUB_PAT: ${{ github.token }}
           REPO: "NotCraft/ArxivFeed"
-          VERSION: "latest"
+          VERSION: "tags/v0.1.4"
           MATCH: "arxivfeed-.+-x86_64-unknown-linux-musl.tar.gz$"
           RENAME: "arxivfeed.tgz"
         shell: bash
@@ -41,8 +48,14 @@ jobs:
           chmod +x arxivfeed
       - name: Build rss
         run: ./arxivfeed
+      - name: Validate generated website
+        run: |
+          test -s target/index.html
+          test -s target/cache.json
+          python3 -m json.tool target/cache.json > /dev/null
+          du -h target/index.html target/cache.json
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./target

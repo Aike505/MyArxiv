@@ -1,16 +1,21 @@
 site_title = "MyArxiv"
 limit_days = 7
-cache_url = "https://mlnlp-world.github.io/MyArxiv/cache.json"
+cache_url = "https://aike505.github.io/MyArxiv/cache.json"
+
+[[sources]]
+limit = 150
+category = "cs.DB"
+title = "Databases"
+
+[[sources]]
+limit = 150
+category = "cs.AI"
+title = "Artificial Intelligence"
 
 [[sources]]
 limit = 150
 category = "cs.CL"
 title = "Computation and Language"
-
-[[sources]]
-limit = 150
-category = "cs.CV"
-title = "Computer Vision and Pattern Recognition"
 
 [[sources]]
 limit = 150
@@ -24,8 +29,18 @@ title = "Machine Learning"
 
 [[sources]]
 limit = 150
-category = "cs.MM"
-title = "Multimedia"
+category = "cs.MA"
+title = "Multiagent Systems"
+
+[[sources]]
+limit = 150
+category = "cs.SE"
+title = "Software Engineering"
+
+[[sources]]
+limit = 150
+category = "cs.HC"
+title = "Human-Computer Interaction"
 
 [scripts]
 highlight_title = "scripts/highlight_title.rhai"

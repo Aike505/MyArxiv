@@ -1,3 +1,41 @@
+# MyArxiv · 个人科研论文浏览站
+
+[个人网站（启用 Pages 后）](https://aike505.github.io/MyArxiv/) | [自动更新记录](https://github.com/Aike505/MyArxiv/actions) | [上游模板](https://github.com/MLNLP-World/MyArxiv)
+
+基于 arXiv API、ArxivFeed、GitHub Actions 和 GitHub Pages，保留上游阅读界面。无需模型 API、Zotero API 或邮箱密钥。
+
+## 个人配置
+
+| 项目 | 当前配置 |
+|---|---|
+| 学科 | cs.DB、cs.AI、cs.CL、cs.IR、cs.LG、cs.MA、cs.SE、cs.HC |
+| 缓存 | 7 天（首次构建不保证回溯全部日期） |
+| 每学科单次上限 | 150 |
+| 自动更新 | 北京时间 08:30（UTC 00:30），实际启动可能延迟 |
+| 标题高亮 | 22 个研究关键词，见 scripts/config.rhai |
+| 作者与会议 | 保留上游规则 |
+| 构建引擎 | ArxivFeed v0.1.4 |
+
+## 使用与维护
+
+1. 在 Actions 页面运行 Update（提交 main 也触发构建）。
+2. 构建完成后检查 gh-pages 分支的 index.html 和 cache.json。
+3. 在 Settings → Pages 中选择 Deploy from a branch → gh-pages → / (root)；私有仓库需要符合 GitHub Pages 的计划要求。公开站点请勿存放秘密信息。
+4. 访问个人网站，按日期和学科展开论文；关键词只高亮，不排除其他论文。
+5. 修改 config.toml 管理检索范围、缓存和数量；修改 scripts/config.rhai 管理高亮；修改 .github/workflows/update-feed.yml 管理执行时间。缓存 URL 必须与实际发布路径一致。
+
+```mermaid
+flowchart LR
+  A[arXiv API] --> B[ArxivFeed]
+  C[config.toml + Rhai] --> B
+  B --> D[HTML + JSON]
+  D --> E[GitHub Pages]
+```
+
+原始模板文档保留如下，感谢上游项目及贡献者。
+
+---
+
 <p align="center">
 <h1 align="center"> <img src="./imgs/icon/ai.png" width="30" />MyArxiv</h1>
 </p>
