@@ -46,6 +46,11 @@ jobs:
               "$(cat asset.url)"
           tar -zxvf arxivfeed.tgz --strip-components 1 $(tar tf arxivfeed.tgz | grep /arxivfeed)
           chmod +x arxivfeed
+      - name: Check custom domain DNS
+        run: |
+          echo "DNS lookup for arxiv.zkkk.cn"
+          dig +time=5 +tries=1 arxiv.zkkk.cn CNAME
+          dig +time=5 +tries=1 arxiv.zkkk.cn A
       - name: Build rss
         run: ./arxivfeed
       - name: Validate generated website
@@ -60,3 +65,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./target
           force_orphan: true
+          cname: arxiv.zkkk.cn
