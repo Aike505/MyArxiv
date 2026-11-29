@@ -1,0 +1,26 @@
+name: Check arXiv custom domain
+on:
+  push:
+    branches:
+      - diagnostics/arxiv-domain
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public and authoritative DNS
+        run: |
+          dig +time=4 +tries=1 zkkk123.cn NS
+          dig +time=4 +tries=1 arxiv.zkkk123.cn CNAME
+          dig +time=4 +tries=1 arxiv.zkkk123.cn A
+          dig +time=4 +tries=1 @8.8.8.8 arxiv.zkkk123.cn CNAME
+          dig +time=4 +tries=1 @1.1.1.1 arxiv.zkkk123.cn CNAME
+          for ns in $(dig +short zkkk123.cn NS); do
+            dig +time=4 +tries=1 @"$ns" arxiv.zkkk123.cn CNAME
+          done
+      - name: Check HTTP and HTTPS
+        run: |
+          curl -IL --max-time 10 http://arxiv.zkkk123.cn/ || true
+          curl -IL --max-time 10 https://arxiv.zkkk123.cn/ || true
