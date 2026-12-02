@@ -223,6 +223,20 @@ def render(cache_path, snapshot, state):
     if 'class="paper-reading"' not in html or 'src="alphaxiv.js"' not in html:
         raise RuntimeError("Expected new reading template was not rendered")
     html = split_categories(html, totals, target)
+    # Embed the verified site-wide CORS policy so a blocked request needs no extra fetch.
+    try:
+        diagnostic = json.loads((target / "alphaxiv-connectivity.json").read_text())
+        policy = diagnostic.get("cors", "unknown")
+        if diagnostic.get("origin") != "https://arxiv.zkkk123.cn" or policy not in ("allowed", "blocked", "unknown"):
+            policy = "unknown"
+        checked = diagnostic.get("checked_at", "")
+        # Accept only ISO UTC timestamps, never inject arbitrary remote text.
+        if not re.fullmatch(r"[0-9T:.+Z-]{20,40}", checked):
+            checked = ""
+        meta = f'<meta name="alphaxiv-cors" content="{policy}" data-checked="{checked}"/>'
+        html = html.replace("</head>", meta + "\n</head>", 1)
+    except (OSError, ValueError, TypeError):
+        pass
     notice = {
         "fresh": "Paper feed updated successfully.",
         "partial": "Some arXiv categories could not be refreshed. Previous papers are retained.",

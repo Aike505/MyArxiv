@@ -9,6 +9,14 @@
     const TTL = 24 * 60 * 60 * 1000;
     const cache = new Map();
     const pending = new Map();
+    // The CI probe records only CORS metadata for one known paper.
+    // A recent confirmed restriction is site-wide, not evidence of a missing overview.
+    function knownCorsBlock() {
+        const marker = document.querySelector('meta[name="alphaxiv-cors"]');
+        if (location.origin !== "https://arxiv.zkkk123.cn" || !marker || marker.content !== "blocked") return false;
+        const age = Date.now() - Date.parse(marker.dataset.checked || "");
+        return Number.isFinite(age) && age >= -300000 && age < 36 * 60 * 60 * 1000;
+    }
     function paperId(value) {
         try {
             const u = new URL(value);
@@ -160,27 +168,39 @@
         async function showOverview() {
             if (busy || loaded) return;
             if (!id) { status.textContent="No valid arXiv ID for this paper."; return; }
-            busy=true; retry.hidden=true; status.textContent="Loading existing overview…";
+            if (knownCorsBlock()) {
+                status.textContent="Cross-origin access blocked (CORS). alphaXiv does not allow MyArxiv to read its API responses. Overview availability for this paper is unknown; open the alphaXiv icon to check.";
+                status.dataset.state="cors-blocked";
+                retry.hidden=true;
+                abstract.hidden=false;
+                return;
+            }
+            busy=true; retry.hidden=true; status.textContent="Checking existing overview…";
+            status.dataset.state="checking";
             panel.setAttribute("aria-busy","true");
             try {
                 const result=await loadOverview(id);
                 const messages={
                     unindexed:"Paper not indexed by alphaXiv yet.",
-                    missing:"No existing AI Overview reported by alphaXiv.",
+                    missing:"No existing AI Overview reported by alphaXiv (status endpoint returned missing/not found).",
                     pending:"Overview is not ready yet. No generation or polling started.",
                     unknown:"alphaXiv returned an unrecognized overview status.",
                     failed:"alphaXiv reports that overview generation failed. No new generation was requested.",
                     available:"AI Overview exists. Open the alphaXiv icon to read it; inline display requires permission."
                 };
+                status.dataset.state=result.kind;
                 if(result.kind==="content"){
                     renderMarkdown(result.markdown,content);
                     loaded=true;status.textContent="Existing overview · Provided by alphaXiv";
                 } else {
                     status.textContent=messages[result.kind];
                     retry.hidden=false;
+                    if(result.kind!=="available") abstract.hidden=false;
                 }
              } catch (error) {
-                status.textContent="Could not check alphaXiv — " + (error instanceof Error ? error.message : "unknown error") + ". Availability is unknown; use the alphaXiv icon.";
+                status.dataset.state="request-error";
+                status.textContent="Could not check alphaXiv — " + (error instanceof Error ? error.message : "unknown error") + ". Overview availability is unknown; use the alphaXiv icon.";
+                abstract.hidden=false;
                 console.warn("MyArxiv alphaXiv check failed:", id, error);
                 retry.hidden=false;
             } finally { busy=false; panel.removeAttribute("aria-busy"); }

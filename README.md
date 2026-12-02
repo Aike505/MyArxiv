@@ -25,6 +25,10 @@
 - 点击 Overview 时发起真实只读元数据及状态 GET，请求各自最多 3 秒；区分缺失、未生成完成、存在、接口异常；不轮询、不生成、不绕过 CORS。缺失状态短暂缓存。完整原位展示须先取得 [alphaXiv 内容展示许可](https://www.alphaxiv.org/terms)，通过 ENABLE_INLINE_CONTENT 开关启用；默认仅查询状态并提供原站入口。REST 路径为第三方 SDK 记录，真实浏览器可用性尚需验证。
 - Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。
 
+## alphaXiv 跨域诊断
+
+每次构建只探测已知论文 Chain-of-Table（2401.04398）的元数据和 Overview 状态接口，保存 HTTP 状态、CORS 允许来源与检测时间到 `alphaxiv-connectivity.json`。构建将经过验证的策略和时间写入首页。若 36 小时内检测确认 MyArxiv 的 Origin 不被允许，点击 Overview 立即显示 CORS 限制及该论文解读状态未知，保留摘要和原站图标，不发送必然失败的跨域请求；若检测未能确认或已过期，则按需尝试原接口。此诊断不是各篇论文的 Overview 可用性索引，不复制解读，不使用 CORS 代理或绕过访问限制。
+
 ## 采集与发布容错
 
 `scripts/build_feed.py` 使用 HTTPS arXiv Atom API，按原配置逐学科采集（间隔及有限重试），验证 XML 与论文记录后合并上一次发布的 cache.json。原 ArxivFeed v0.1.4 仅用于渲染：通过本地临时 HTTP 服务读取已验证缓存，保留 Handlebars 模板和 Rhai 高亮逻辑。
