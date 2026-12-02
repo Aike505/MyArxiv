@@ -49,7 +49,7 @@ jobs:
           chmod +x arxivfeed
       - name: Restore previous published cache
         env:
-          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED }}
+          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED || 'true' }}
         run: |
           mkdir -p previous-overview
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
@@ -71,7 +71,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_overview.py'
       - name: Refresh alphaXiv status snapshot (bounded)
         env:
-          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED }}
+          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED || 'true' }}
+          ALPHAXIV_API_KEY: ${{ secrets.ALPHAXIV_API_KEY }}
         run: python3 scripts/build_overview.py --limit 60
       - name: Validate generated website
         run: |

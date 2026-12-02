@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_overview import classify, select_due, run, now, StopRequests, RequestError, filename
+from build_overview import classify, select_due, run, now, StopRequests, RequestError, filename, Client, NoRedirect
 
 META = {"paper": {"paper_version": {"id": "018d1f40-01e8-779b-bf5f-f5b39adbf91a"}}}
 PID = "2401.04398v2"
@@ -65,6 +65,23 @@ class OverviewTests(unittest.TestCase):
     def test_invalid_metadata_is_error(self):
         with self.assertRaises(RequestError):
             classify(Mock([{}]),PID)
+
+    def test_backfill_after_authorization(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            entries = {PID: {"state":"available", "checked_at":now().isoformat()}}
+            self.assertEqual(select_due([PID,"2412.12345v1"],entries,now(),1,True,Path(tmp)),[PID])
+
+    def test_credential_header_and_no_redirect(self):
+        import json
+        from unittest.mock import MagicMock
+        client = Client(api_key="test-placeholder-not-a-real-key")
+        with patch.object(client.opener, "open") as opened:
+            opened.return_value.__enter__.return_value.read.return_value = json.dumps(META).encode()
+            self.assertEqual(client.get("/legacy/2401.04398"),META)
+            request = opened.call_args.args[0]
+            self.assertEqual(request.full_url,"https://api.alphaxiv.org/papers/v3/legacy/2401.04398")
+            self.assertEqual(request.get_header("Authorization"),"Bearer test-placeholder-not-a-real-key")
+        self.assertIsNone(NoRedirect().redirect_request(None,None,302,"",{}, "https://example.org/"))
 
     def test_filename(self):
         self.assertEqual(filename("hep-th/9901001v2"),"hep-th_9901001v2.json")

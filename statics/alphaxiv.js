@@ -26,7 +26,7 @@
         const entry=Object.prototype.hasOwnProperty.call(index.papers,id)?index.papers[id]:null;
         if(!entry)return {kind:"unchecked",builtAt:index.built_at};
         if(!states.has(entry.state))return {kind:"unknown",checkedAt:entry.checked_at};
-        const result={kind:entry.state,checkedAt:entry.checked_at,lastError:entry.last_error,error:entry.error,contentError:entry.content_error};
+        const result={kind:entry.state,checkedAt:entry.checked_at,lastError:entry.last_error,error:entry.error,contentError:entry.content_error,publicationEnabled:index.content_publication_enabled===true};
         if(entry.state!=="available" || !entry.content_file || index.content_publication_enabled!==true)return result;
         const expected="content/"+id.replace("/","_")+".json";
         if(entry.content_file!==expected)return {...result,contentError:"invalid content file"};
@@ -154,6 +154,7 @@
                 if(checked && Number.isFinite(Date.parse(checked)))status.textContent+=" Last snapshot: "+new Date(checked).toLocaleString()+".";
                 if(result.lastError)status.textContent+=" Latest refresh failed; showing last known status.";
                 if(result.contentError)status.textContent+=" Inline content unavailable.";
+                else if(result.kind==="available")status.textContent+=result.publicationEnabled?" Inline content has not been cached yet.":" Inline content publication is not active.";
                 if(result.error)status.textContent+=" ("+result.error+")";
              } catch (error) {
                 status.dataset.state="request-error";

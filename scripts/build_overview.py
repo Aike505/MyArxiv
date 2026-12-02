@@ -61,12 +61,20 @@ class RequestError(Exception):
     pass
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never forward an API credential to a redirect target."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class Client:
-    def __init__(self, seconds=120, interval=0.5):
+    def __init__(self, seconds=120, interval=0.5, api_key=""):
         self.deadline = time.monotonic() + seconds
         self.interval = interval
         self.last = 0
         self.requests = 0
+        self.api_key = api_key.strip()
+        self.opener = urllib.request.build_opener(NoRedirect())
 
     def get(self, path):
         delay = max(0, self.last + self.interval - time.monotonic())
@@ -76,22 +84,30 @@ class Client:
             time.sleep(delay)
         self.last = time.monotonic()
         self.requests += 1
-        request = urllib.request.Request(API + path, headers={
-            "Accept": "application/json",
-            "User-Agent": "MyArxiv (https://github.com/Aike505/MyArxiv)"})
+        if not path.startswith("/") or path.startswith("//"):
+            raise RequestError("invalid_api_path")
+        headers = {"Accept": "application/json",
+                   "User-Agent": "MyArxiv (https://github.com/Aike505/MyArxiv)"}
+        # Only the fixed alphaXiv HTTPS host receives this credential.
+        # No redirects, no credential logging, no credential in public JSON.
+        if self.api_key:
+            headers["Authorization"] = "Bearer " + self.api_key
+        request = urllib.request.Request(API + path, headers=headers)
         try:
-            with urllib.request.urlopen(request, timeout=min(5, max(1, self.deadline-time.monotonic()))) as response:
+            with self.opener.open(request, timeout=min(5, max(1, self.deadline-time.monotonic()))) as response:
                 raw = response.read(2_000_001)
                 if len(raw) > 2_000_000:
                     raise RequestError("response_too_large")
                 data = json.loads(raw)
                 if not isinstance(data, dict):
                     raise RequestError("unexpected_json")
+                if self.api_key and self.api_key in json.dumps(data, ensure_ascii=False):
+                    raise RequestError("credential_in_response")
                 return data
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return None
-            if exc.code in (401, 403, 429):
+            if exc.code in (301, 302, 303, 307, 308, 401, 403, 429):
                 raise StopRequests(f"HTTP {exc.code}; stop without retry") from exc
             raise RequestError(f"http_{exc.code}") from exc
         except (TimeoutError, OSError, ValueError) as exc:
@@ -174,7 +190,7 @@ def valid_content(data, pid, entry):
 
 
 def select_due(ids, entries, clock, limit, publish_content, content_dir):
-    new, refresh = [], []
+    new, refresh, missing_content = [], [], []
     for pid in ids:
         entry = entries.get(pid)
         if not entry:
@@ -184,13 +200,19 @@ def select_due(ids, entries, clock, limit, publish_content, content_dir):
         if not re.search(r"v\d+$", pid):
             ttl = min(ttl, 12*3600)
         if publish_content and entry["state"] == "available" and not (content_dir / filename(pid)).is_file():
-            ttl = min(ttl, 2*3600)
+            # Backfill immediately on first activation; after a failed content
+            # request wait two hours rather than repeating it every build.
+            if not entry.get("content_error") or age(entry, clock) >= 2*3600:
+                missing_content.append(pid)
+            continue
         if age(entry, clock) >= ttl:
             refresh.append(pid)
-    reserved = min(len(refresh), max(1, limit//4)) if limit else 0
-    first = new[:limit-reserved]
-    second = refresh[:limit-len(first)]
-    return first + second + new[len(first):len(first)+max(0, limit-len(first)-len(second))]
+    first = missing_content[:limit]
+    remaining = limit - len(first)
+    reserved = min(len(refresh), max(1, remaining//4)) if remaining else 0
+    second = new[:remaining-reserved]
+    third = refresh[:remaining-len(second)]
+    return first + second + third + new[len(second):len(second)+max(0, remaining-len(second)-len(third))]
 
 
 def run(snapshot, previous, previous_content, target, client, limit, publish_content):
@@ -258,19 +280,56 @@ def main():
     parser.add_argument("--previous-content", type=Path, default=Path("previous-overview/content"))
     parser.add_argument("--limit", type=int, default=60)
     args = parser.parse_args()
-    # Explicit authorization must exist independently of this setting.
-    enabled = os.environ.get("ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED", "").lower() == "true"
+    # Operator confirmed authorization; repository variable remains a kill switch.
+    authorized = os.environ.get("ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED", "").lower() == "true"
+    api_key = os.environ.get("ALPHAXIV_API_KEY", "").strip()
+    enabled = authorized and bool(api_key)
+    client = Client(api_key=api_key)
+    limit = max(0, min(100, args.limit))
+    probe = {"key_configured": bool(api_key), "publication_authorized": authorized,
+             "result": "not_run"}
+    if authorized and not api_key:
+        print("::warning::ALPHAXIV_API_KEY is not configured; publishing status only.", flush=True)
+        probe["result"] = "key_missing"
+    elif enabled:
+        # Known positive control: download in memory only, never add this old
+        # paper to the feed or publish its body unless it is a normal candidate.
+        # HTTP success establishes endpoint compatibility, not that anonymous
+        # access is impossible or that the server enforced the Bearer token.
+        try:
+            entry, content = classify(client, "2401.04398v2", True)
+            probe["state"] = entry["state"]
+            probe["result"] = "overview_download_ok" if content else "overview_not_returned"
+            if content is None:
+                enabled = False
+                print("::warning::Known-paper content probe did not return Markdown; publishing status only.", flush=True)
+            else:
+                print("Known-paper Overview download succeeded (no body or token logged).", flush=True)
+        except StopRequests as exc:
+            probe["result"] = "access_or_rate_limited"
+            enabled = False
+            limit = 0
+            print("::warning::alphaXiv stopped the request; no retry or anonymous fallback.", flush=True)
+        except RequestError as exc:
+            probe["result"] = "request_failed"
+            enabled = False
+            limit = 0
+            print("::warning::Known-paper probe failed; keeping previous status snapshot.", flush=True)
     snapshot = validate_cache(read_json(ROOT/"target/cache.json", {}))
     if not snapshot:
         raise RuntimeError("No valid paper snapshot")
     summary = run(snapshot, read_json(args.previous, {}), args.previous_content,
-                  ROOT/"target/overview", Client(), max(0,min(100,args.limit)), enabled)
+                  ROOT/"target/overview", client, limit, enabled)
+    summary["credential_probe"] = probe
+    write_json(ROOT/"target/overview/status.json", summary)
+    print("Credential probe:", json.dumps(probe), flush=True)
     step = os.environ.get("GITHUB_STEP_SUMMARY")
     if step:
         with open(step,"a",encoding="utf-8") as f:
             f.write("\n### alphaXiv availability snapshot\n")
             f.write(f"Candidates: {summary['candidates']} · requests: {summary['requests']} · content files: {summary['content_files']}\n\n")
             f.write(str(summary["counts"]) + "\n")
+            f.write("Credential probe: " + str(probe) + "\n")
 
 
 if __name__ == "__main__":
