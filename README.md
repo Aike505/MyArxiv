@@ -18,12 +18,11 @@
 
 ## 渐进式论文初读
 
-展开论文后显示原始英文摘要、arXiv 和 alphaXiv 两个来源链接；通过 Abstract / AI Overview 切换阅读深度。保留现有 ArxivFeed、GitHub Pages、关键词高亮、更新计划和域名。批量展开快捷键改为 Alt+T，Tab 保留正常键盘导航。
+展开论文后显示原始英文摘要、arXiv、原始 PDF、alphaXiv 三个来源图标；通过 Abstract / AI Overview 切换阅读深度。保留现有 ArxivFeed、GitHub Pages、关键词高亮、更新计划和域名。Alt+T 仅批量展开/折叠类别，Tab 保留正常键盘导航。
 
-- 默认展示原始摘要，页面加载、展开论文及切换学科不会请求 alphaXiv。
+- 每日期/学科最多展示 66 篇，按现有研究关键词的标题及摘要匹配得分筛选（核心词权重更高，时间与 ID 打破平局），显示展示数/缓存内去重总数，不修改原始采集上限。类别片段按展开加载，论文正文按展开实例化，KaTeX 按需加载。页面加载、展开论文及切换学科不会请求 alphaXiv。
 - `statics/alphaxiv.js` 提供可选的只读 HTTP 适配器：先 GET `/papers/v3/legacy/{arxiv_id}` 解析 `paper.paper_version.id`，再 GET `/papers/v3/{version_id}/overview/en` 读取 `overview` Markdown。接口路径和字段依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是已确认的官方 REST 合约。
-- 由于 [alphaXiv 服务条款](https://www.alphaxiv.org/terms) 对复制及嵌入内容有限制，且实际 CORS 与返回格式尚未验证，远程 Overview 默认关闭；获得授权并验证浏览器请求后才能将 `ENABLE_REMOTE_OVERVIEW` 改为 true。关闭时可使用 alphaXiv 来源链接阅读。不使用爬虫、代理、MCP、API 密钥或模型。
-- 启用后只在读者首次选中 Overview 时请求，合并重复请求，成功结果缓存于当前页面内存（最多 100 篇，24 小时有效）；图片懒加载。404 保留摘要，不触发生成。接口错误可重试。
+- 点击 Overview 时发起真实只读元数据及状态 GET，请求各自最多 3 秒；区分缺失、未生成完成、存在、接口异常；不轮询、不生成、不绕过 CORS。缺失状态短暂缓存。完整原位展示须先取得 [alphaXiv 内容展示许可](https://www.alphaxiv.org/terms)，通过 ENABLE_INLINE_CONTENT 开关启用；默认仅查询状态并提供原站入口。REST 路径为第三方 SDK 记录，真实浏览器可用性尚需验证。
 - Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。
 
 ## 采集与发布容错

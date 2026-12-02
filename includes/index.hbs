@@ -10,37 +10,6 @@
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico"/>
     <link href="index.css" rel="stylesheet"/>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"
-          integrity="sha384-R4558gYOUz8mP9YWpZJjofhk+zx0AS11p36HnD2ZKj/6JR5z27gSSULCNHIRReVs" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css"
-          integrity="sha384-R4558gYOUz8mP9YWpZJjofhk+zx0AS11p36HnD2ZKj/6JR5z27gSSULCNHIRReVs" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"
-            integrity="sha384-z1fJDqw8ZApjGO3/unPWUPsIymfsJmyrDVWC8Tv/a1HeOtGmkwNd/7xUS0Xcnvsx"
-            crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/contrib/auto-render.min.js"
-            integrity="sha384-+XBljXPPiv+OzfbB3cVmLHf4hdUFHlWNZN5spNQ7rmHTXpd7WvJum6fIACpNNfIR"
-            crossorigin="anonymous"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            renderMathInElement(document.body, {
-                // customised options
-                // • auto-render specific keys, e.g.:
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true},
-                    {left: "\\begin{equation}", right: "\\end{equation}", display: true},
-                    {left: "\\begin{align}", right: "\\end{align}", display: true},
-                    {left: "\\begin{alignat}", right: "\\end{alignat}", display: true},
-                    {left: "\\begin{gather}", right: "\\end{gather}", display: true},
-                    {left: "\\begin{CD}", right: "\\end{CD}", display: true},
-                ],
-                // • rendering keys, e.g.:
-                throwOnError: false
-            });
-        });
-    </script>
 </head>
 
 <body>
@@ -67,16 +36,17 @@
 </section>
 
 {{#each days}}
-    <section class="day-container">
+    <section class="day-container" data-day="{{datetime}}">
         <div class="date">
             <time datetime="{{datetime}}">{{time_format datetime "%F"}}</time>
         </div>
         {{#each subjects}}
             <article>
-                <details>
+                <details class="feed-category" data-subject="{{subject}}">
                     <Summary>
                         {{ subject }} <span class="chip" style="font-size: 60%">{{len papers}}</span>
                     </Summary>
+                    <!-- myarxiv:category-start -->
                     <div class="details-content">
                         {{#each papers}}
                             <article>
@@ -84,10 +54,12 @@
                                     <summary class="article-expander-title">
                                         {{#if (ne updated published)}}♻{{/if}} {{highlight_title title authors}} {{highlight_conference comment}}
                                     </summary>
+                                    <template class="paper-body-template">
                                     <div class="article-authors">
                                         <span class="paper-source-links">
-                                            <a class="arxiv-source" href="{{id}}" target="_blank" rel="noopener noreferrer">arXiv</a>
-                                            <a class="alphaxiv-source" hidden target="_blank" rel="noopener noreferrer">alphaXiv</a>
+                                            <a class="paper-icon-link arxiv-source" href="{{id}}" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="{{pdf_url}}" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
                                         </span>
                                         {{highlight_author authors}}
                                     </div>
@@ -111,10 +83,12 @@
                                             <span class="chip">comment</span>: <span>{{comment}}</span>
                                         </div>
                                     {{/if}}
+                                    </template>
                                 </details>
                             </article>
                         {{/each}}
                     </div>
+                    <!-- myarxiv:category-end -->
                 </details>
             </article>
         {{/each}}
@@ -136,6 +110,6 @@
         </time>
     </div>
 </footer>
-<script src="index.js"></script>
-<script src="alphaxiv.js"></script>
+<script defer src="index.js"></script>
+<script defer src="alphaxiv.js"></script>
 </html>

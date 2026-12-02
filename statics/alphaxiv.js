@@ -3,7 +3,7 @@
  * endpoints are confirmed to allow this site's origin. */
 (function () {
     "use strict";
-    const ENABLE_REMOTE_OVERVIEW = false;
+    const ENABLE_INLINE_CONTENT = false; // Set true only with alphaXiv display permission.
     const API = "https://api.alphaxiv.org/papers/v3";
     const LANG = "en";
     const TTL = 24 * 60 * 60 * 1000;
@@ -25,7 +25,7 @@
     }
     async function getJSON(path) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 15000);
+        const timer = setTimeout(() => controller.abort(), 3000);
         try {
             const response = await fetch(API + path, {method:"GET", credentials:"omit", signal:controller.signal});
             if (response.status === 404) return null;
@@ -36,21 +36,36 @@
     function loadOverview(id) {
         const key = id + ":" + LANG;
         const saved = cache.get(key);
-        if (saved && Date.now() - saved.time < TTL) return Promise.resolve(saved.value);
+        if (saved && Date.now() - saved.time < (saved.value.kind==="missing"?120000:TTL)) return Promise.resolve(saved.value);
         if (pending.has(key)) return pending.get(key);
         const task = (async () => {
             const meta = await getJSON("/legacy/" + id.split("/").map(encodeURIComponent).join("/"));
-            if (!meta) return null;
-            const data = await getJSON("/" + versionId(meta) + "/overview/" + LANG);
-            if (!data) return null;
-            if (typeof data.overview !== "string") throw new Error("Unsupported overview format");
-            const markdown = data.overview.trim();
-            if (!markdown) return null;
-            if (markdown.length > 500000) throw new Error("Overview exceeds size limit");
-            if (cache.size >= 100) cache.delete(cache.keys().next().value);
-            cache.set(key, {time:Date.now(),value:markdown});
-            return markdown;
-        })().finally(() => pending.delete(key));
+            if (!meta) return {kind:"unindexed"};
+            const version = versionId(meta);
+            // Check availability, never request generation or poll.
+            const data = await getJSON("/" + version + "/overview/status");
+            let result;
+            if (!data) result={kind:"missing"};
+            else {
+                const state=String(data.state||"").toLowerCase();
+                if (["complete","completed","success","succeeded","ready","finished"].includes(state)) {
+                    if (!ENABLE_INLINE_CONTENT) result={kind:"available"};
+                    else {
+                        const payload=await getJSON("/"+version+"/overview/"+LANG);
+                        if(!payload) result={kind:"missing"};
+                        else if(typeof payload.overview!=="string")throw Error("Unsupported overview format");
+                        else if(!payload.overview.trim())result={kind:"missing"};
+                        else if(payload.overview.length>500000)throw Error("Overview exceeds size limit");
+                        else result={kind:"content",markdown:payload.overview.trim()};
+                    }
+                } else if (["pending","queued","processing","running","generating","in_progress","in-progress","requested"].includes(state)) result={kind:"pending"};
+                else if (["failed","error","cancelled","not_found","missing","not_started"].includes(state)) result={kind:"missing"};
+                else result={kind:"unknown"};
+            }
+            if(cache.size>=100)cache.delete(cache.keys().next().value);
+            if(["missing","available","content"].includes(result.kind)) cache.set(key,{time:Date.now(),value:result});
+            return result;
+        })().finally(()=>pending.delete(key));
         pending.set(key,task);
         return task;
     }
@@ -118,11 +133,11 @@
             }
         }
         target.replaceChildren(frag);
-        if (typeof window.renderMathInElement === "function") {
-            window.renderMathInElement(target,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false,trust:false});
-        }
+        if (window.myarxivMath) window.myarxivMath(target);
     }
     function init(reading) {
+        if (reading.dataset.initialized) return;
+        reading.dataset.initialized="1";
         const id = paperId(reading.dataset.arxiv);
         const source = reading.closest(".article-expander")?.querySelector(".alphaxiv-source");
         if (id && source) { source.href="https://www.alphaxiv.org/abs/"+id; source.hidden=false; }
@@ -136,22 +151,26 @@
         async function showOverview() {
             if (busy || loaded) return;
             if (!id) { status.textContent="No valid arXiv ID for this paper."; return; }
-            if (!ENABLE_REMOTE_OVERVIEW) {
-                status.textContent="Inline Overview is pending alphaXiv API/display authorization. Use the alphaXiv link above to read the existing overview.";
-                return;
-            }
             busy=true; retry.hidden=true; status.textContent="Loading existing overview…";
             panel.setAttribute("aria-busy","true");
             try {
-                const markdown=await loadOverview(id);
-                if (!markdown) {
-                    status.textContent="No existing English overview is available. No new overview was generated.";
-                    retry.hidden=false; return;
+                const result=await loadOverview(id);
+                const messages={
+                    unindexed:"Paper not indexed by alphaXiv yet.",
+                    missing:"No existing AI Overview reported by alphaXiv.",
+                    pending:"Overview is not ready yet. No generation or polling started.",
+                    unknown:"alphaXiv returned an unrecognized overview status.",
+                    available:"AI Overview exists. Open the alphaXiv icon to read it; inline display requires permission."
+                };
+                if(result.kind==="content"){
+                    renderMarkdown(result.markdown,content);
+                    loaded=true;status.textContent="Existing overview · Provided by alphaXiv";
+                } else {
+                    status.textContent=messages[result.kind];
+                    retry.hidden=false;
                 }
-                renderMarkdown(markdown,content);
-                loaded=true; status.textContent="Existing overview · Provided by alphaXiv";
             } catch (_) {
-                status.textContent="Overview unavailable (network, API or cross-origin restriction). The original abstract and alphaXiv link remain available.";
+                status.textContent="Could not check alphaXiv (timeout, network, API or CORS). Availability is unknown; use the alphaXiv icon.";
                 retry.hidden=false;
             } finally { busy=false; panel.removeAttribute("aria-busy"); }
         }
@@ -164,5 +183,5 @@
         tabs.forEach(t=>t.addEventListener("click",()=>select(t.dataset.reading)));
         retry.addEventListener("click",showOverview);
     }
-    document.querySelectorAll(".paper-reading").forEach(init);
+    window.myarxivInitPaper=init;
 })();

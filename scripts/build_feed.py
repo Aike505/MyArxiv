@@ -7,6 +7,7 @@ snapshot after a fetch failure. No dependency beyond Python 3.11 and ArxivFeed.
 import argparse
 import datetime as dt
 import functools
+import hashlib
 import http.server
 import json
 import os
@@ -131,7 +132,63 @@ def merge(cache, results, cutoff, prune):
             for date, subjects in merged.items()}
 
 
+DISPLAY_LIMIT = 66
+
+
+def ranked_snapshot(snapshot):
+    config = (ROOT / "scripts/config.rhai").read_text()
+    keywords = re.findall(r'"([^"]+)"', config.split("let titles = [", 1)[1].split("];", 1)[0])
+    if not keywords:
+        raise RuntimeError("Missing relevance keywords")
+    patterns = [(re.compile(r"(?<!\w)" + re.escape(k) + r"(?!\w)", re.I),
+                 1 if k.lower() in {"benchmark", "dataset", "survey", "planning", "workflow"} else 3)
+                for k in keywords]
+    def score(p):
+        return sum(weight * (5 * bool(rx.search(p["title"])) + bool(rx.search(p["summary"])))
+                   for rx, weight in patterns)
+    selected = {}
+    totals = {}
+    for date, subjects in snapshot.items():
+        for subject, papers in subjects.items():
+            # Distinct arXiv versions in each date/category; preserve cache separately.
+            unique = {paper_key(p): p for p in papers}
+            ranked = sorted(unique.values(), key=lambda p: (score(p), timestamp(p["updated"]), p["id"]), reverse=True)
+            selected.setdefault(date, {})[subject] = ranked[:DISPLAY_LIMIT]
+            totals[(timestamp(date).date().isoformat(), subject)] = len(ranked)
+    return selected, totals
+
+
+def split_categories(html, totals, target):
+    """Move rendered category content into content-addressed same-origin fragments."""
+    folder = target / "categories"
+    folder.mkdir(exist_ok=True)
+    parts = html.split('<section class="day-container" data-day="')
+    pattern = re.compile(r'(<details class="feed-category" data-subject="([^"]+)">.*?<span class="chip" style="font-size: 60%">)(\d+)(</span>.*?<!-- myarxiv:category-start -->)\s*<div class="details-content">(.*?)</div>\s*<!-- myarxiv:category-end -->', re.S)
+    seen = 0
+    for i in range(1, len(parts)):
+        day = parts[i].split('"', 1)[0][:10]
+        def replace(m):
+            nonlocal seen
+            shown = int(m[3])
+            total = totals[(day, m[2])]
+            if shown != min(DISPLAY_LIMIT, total):
+                raise RuntimeError("Unexpected display count")
+            body = m[5].strip()
+            digest = hashlib.sha256(body.encode()).hexdigest()[:24]
+            name = digest + ".html"
+            (folder / name).write_text(body)
+            seen += 1
+            return m[1] + f"{shown}/{total}" + m[4] + f'<div class="details-content category-content" data-src="categories/{name}"></div><!-- myarxiv:category-end -->'
+        parts[i] = pattern.sub(replace, parts[i])
+    if seen != len(totals):
+        raise RuntimeError(f"Category split mismatch: {seen}/{len(totals)}")
+    return '<section class="day-container" data-day="'.join(parts)
+
+
 def render(cache_path, snapshot, state):
+    selected, totals = ranked_snapshot(snapshot)
+    display_path = cache_path.parent / "display-cache.json"
+    display_path.write_text(json.dumps(selected, ensure_ascii=False))
     original = (ROOT / "config.toml").read_bytes()
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *_):
@@ -144,7 +201,7 @@ def render(cache_path, snapshot, state):
         # from loopback and renders the original Handlebars and Rhai helpers.
         config = original.decode()
         config = re.sub(r"(?m)^limit_days\s*=.*$", "limit_days = 36500", config)
-        config = re.sub(r"(?m)^cache_url\s*=.*$", f'cache_url = "http://127.0.0.1:{server.server_port}/{cache_path.name}"', config)
+        config = re.sub(r"(?m)^cache_url\s*=.*$", f'cache_url = "http://127.0.0.1:{server.server_port}/{display_path.name}"', config)
         config = re.sub(r"(?ms)^\[\[sources\]\]\s*\n.*?(?=^\[|\Z)", "", config)
         config = "sources = []\n" + config
         try:
@@ -156,7 +213,7 @@ def render(cache_path, snapshot, state):
             thread.join()
     target = ROOT / "target"
     rendered_cache = validate_cache(json.loads((target / "cache.json").read_text()))
-    if count(rendered_cache) != count(snapshot) or not count(rendered_cache):
+    if count(rendered_cache) != count(selected) or not count(rendered_cache):
         raise RuntimeError("Renderer dropped papers; refusing to deploy")
     # Preserve the authoritative snapshot exactly, including old dates on failure.
     (target / "cache.json").write_bytes(cache_path.read_bytes())
@@ -164,6 +221,7 @@ def render(cache_path, snapshot, state):
     html = index.read_text()
     if 'class="paper-reading"' not in html or 'src="alphaxiv.js"' not in html:
         raise RuntimeError("Expected new reading template was not rendered")
+    html = split_categories(html, totals, target)
     notice = {
         "fresh": "Paper feed updated successfully.",
         "partial": "Some arXiv categories could not be refreshed. Previous papers are retained.",
@@ -176,7 +234,7 @@ def render(cache_path, snapshot, state):
         raise RuntimeError("Unexpected page layout")
     index.write_text(html.replace(marker, marker + "\n" + banner, 1))
     (target / "feed-status.json").write_text(json.dumps({"state":state,"latest_paper_date":latest,
-        "paper_entries":count(snapshot),"built_at":dt.datetime.now(UTC).isoformat()}))
+        "paper_entries":count(snapshot),"displayed_entries":count(selected),"built_at":dt.datetime.now(UTC).isoformat()}))
 
 
 def main():

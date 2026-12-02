@@ -372,3 +372,10 @@ footer {
 .overview-content pre,.overview-content .katex-display { overflow-x:auto; }
 .overview-retry { border:1px solid var(--nord09); border-radius:4px; }
 .paper-reading [hidden],.paper-source-links [hidden] { display:none !important; }
+
+/* Compact icon sources and lazy categories */
+.paper-source-links { align-items:center; gap:.75rem; }
+.paper-source-links .paper-icon-link { display:inline-flex; align-items:center; justify-content:center; font-size:1.9rem; text-decoration:none; line-height:1; padding:.2rem; }
+.paper-icon-link:focus-visible { outline:2px solid var(--nord09); outline-offset:2px; }
+.category-content:empty { padding:0; }
+.category-retry { color:inherit; background:transparent; border:1px solid var(--nord09); border-radius:4px; padding:.6rem 1rem; cursor:pointer; }

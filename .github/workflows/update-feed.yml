@@ -64,7 +64,9 @@ jobs:
           test -s target/cache.json
           test -s target/alphaxiv.js
           test -s target/feed-status.json
-          grep -q 'class="paper-reading"' target/index.html
+          test -d target/categories
+          grep -q 'class="feed-category"' target/index.html
+          grep -rq 'class="paper-reading"' target/categories
           python3 -m json.tool target/cache.json > /dev/null
           du -h target/index.html target/cache.json
       - name: Deploy to GitHub Pages
