@@ -2,6 +2,18 @@ name: Update
 
 on:
   workflow_dispatch:
+    inputs:
+      priority_paper:
+        description: "Optional arXiv ID(s), e.g. 2611.31460 (force status refresh)"
+        type: string
+        default: ""
+      overview_scope:
+        description: "Refresh all due papers or only the supplied IDs"
+        type: choice
+        options:
+          - all_due
+          - priority_only
+        default: all_due
   push:
     branches:
       - main
@@ -22,6 +34,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
 
     steps:
       - uses: actions/checkout@v4
@@ -66,14 +79,28 @@ jobs:
             echo "No prior Pages branch; first publication requires a successful feed."
           fi
       - name: Build feed and render (HTTPS with cache fallback)
-        run: python3 scripts/build_feed.py --previous previous-cache.json
+        env:
+          OVERVIEW_SCOPE: ${{ inputs.overview_scope }}
+        run: |
+          args=(--previous previous-cache.json)
+          if [ "$OVERVIEW_SCOPE" = "priority_only" ] && [ -s previous-cache.json ]; then
+            args+=(--cache-only)
+          fi
+          python3 scripts/build_feed.py "${args[@]}"
       - name: Test overview status collector
         run: python3 -m unittest discover -s tests -p 'test_overview.py'
       - name: Refresh alphaXiv status snapshot (bounded)
         env:
           ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED || 'true' }}
           ALPHAXIV_API_KEY: ${{ secrets.ALPHAXIV_API_KEY }}
-        run: python3 scripts/build_overview.py --limit 60
+          PRIORITY_PAPER: ${{ inputs.priority_paper || (github.event_name == 'push' && '2611.31460') || '' }}
+          OVERVIEW_SCOPE: ${{ inputs.overview_scope }}
+        run: |
+          args=(--seconds 1800 --priority "$PRIORITY_PAPER")
+          if [ "$OVERVIEW_SCOPE" = "priority_only" ]; then
+            args+=(--priority-only --seconds 120)
+          fi
+          python3 scripts/build_overview.py "${args[@]}"
       - name: Validate generated website
         run: |
           test -s target/index.html

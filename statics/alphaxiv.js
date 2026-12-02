@@ -24,7 +24,7 @@
     async function loadOverview(id) {
         const index=await statusIndex();
         const entry=Object.prototype.hasOwnProperty.call(index.papers,id)?index.papers[id]:null;
-        if(!entry)return {kind:"unchecked",builtAt:index.built_at};
+        if(!entry)return {kind:"unchecked",builtAt:index.built_at, coverage:index.counts, candidates:index.candidates, scope:index.scope, stopReason:index.stop_reason};
         if(!states.has(entry.state))return {kind:"unknown",checkedAt:entry.checked_at};
         const result={kind:entry.state,checkedAt:entry.checked_at,lastError:entry.last_error,error:entry.error,contentError:entry.content_error,publicationEnabled:index.content_publication_enabled===true};
         if(entry.state!=="available" || !entry.content_file || index.content_publication_enabled!==true)return result;
@@ -132,7 +132,7 @@
             try {
                 const result=await loadOverview(id);
                 const messages={
-                    unchecked:"Not checked yet. This paper is queued for a future scheduled status refresh.",
+                    unchecked:"Not checked yet. This paper has no saved status; open alphaXiv or request a priority refresh in GitHub Actions.",
                     unindexed:"Paper was not indexed by alphaXiv at the last check.",
                     missing:"No existing AI Overview at the last check.",
                     pending:"Overview was not ready at the last check. No generation was requested.",
@@ -152,6 +152,10 @@
                 }
                 const checked=result.checkedAt||result.builtAt;
                 if(checked && Number.isFinite(Date.parse(checked)))status.textContent+=" Last snapshot: "+new Date(checked).toLocaleString()+".";
+                if(result.kind==="unchecked" && Number.isInteger(result.candidates) && Number.isInteger(result.coverage?.unchecked)) {
+                    status.textContent+=" Coverage: "+(result.candidates-result.coverage.unchecked)+"/"+result.candidates+".";
+                    if(result.stopReason)status.textContent+=" Last scan stopped: "+result.stopReason+".";
+                }
                 if(result.lastError)status.textContent+=" Latest refresh failed; showing last known status.";
                 if(result.contentError)status.textContent+=" Inline content unavailable.";
                 else if(result.kind==="available")status.textContent+=result.publicationEnabled?" Inline content has not been cached yet.":" Inline content publication is not active.";

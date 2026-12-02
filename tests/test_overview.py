@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_overview import classify, select_due, run, now, StopRequests, RequestError, filename, Client, NoRedirect
+from build_overview import classify, select_due, run, now, StopRequests, RequestError, filename, Client, NoRedirect, prioritize
 
 META = {"paper": {"paper_version": {"id": "018d1f40-01e8-779b-bf5f-f5b39adbf91a"}}}
 PID = "2401.04398v2"
@@ -82,6 +82,31 @@ class OverviewTests(unittest.TestCase):
             self.assertEqual(request.full_url,"https://api.alphaxiv.org/papers/v3/legacy/2401.04398")
             self.assertEqual(request.get_header("Authorization"),"Bearer test-placeholder-not-a-real-key")
         self.assertIsNone(NoRedirect().redirect_request(None,None,302,"",{}, "https://example.org/"))
+
+    def test_priority_forces_refresh_even_if_cached(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("build_overview.candidates", return_value=["2412.12345v1", PID]):
+            root = Path(tmp)
+            old = {"papers": {PID: {"state": "missing", "checked_at": now().isoformat()}}}
+            result = run({}, old, root/"old", root/"new", Mock([META, {"state":"done"}, {"overview":"# Test"}]), 2, True,
+                         priority=["2401.04398"], priority_only=True)
+            self.assertEqual(result["priority_matched"], [PID])
+            self.assertTrue(result["priority_results"][PID]["content_downloaded"])
+            self.assertEqual(result["content_files"], 1)
+            self.assertEqual(result["counts"]["unchecked"], 1)
+            self.assertEqual(result["attempted"], 1)
+
+    def test_priority_exact_version(self):
+        self.assertEqual(prioritize(["2401.04398v1", PID], [PID]), [PID])
+        self.assertEqual(prioritize(["2401.04398v1", PID], ["2401.04398"]), ["2401.04398v1", PID])
+
+    def test_full_due_plan(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("build_overview.candidates", return_value=["2412.12345v1", "2412.12346v1", PID]):
+            root = Path(tmp)
+            result = run({}, {}, root/"old", root/"new", Mock([META,None,META,None,META,None]), 3, False,
+                         priority=[PID])
+            self.assertEqual(result["planned"], 3)
+            self.assertEqual(result["counts"]["unchecked"], 0)
+            self.assertEqual(result["priority_results"][PID]["state"], "missing")
 
     def test_filename(self):
         self.assertEqual(filename("hep-th/9901001v2"),"hep-th_9901001v2.json")

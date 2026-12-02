@@ -215,7 +215,23 @@ def select_due(ids, entries, clock, limit, publish_content, content_dir):
     return first + second + third + new[len(second):len(second)+max(0, remaining-len(second)-len(third))]
 
 
-def run(snapshot, previous, previous_content, target, client, limit, publish_content):
+def canonical(pid):
+    return re.sub(r"v\d+$", "", pid)
+
+
+def prioritize(ids, requested):
+    """Match versioned IDs exactly; unversioned IDs match all displayed versions."""
+    matched = []
+    for requested_id in requested:
+        exact = bool(re.search(r"v\d+$", requested_id))
+        for pid in ids:
+            if (pid == requested_id if exact else canonical(pid) == requested_id) and pid not in matched:
+                matched.append(pid)
+    return matched
+
+
+def run(snapshot, previous, previous_content, target, client, limit, publish_content,
+        priority=(), priority_only=False):
     ids = candidates(snapshot)
     previous = previous.get("papers", {}) if isinstance(previous, dict) else {}
     if not isinstance(previous, dict):
@@ -233,16 +249,26 @@ def run(snapshot, previous, previous_content, target, client, limit, publish_con
     attempted = 0
     stop = None
     failures = 0
-    for pid in select_due(ids, entries, now(), limit, publish_content, content_dir):
+    matched = prioritize(ids, priority)
+    due = select_due(ids, entries, now(), limit, publish_content, content_dir)
+    plan = (matched if priority_only else matched + [pid for pid in due if pid not in matched])[:limit]
+    priority_results = {}
+    for pid in plan:
         attempted += 1
         try:
             entry, content = classify(client, pid, publish_content)
             failures = 0
         except StopRequests as exc:
             stop = str(exc)
+            if pid in matched:
+                priority_results[pid] = {"state": "not_completed", "reason": stop}
+                print("Priority result:", pid, "not_completed", stop, flush=True)
             break
         except RequestError as exc:
             failures += 1
+            if pid in matched:
+                priority_results[pid] = {"state": "error", "reason": str(exc)}
+                print("Priority result:", pid, "error", str(exc), flush=True)
             previous_entry = entries.get(pid)
             if previous_entry and previous_entry["state"] != "error":
                 previous_entry.update(last_error=str(exc), last_attempt=now().isoformat())
@@ -253,6 +279,10 @@ def run(snapshot, previous, previous_content, target, client, limit, publish_con
                 break
             continue
         entries[pid] = entry
+        if pid in matched:
+            priority_results[pid] = {"state": entry["state"], "content_downloaded": content is not None,
+                                     "checked_at": entry["checked_at"]}
+            print("Priority result:", pid, json.dumps(priority_results[pid]), flush=True)
         dest = content_dir / filename(pid)
         if content is not None:
             write_json(dest, content)
@@ -265,6 +295,9 @@ def run(snapshot, previous, previous_content, target, client, limit, publish_con
     counts["unchecked"] = len(ids) - len(entries)
     summary = {"schema": 1, "built_at": now().isoformat(), "candidates": len(ids),
                "attempted": attempted, "requests": client.requests,
+               "planned": len(plan), "priority_requested": list(priority),
+               "priority_matched": matched, "priority_results": priority_results,
+               "scope": "priority_only" if priority_only else "all_due",
                "stop_reason": stop, "counts": dict(counts),
                "content_publication_enabled": publish_content,
                "content_files": sum("content_file" in e for e in entries.values()),
@@ -278,19 +311,35 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--previous", type=Path, default=Path("previous-overview/status.json"))
     parser.add_argument("--previous-content", type=Path, default=Path("previous-overview/content"))
-    parser.add_argument("--limit", type=int, default=60)
+    parser.add_argument("--limit", type=int, default=None, help="Optional cap; default checks all due candidates.")
+    parser.add_argument("--seconds", type=int, default=1800)
+    parser.add_argument("--priority", default="", help="arXiv IDs separated by whitespace or commas; bypass cached status.")
+    parser.add_argument("--priority-only", action="store_true")
     args = parser.parse_args()
+    priority = list(dict.fromkeys(x for x in re.split(r"[\s,]+", args.priority.strip()) if ID.fullmatch(x)))
+    if args.priority.strip() and not priority:
+        parser.error("No valid priority arXiv IDs")
+    if args.priority_only and not priority:
+        parser.error("--priority-only requires an arXiv ID")
     # Operator confirmed authorization; repository variable remains a kill switch.
     authorized = os.environ.get("ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED", "").lower() == "true"
     api_key = os.environ.get("ALPHAXIV_API_KEY", "").strip()
     enabled = authorized and bool(api_key)
-    client = Client(api_key=api_key)
-    limit = max(0, min(100, args.limit))
+    client = Client(seconds=max(10, min(2700, args.seconds)), api_key=api_key)
+    snapshot = validate_cache(read_json(ROOT/"target/cache.json", {}))
+    if not snapshot:
+        raise RuntimeError("No valid paper snapshot")
+    limit = len(candidates(snapshot)) if args.limit is None else max(0, min(len(candidates(snapshot)), args.limit))
+    if args.priority_only:
+        limit = min(limit, len(prioritize(candidates(snapshot), priority)))
     probe = {"key_configured": bool(api_key), "publication_authorized": authorized,
              "result": "not_run"}
     if authorized and not api_key:
         print("::warning::ALPHAXIV_API_KEY is not configured; publishing status only.", flush=True)
         probe["result"] = "key_missing"
+        # Do not launch an enlarged unauthenticated scan if the configured
+        # secret is absent. A requested diagnostic remains a bounded status check.
+        limit = min(limit, 60)
     elif enabled:
         # Known positive control: download in memory only, never add this old
         # paper to the feed or publish its body unless it is a normal candidate.
@@ -315,11 +364,8 @@ def main():
             enabled = False
             limit = 0
             print("::warning::Known-paper probe failed; keeping previous status snapshot.", flush=True)
-    snapshot = validate_cache(read_json(ROOT/"target/cache.json", {}))
-    if not snapshot:
-        raise RuntimeError("No valid paper snapshot")
     summary = run(snapshot, read_json(args.previous, {}), args.previous_content,
-                  ROOT/"target/overview", client, limit, enabled)
+                  ROOT/"target/overview", client, limit, enabled, priority, args.priority_only)
     summary["credential_probe"] = probe
     write_json(ROOT/"target/overview/status.json", summary)
     print("Credential probe:", json.dumps(probe), flush=True)
@@ -330,6 +376,9 @@ def main():
             f.write(f"Candidates: {summary['candidates']} · requests: {summary['requests']} · content files: {summary['content_files']}\n\n")
             f.write(str(summary["counts"]) + "\n")
             f.write("Credential probe: " + str(probe) + "\n")
+            f.write("Priority results: " + str(summary["priority_results"]) + "\n")
+            if summary["stop_reason"]:
+                f.write("Stopped: " + summary["stop_reason"] + "\n")
 
 
 if __name__ == "__main__":

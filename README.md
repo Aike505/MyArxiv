@@ -26,9 +26,13 @@
 
 ## alphaXiv 增量状态采集
 
-`scripts/build_overview.py` 在原 arXiv 数据构建完成后，复用页面筛选后的候选论文，按日期及各类别相关性名次轮流安排，跨类别去重。每次最多检查 60 篇、120 秒预算、请求间隔至少 0.5 秒；401/403/429 或连续异常时停止，不轮询、不请求生成。已有状态随 gh-pages 缓存保留，按状态有效期增量刷新，未覆盖论文明确显示未检查。仅发布状态、时间等最小元数据。
+`scripts/build_overview.py` 在原 arXiv 数据构建完成后，复用页面筛选后的候选论文，按日期及各类别相关性名次轮流安排，跨类别去重。默认检查所有尚未检查或状态到期的候选论文，不再固定限制 60 篇；每轮 1800 秒预算、请求间隔至少 0.5 秒，遇 401/403/429、重定向、连续异常或预算耗尽即停止并保存已得结果。若缺少配置的 API Key，则降级为最多 60 篇的状态检查，避免扩大匿名请求。已有状态随 gh-pages 缓存保留，按状态有效期增量刷新，未覆盖论文明确显示未检查。仅发布状态、时间等最小元数据。
 
 接口路径依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是官方稳定 REST 合约。遵守服务方的接口许可、速率限制及 [使用条款](https://www.alphaxiv.org/terms)。维护者已确认取得授权，因此工作流默认开启授权开关；可在 Settings → Secrets and variables → Actions → Variables 设置 `ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED=false` 停止发布。API Key 必须存入同一仓库的 Actions **Secrets**，名称为 `ALPHAXIV_API_KEY`，不写入前端或仓库。Python 只向固定 alphaXiv HTTPS API 发送 Bearer 认证，不跟随重定向，不打印令牌或解读正文。官方文档明确支持 MCP Bearer 认证，REST 的兼容性由已知论文下载探针实测；HTTP 成功不意味着服务器必然校验了密钥。缺少密钥、探针失败或权限限制时不发布新解读正文。通过探针后为已有解读下载 Markdown 并生成 `overview/content/{id}.json`，图片不额外下载或镜像，仍须具有展示许可。关闭后不恢复旧内容文件。
+
+### 单篇主动同步
+
+在 [Update workflow](https://github.com/Aike505/MyArxiv/actions/workflows/update-feed.yml) 选择 Run workflow，填写 `priority_paper`（如 `2611.31460`，支持多个 ID，以空格或逗号分隔），选择 `overview_scope=priority_only`，即复用已发布的 arXiv 缓存并强制查询指定论文，跳过状态 TTL；选择 `all_due` 则先查指定论文，再补齐全部待检查/过期论文。指定 ID 只匹配页面已有候选，不擅自增加论文。构建日志及状态索引公开匹配与检查结果，不输出密钥或正文。首次修复提交将 `2611.31460` 作为优先验收论文；定时更新不固定优先 ID。
 
 发布目录：`overview/status.json` 为状态索引，`overview/content/` 为经授权的独立内容文件。没有状态记录表示未检查，不等于没有 AI Overview。状态是上一次构建的快照，而非实时结果；每次更新统计覆盖率并记录在 Actions 摘要。
 
