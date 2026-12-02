@@ -47,12 +47,24 @@ jobs:
               "$(cat asset.url)"
           tar -zxvf arxivfeed.tgz --strip-components 1 $(tar tf arxivfeed.tgz | grep /arxivfeed)
           chmod +x arxivfeed
-      - name: Build rss
-        run: ./arxivfeed
+      - name: Restore previous published cache
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth=1 origin gh-pages
+            git show FETCH_HEAD:cache.json > previous-cache.json
+            python3 -m json.tool previous-cache.json >/dev/null
+          else
+            echo "No prior Pages branch; first publication requires a successful feed."
+          fi
+      - name: Build feed and render (HTTPS with cache fallback)
+        run: python3 scripts/build_feed.py --previous previous-cache.json
       - name: Validate generated website
         run: |
           test -s target/index.html
           test -s target/cache.json
+          test -s target/alphaxiv.js
+          test -s target/feed-status.json
+          grep -q 'class="paper-reading"' target/index.html
           python3 -m json.tool target/cache.json > /dev/null
           du -h target/index.html target/cache.json
       - name: Deploy to GitHub Pages

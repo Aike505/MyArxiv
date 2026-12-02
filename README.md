@@ -26,6 +26,14 @@
 - 启用后只在读者首次选中 Overview 时请求，合并重复请求，成功结果缓存于当前页面内存（最多 100 篇，24 小时有效）；图片懒加载。404 保留摘要，不触发生成。接口错误可重试。
 - Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。
 
+## 采集与发布容错
+
+`scripts/build_feed.py` 使用 HTTPS arXiv Atom API，按原配置逐学科采集（间隔及有限重试），验证 XML 与论文记录后合并上一次发布的 cache.json。原 ArxivFeed v0.1.4 仅用于渲染：通过本地临时 HTTP 服务读取已验证缓存，保留 Handlebars 模板和 Rhai 高亮逻辑。
+
+全部采集成功时按原缓存窗口清理；部分失败时保留历史条目并合并成功学科；全部失败时直接使用上一次缓存，不调用远程 arXiv 渲染。页面和 feed-status.json 区分 fresh / partial / cached，避免将历史缓存误认为新数据。无有效缓存和新数据时拒绝发布。定时计划与域名不变。
+
+本地已下载 ArxivFeed 后可执行 `python3 scripts/build_feed.py --previous previous-cache.json --cache-only` 验证缓存渲染。
+
 ## 使用与维护
 
 1. 在 Actions 页面运行 Update（提交 main 也触发构建）。
