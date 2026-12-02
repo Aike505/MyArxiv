@@ -29,12 +29,12 @@ permissions:
 
 concurrency:
   group: myarxiv-update
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[overview-only]') }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 12
 
     steps:
       - uses: actions/checkout@v4
@@ -80,7 +80,7 @@ jobs:
           fi
       - name: Build feed and render (HTTPS with cache fallback)
         env:
-          OVERVIEW_SCOPE: ${{ inputs.overview_scope }}
+          OVERVIEW_SCOPE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[overview-only]') && 'priority_only') || inputs.overview_scope }}
         run: |
           args=(--previous previous-cache.json)
           if [ "$OVERVIEW_SCOPE" = "priority_only" ] && [ -s previous-cache.json ]; then
@@ -93,12 +93,12 @@ jobs:
         env:
           ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED || 'true' }}
           ALPHAXIV_API_KEY: ${{ secrets.ALPHAXIV_API_KEY }}
-          PRIORITY_PAPER: ${{ inputs.priority_paper || (github.event_name == 'push' && '2611.31460') || '' }}
-          OVERVIEW_SCOPE: ${{ inputs.overview_scope }}
+          PRIORITY_PAPER: ${{ inputs.priority_paper || (github.event_name == 'push' && contains(github.event.head_commit.message, '[overview-only]') && '2611.31460') || '' }}
+          OVERVIEW_SCOPE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[overview-only]') && 'priority_only') || inputs.overview_scope }}
         run: |
-          args=(--seconds 1800 --priority "$PRIORITY_PAPER")
+          args=(--seconds 120 --priority "$PRIORITY_PAPER")
           if [ "$OVERVIEW_SCOPE" = "priority_only" ]; then
-            args+=(--priority-only --seconds 120)
+            args+=(--priority-only --seconds 25)
           fi
           python3 scripts/build_overview.py "${args[@]}"
       - name: Validate generated website

@@ -312,7 +312,7 @@ def main():
     parser.add_argument("--previous", type=Path, default=Path("previous-overview/status.json"))
     parser.add_argument("--previous-content", type=Path, default=Path("previous-overview/content"))
     parser.add_argument("--limit", type=int, default=None, help="Optional cap; default checks all due candidates.")
-    parser.add_argument("--seconds", type=int, default=1800)
+    parser.add_argument("--seconds", type=int, default=120)
     parser.add_argument("--priority", default="", help="arXiv IDs separated by whitespace or commas; bypass cached status.")
     parser.add_argument("--priority-only", action="store_true")
     args = parser.parse_args()
@@ -340,6 +340,10 @@ def main():
         # Do not launch an enlarged unauthenticated scan if the configured
         # secret is absent. A requested diagnostic remains a bounded status check.
         limit = min(limit, 60)
+    elif enabled and args.priority_only:
+        # In a single-paper test the requested paper itself is the positive
+        # control. Do not query unrelated papers or spend extra API calls.
+        probe["result"] = "priority_paper_only"
     elif enabled:
         # Known positive control: download in memory only, never add this old
         # paper to the feed or publish its body unless it is a normal candidate.
@@ -366,6 +370,10 @@ def main():
             print("::warning::Known-paper probe failed; keeping previous status snapshot.", flush=True)
     summary = run(snapshot, read_json(args.previous, {}), args.previous_content,
                   ROOT/"target/overview", client, limit, enabled, priority, args.priority_only)
+    if args.priority_only and enabled:
+        results = summary.get("priority_results", {})
+        probe["result"] = ("overview_download_ok" if any(v.get("content_downloaded") for v in results.values())
+                           else "priority_paper_no_content")
     summary["credential_probe"] = probe
     write_json(ROOT/"target/overview/status.json", summary)
     print("Credential probe:", json.dumps(probe), flush=True)
