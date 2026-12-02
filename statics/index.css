@@ -374,8 +374,9 @@ footer {
 .paper-reading [hidden],.paper-source-links [hidden] { display:none !important; }
 
 /* Compact icon sources and lazy categories */
-.paper-source-links { align-items:center; gap:.75rem; }
-.paper-source-links .paper-icon-link { display:inline-flex; align-items:center; justify-content:center; font-size:1.9rem; text-decoration:none; line-height:1; padding:.2rem; }
+.paper-source-links { align-items:baseline; gap:.55rem; vertical-align:baseline; flex-wrap:nowrap; }
+.paper-source-links .paper-icon-link { display:inline-block; font-size:1.4rem; text-decoration:none; line-height:inherit; padding:0; vertical-align:baseline; }
+.paper-source-links .paper-icon-link i { vertical-align:baseline; }
 .paper-icon-link:focus-visible { outline:2px solid var(--nord09); outline-offset:2px; }
 .category-content:empty { padding:0; }
 .category-retry { color:inherit; background:transparent; border:1px solid var(--nord09); border-radius:4px; padding:.6rem 1rem; cursor:pointer; }

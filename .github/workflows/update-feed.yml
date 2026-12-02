@@ -25,6 +25,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Probe alphaXiv public read endpoint (no content copied)
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        run: python3 scripts/probe_alphaxiv.py
       - name: Download ArxivFeed
         env:
           GITHUB_PAT: ${{ github.token }}

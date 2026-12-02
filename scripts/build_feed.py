@@ -178,7 +178,8 @@ def split_categories(html, totals, target):
             name = digest + ".html"
             (folder / name).write_text(body)
             seen += 1
-            return m[1] + f"{shown}/{total}" + m[4] + f'<div class="details-content category-content" data-src="categories/{name}"></div><!-- myarxiv:category-end -->'
+            label = str(shown) if shown == total else f"{shown}/{total}"
+            return m[1] + label + m[4] + f'<div class="details-content category-content" data-src="categories/{name}"></div><!-- myarxiv:category-end -->'
         parts[i] = pattern.sub(replace, parts[i])
     if seen != len(totals):
         raise RuntimeError(f"Category split mismatch: {seen}/{len(totals)}")

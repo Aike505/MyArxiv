@@ -20,7 +20,7 @@
 
 展开论文后显示原始英文摘要、arXiv、原始 PDF、alphaXiv 三个来源图标；通过 Abstract / AI Overview 切换阅读深度。保留现有 ArxivFeed、GitHub Pages、关键词高亮、更新计划和域名。Alt+T 仅批量展开/折叠类别，Tab 保留正常键盘导航。
 
-- 每日期/学科最多展示 66 篇，按现有研究关键词的标题及摘要匹配得分筛选（核心词权重更高，时间与 ID 打破平局），显示展示数/缓存内去重总数，不修改原始采集上限。类别片段按展开加载，论文正文按展开实例化，KaTeX 按需加载。页面加载、展开论文及切换学科不会请求 alphaXiv。
+- 每日期/学科最多展示 66 篇，按现有研究关键词的标题及摘要匹配得分筛选（核心词权重更高，时间与 ID 打破平局），不超过 66 篇时显示实际篇数，超过时显示 66/缓存内去重总数，不修改原始采集上限。类别片段按展开加载，论文正文按展开实例化，KaTeX 按需加载。页面加载、展开论文及切换学科不会请求 alphaXiv。
 - `statics/alphaxiv.js` 提供可选的只读 HTTP 适配器：先 GET `/papers/v3/legacy/{arxiv_id}` 解析 `paper.paper_version.id`，再 GET `/papers/v3/{version_id}/overview/en` 读取 `overview` Markdown。接口路径和字段依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是已确认的官方 REST 合约。
 - 点击 Overview 时发起真实只读元数据及状态 GET，请求各自最多 3 秒；区分缺失、未生成完成、存在、接口异常；不轮询、不生成、不绕过 CORS。缺失状态短暂缓存。完整原位展示须先取得 [alphaXiv 内容展示许可](https://www.alphaxiv.org/terms)，通过 ENABLE_INLINE_CONTENT 开关启用；默认仅查询状态并提供原站入口。REST 路径为第三方 SDK 记录，真实浏览器可用性尚需验证。
 - Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。

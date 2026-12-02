@@ -23,14 +23,22 @@
             throw new Error("Unsupported paper metadata format");
         return id;
     }
-    async function getJSON(path) {
+    async function getJSON(path, stage) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 3000);
         try {
             const response = await fetch(API + path, {method:"GET", credentials:"omit", signal:controller.signal});
             if (response.status === 404) return null;
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            return await response.json();
+            if (!response.ok) throw new Error(stage + ": HTTP " + response.status);
+            try { return await response.json(); }
+            catch (error) {
+                if (controller.signal.aborted) throw error;
+                throw new Error(stage + ": invalid JSON response");
+            }
+        } catch (error) {
+            if (controller.signal.aborted) throw new Error(stage + ": request timed out (3s)");
+            if (error instanceof TypeError) throw new Error(stage + ": browser blocked the request or network failed (check DevTools Console for CORS)");
+            throw error;
         } finally { clearTimeout(timer); }
     }
     function loadOverview(id) {
@@ -39,11 +47,11 @@
         if (saved && Date.now() - saved.time < (saved.value.kind==="missing"?120000:TTL)) return Promise.resolve(saved.value);
         if (pending.has(key)) return pending.get(key);
         const task = (async () => {
-            const meta = await getJSON("/legacy/" + id.split("/").map(encodeURIComponent).join("/"));
+            const meta = await getJSON("/legacy/" + id.split("/").map(encodeURIComponent).join("/"), "Paper lookup");
             if (!meta) return {kind:"unindexed"};
             const version = versionId(meta);
             // Check availability, never request generation or poll.
-            const data = await getJSON("/" + version + "/overview/status");
+            const data = await getJSON("/" + version + "/overview/status", "Overview status");
             let result;
             if (!data) result={kind:"missing"};
             else {
@@ -51,7 +59,7 @@
                 if (["done","complete","completed","success","succeeded","ready","finished"].includes(state)) {
                     if (!ENABLE_INLINE_CONTENT) result={kind:"available"};
                     else {
-                        const payload=await getJSON("/"+version+"/overview/"+LANG);
+                        const payload=await getJSON("/"+version+"/overview/"+LANG, "Overview content");
                         if(!payload) result={kind:"missing"};
                         else if(typeof payload.overview!=="string")throw Error("Unsupported overview format");
                         else if(!payload.overview.trim())result={kind:"missing"};
@@ -171,8 +179,9 @@
                     status.textContent=messages[result.kind];
                     retry.hidden=false;
                 }
-            } catch (_) {
-                status.textContent="Could not check alphaXiv (timeout, network, API or CORS). Availability is unknown; use the alphaXiv icon.";
+             } catch (error) {
+                status.textContent="Could not check alphaXiv — " + (error instanceof Error ? error.message : "unknown error") + ". Availability is unknown; use the alphaXiv icon.";
+                console.warn("MyArxiv alphaXiv check failed:", id, error);
                 retry.hidden=false;
             } finally { busy=false; panel.removeAttribute("aria-busy"); }
         }
