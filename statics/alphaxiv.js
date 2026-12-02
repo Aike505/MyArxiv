@@ -47,8 +47,8 @@
             let result;
             if (!data) result={kind:"missing"};
             else {
-                const state=String(data.state||"").toLowerCase();
-                if (["complete","completed","success","succeeded","ready","finished"].includes(state)) {
+                const state=String(data.state||"").trim().toLowerCase();
+                if (["done","complete","completed","success","succeeded","ready","finished"].includes(state)) {
                     if (!ENABLE_INLINE_CONTENT) result={kind:"available"};
                     else {
                         const payload=await getJSON("/"+version+"/overview/"+LANG);
@@ -58,8 +58,9 @@
                         else if(payload.overview.length>500000)throw Error("Overview exceeds size limit");
                         else result={kind:"content",markdown:payload.overview.trim()};
                     }
-                } else if (["pending","queued","processing","running","generating","in_progress","in-progress","requested"].includes(state)) result={kind:"pending"};
-                else if (["failed","error","cancelled","not_found","missing","not_started"].includes(state)) result={kind:"missing"};
+                } else if (["pending","queued","processing","running","extracting","generating","in_progress","in-progress","requested"].includes(state)) result={kind:"pending"};
+                else if (["not_found","missing","not_started"].includes(state)) result={kind:"missing"};
+                else if (["failed","error","cancelled"].includes(state)) result={kind:"failed"};
                 else result={kind:"unknown"};
             }
             if(cache.size>=100)cache.delete(cache.keys().next().value);
@@ -160,6 +161,7 @@
                     missing:"No existing AI Overview reported by alphaXiv.",
                     pending:"Overview is not ready yet. No generation or polling started.",
                     unknown:"alphaXiv returned an unrecognized overview status.",
+                    failed:"alphaXiv reports that overview generation failed. No new generation was requested.",
                     available:"AI Overview exists. Open the alphaXiv icon to read it; inline display requires permission."
                 };
                 if(result.kind==="content"){
