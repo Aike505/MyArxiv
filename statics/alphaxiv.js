@@ -1,21 +1,40 @@
-/* Optional, read-only alphaXiv integration. No model, MCP, token or proxy.
- * Enable only after alphaXiv authorizes third-party display and the browser
- * endpoints are confirmed to allow this site's origin. */
+/* MyArxiv: lazy same-origin snapshot reader. No direct alphaXiv API calls. */
 (function () {
     "use strict";
-    const ENABLE_INLINE_CONTENT = false; // Set true only with alphaXiv display permission.
-    const API = "https://api.alphaxiv.org/papers/v3";
-    const LANG = "en";
-    const TTL = 24 * 60 * 60 * 1000;
-    const cache = new Map();
-    const pending = new Map();
-    // The CI probe records only CORS metadata for one known paper.
-    // A recent confirmed restriction is site-wide, not evidence of a missing overview.
-    function knownCorsBlock() {
-        const marker = document.querySelector('meta[name="alphaxiv-cors"]');
-        if (location.origin !== "https://arxiv.zkkk123.cn" || !marker || marker.content !== "blocked") return false;
-        const age = Date.now() - Date.parse(marker.dataset.checked || "");
-        return Number.isFinite(age) && age >= -300000 && age < 36 * 60 * 60 * 1000;
+    let indexTask;
+    const states = new Set(["available","missing","unindexed","pending","failed","unknown","error"]);
+    async function getStatic(path) {
+        const controller = new AbortController();
+        const timeout = setTimeout(()=>controller.abort(), 4000);
+        try {
+            const url = new URL(path, location.href);
+            if (url.origin !== location.origin) throw Error("Invalid static origin");
+            const response = await fetch(url, {signal:controller.signal, cache:"no-cache"});
+            if (!response.ok) throw Error("Static HTTP "+response.status);
+            return await response.json();
+        } finally { clearTimeout(timeout); }
+    }
+    function statusIndex() {
+        if (!indexTask) indexTask=getStatic("overview/status.json").then(data=>{
+            if(data?.schema!==1 || !data.papers || typeof data.papers!=="object")throw Error("Invalid status index");
+            return data;
+        }).catch(error=>{indexTask=null;throw error;});
+        return indexTask;
+    }
+    async function loadOverview(id) {
+        const index=await statusIndex();
+        const entry=Object.prototype.hasOwnProperty.call(index.papers,id)?index.papers[id]:null;
+        if(!entry)return {kind:"unchecked",builtAt:index.built_at};
+        if(!states.has(entry.state))return {kind:"unknown",checkedAt:entry.checked_at};
+        const result={kind:entry.state,checkedAt:entry.checked_at,lastError:entry.last_error,error:entry.error,contentError:entry.content_error};
+        if(entry.state!=="available" || !entry.content_file || index.content_publication_enabled!==true)return result;
+        const expected="content/"+id.replace("/","_")+".json";
+        if(entry.content_file!==expected)return {...result,contentError:"invalid content file"};
+        try{
+            const data=await getStatic("overview/"+expected);
+            if(data.paper_id!==id || data.version_id!==entry.version_id || typeof data.markdown!=="string" || !data.markdown.trim() || data.markdown.length>500000)throw Error("Invalid content file");
+            return {...result,kind:"content",markdown:data.markdown};
+        }catch(error){return {...result,contentError:"local content file unavailable"};}
     }
     function paperId(value) {
         try {
@@ -24,67 +43,6 @@
             const id = decodeURIComponent(u.pathname.replace(/^\/(?:abs|pdf)\//, "").replace(/\.pdf$/, ""));
             return /^(?:\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.-]*\/\d{7})(?:v\d+)?$/.test(id) ? id : null;
         } catch (_) { return null; }
-    }
-    function versionId(data) {
-        const id = data?.paper?.paper_version?.id;
-        if (typeof id !== "string" || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))
-            throw new Error("Unsupported paper metadata format");
-        return id;
-    }
-    async function getJSON(path, stage) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3000);
-        try {
-            const response = await fetch(API + path, {method:"GET", credentials:"omit", signal:controller.signal});
-            if (response.status === 404) return null;
-            if (!response.ok) throw new Error(stage + ": HTTP " + response.status);
-            try { return await response.json(); }
-            catch (error) {
-                if (controller.signal.aborted) throw error;
-                throw new Error(stage + ": invalid JSON response");
-            }
-        } catch (error) {
-            if (controller.signal.aborted) throw new Error(stage + ": request timed out (3s)");
-            if (error instanceof TypeError) throw new Error(stage + ": browser blocked the request or network failed (check DevTools Console for CORS)");
-            throw error;
-        } finally { clearTimeout(timer); }
-    }
-    function loadOverview(id) {
-        const key = id + ":" + LANG;
-        const saved = cache.get(key);
-        if (saved && Date.now() - saved.time < (saved.value.kind==="missing"?120000:TTL)) return Promise.resolve(saved.value);
-        if (pending.has(key)) return pending.get(key);
-        const task = (async () => {
-            const meta = await getJSON("/legacy/" + id.split("/").map(encodeURIComponent).join("/"), "Paper lookup");
-            if (!meta) return {kind:"unindexed"};
-            const version = versionId(meta);
-            // Check availability, never request generation or poll.
-            const data = await getJSON("/" + version + "/overview/status", "Overview status");
-            let result;
-            if (!data) result={kind:"missing"};
-            else {
-                const state=String(data.state||"").trim().toLowerCase();
-                if (["done","complete","completed","success","succeeded","ready","finished"].includes(state)) {
-                    if (!ENABLE_INLINE_CONTENT) result={kind:"available"};
-                    else {
-                        const payload=await getJSON("/"+version+"/overview/"+LANG, "Overview content");
-                        if(!payload) result={kind:"missing"};
-                        else if(typeof payload.overview!=="string")throw Error("Unsupported overview format");
-                        else if(!payload.overview.trim())result={kind:"missing"};
-                        else if(payload.overview.length>500000)throw Error("Overview exceeds size limit");
-                        else result={kind:"content",markdown:payload.overview.trim()};
-                    }
-                } else if (["pending","queued","processing","running","extracting","generating","in_progress","in-progress","requested"].includes(state)) result={kind:"pending"};
-                else if (["not_found","missing","not_started"].includes(state)) result={kind:"missing"};
-                else if (["failed","error","cancelled"].includes(state)) result={kind:"failed"};
-                else result={kind:"unknown"};
-            }
-            if(cache.size>=100)cache.delete(cache.keys().next().value);
-            if(["missing","available","content"].includes(result.kind)) cache.set(key,{time:Date.now(),value:result});
-            return result;
-        })().finally(()=>pending.delete(key));
-        pending.set(key,task);
-        return task;
     }
     // Render plain Markdown as DOM nodes rather than injecting remote HTML.
     // The deliberately limited syntax covers headings, lists, fenced code,
@@ -168,25 +126,20 @@
         async function showOverview() {
             if (busy || loaded) return;
             if (!id) { status.textContent="No valid arXiv ID for this paper."; return; }
-            if (knownCorsBlock()) {
-                status.textContent="Cross-origin access blocked (CORS). alphaXiv does not allow MyArxiv to read its API responses. Overview availability for this paper is unknown; open the alphaXiv icon to check.";
-                status.dataset.state="cors-blocked";
-                retry.hidden=true;
-                abstract.hidden=false;
-                return;
-            }
-            busy=true; retry.hidden=true; status.textContent="Checking existing overview…";
+            busy=true; retry.hidden=true; status.textContent="Loading saved overview status…";
             status.dataset.state="checking";
             panel.setAttribute("aria-busy","true");
             try {
                 const result=await loadOverview(id);
                 const messages={
-                    unindexed:"Paper not indexed by alphaXiv yet.",
-                    missing:"No existing AI Overview reported by alphaXiv (status endpoint returned missing/not found).",
-                    pending:"Overview is not ready yet. No generation or polling started.",
-                    unknown:"alphaXiv returned an unrecognized overview status.",
-                    failed:"alphaXiv reports that overview generation failed. No new generation was requested.",
-                    available:"AI Overview exists. Open the alphaXiv icon to read it; inline display requires permission."
+                    unchecked:"Not checked yet. This paper is queued for a future scheduled status refresh.",
+                    unindexed:"Paper was not indexed by alphaXiv at the last check.",
+                    missing:"No existing AI Overview at the last check.",
+                    pending:"Overview was not ready at the last check. No generation was requested.",
+                    unknown:"alphaXiv returned an unrecognized status.",
+                    failed:"alphaXiv reported overview generation failed.",
+                    error:"The last alphaXiv status check failed; availability is unknown.",
+                    available:"AI Overview is available on alphaXiv. Use the source icon to read it."
                 };
                 status.dataset.state=result.kind;
                 if(result.kind==="content"){
@@ -194,12 +147,17 @@
                     loaded=true;status.textContent="Existing overview · Provided by alphaXiv";
                 } else {
                     status.textContent=messages[result.kind];
-                    retry.hidden=false;
-                    if(result.kind!=="available") abstract.hidden=false;
+                    retry.hidden=true;
+                    abstract.hidden=false;
                 }
+                const checked=result.checkedAt||result.builtAt;
+                if(checked && Number.isFinite(Date.parse(checked)))status.textContent+=" Last snapshot: "+new Date(checked).toLocaleString()+".";
+                if(result.lastError)status.textContent+=" Latest refresh failed; showing last known status.";
+                if(result.contentError)status.textContent+=" Inline content unavailable.";
+                if(result.error)status.textContent+=" ("+result.error+")";
              } catch (error) {
                 status.dataset.state="request-error";
-                status.textContent="Could not check alphaXiv — " + (error instanceof Error ? error.message : "unknown error") + ". Overview availability is unknown; use the alphaXiv icon.";
+                status.textContent="Could not load the local Overview status index. Availability is unknown; use the alphaXiv icon.";
                 abstract.hidden=false;
                 console.warn("MyArxiv alphaXiv check failed:", id, error);
                 retry.hidden=false;

@@ -25,9 +25,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - name: Probe alphaXiv public read endpoint (no content copied)
-        continue-on-error: true
-        run: python3 scripts/probe_alphaxiv.py
       - name: Download ArxivFeed
         env:
           GITHUB_PAT: ${{ github.token }}
@@ -51,22 +48,39 @@ jobs:
           tar -zxvf arxivfeed.tgz --strip-components 1 $(tar tf arxivfeed.tgz | grep /arxivfeed)
           chmod +x arxivfeed
       - name: Restore previous published cache
+        env:
+          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED }}
         run: |
+          mkdir -p previous-overview
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
             git fetch --depth=1 origin gh-pages
             git show FETCH_HEAD:cache.json > previous-cache.json
             python3 -m json.tool previous-cache.json >/dev/null
+            if git cat-file -e FETCH_HEAD:overview/status.json 2>/dev/null; then
+              git show FETCH_HEAD:overview/status.json > previous-overview/status.json
+            fi
+            if [ "${ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED:-}" = "true" ] && git cat-file -e FETCH_HEAD:overview/content 2>/dev/null; then
+              git archive FETCH_HEAD overview/content | tar -x --strip-components=1 -C previous-overview
+            fi
           else
             echo "No prior Pages branch; first publication requires a successful feed."
           fi
       - name: Build feed and render (HTTPS with cache fallback)
         run: python3 scripts/build_feed.py --previous previous-cache.json
+      - name: Test overview status collector
+        run: python3 -m unittest discover -s tests -p 'test_overview.py'
+      - name: Refresh alphaXiv status snapshot (bounded)
+        env:
+          ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED: ${{ vars.ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED }}
+        run: python3 scripts/build_overview.py --limit 60
       - name: Validate generated website
         run: |
           test -s target/index.html
           test -s target/cache.json
           test -s target/alphaxiv.js
           test -s target/feed-status.json
+          test -s target/overview/status.json
+          python3 -m json.tool target/overview/status.json >/dev/null
           test -d target/categories
           grep -q 'class="feed-category"' target/index.html
           grep -rq 'class="paper-reading"' target/categories

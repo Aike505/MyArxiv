@@ -21,13 +21,16 @@
 展开论文后显示原始英文摘要、arXiv、原始 PDF、alphaXiv 三个来源图标；通过 Abstract / AI Overview 切换阅读深度。保留现有 ArxivFeed、GitHub Pages、关键词高亮、更新计划和域名。Alt+T 仅批量展开/折叠类别，Tab 保留正常键盘导航。
 
 - 每日期/学科最多展示 66 篇，按现有研究关键词的标题及摘要匹配得分筛选（核心词权重更高，时间与 ID 打破平局），不超过 66 篇时显示实际篇数，超过时显示 66/缓存内去重总数，不修改原始采集上限。类别片段按展开加载，论文正文按展开实例化，KaTeX 按需加载。页面加载、展开论文及切换学科不会请求 alphaXiv。
-- `statics/alphaxiv.js` 提供可选的只读 HTTP 适配器：先 GET `/papers/v3/legacy/{arxiv_id}` 解析 `paper.paper_version.id`，再 GET `/papers/v3/{version_id}/overview/en` 读取 `overview` Markdown。接口路径和字段依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是已确认的官方 REST 合约。
-- 点击 Overview 时发起真实只读元数据及状态 GET，请求各自最多 3 秒；区分缺失、未生成完成、存在、接口异常；不轮询、不生成、不绕过 CORS。缺失状态短暂缓存。完整原位展示须先取得 [alphaXiv 内容展示许可](https://www.alphaxiv.org/terms)，通过 ENABLE_INLINE_CONTENT 开关启用；默认仅查询状态并提供原站入口。REST 路径为第三方 SDK 记录，真实浏览器可用性尚需验证。
-- Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。
+- AI Overview 在浏览器端仅读取本站 `overview/status.json`，首次点击加载索引，同一页面共享；有授权的独立内容文件才按需读取。浏览器不再调用 alphaXiv API，不存在此前的 CORS 问题。
+- Markdown 采用安全 DOM 节点渲染；保留摘要和 alphaXiv 来源链接。状态展示附有检查时间，未查询、缺失、生成中、已存在、查询失败相互区分。
 
-## alphaXiv 跨域诊断
+## alphaXiv 增量状态采集
 
-每次构建只探测已知论文 Chain-of-Table（2401.04398）的元数据和 Overview 状态接口，保存 HTTP 状态、CORS 允许来源与检测时间到 `alphaxiv-connectivity.json`。构建将经过验证的策略和时间写入首页。若 36 小时内检测确认 MyArxiv 的 Origin 不被允许，点击 Overview 立即显示 CORS 限制及该论文解读状态未知，保留摘要和原站图标，不发送必然失败的跨域请求；若检测未能确认或已过期，则按需尝试原接口。此诊断不是各篇论文的 Overview 可用性索引，不复制解读，不使用 CORS 代理或绕过访问限制。
+`scripts/build_overview.py` 在原 arXiv 数据构建完成后，复用页面筛选后的候选论文，按日期及各类别相关性名次轮流安排，跨类别去重。每次最多检查 60 篇、120 秒预算、请求间隔至少 0.5 秒；401/403/429 或连续异常时停止，不轮询、不请求生成。已有状态随 gh-pages 缓存保留，按状态有效期增量刷新，未覆盖论文明确显示未检查。仅发布状态、时间等最小元数据。
+
+接口路径依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是官方稳定 REST 合约。遵守服务方的接口许可、速率限制及 [使用条款](https://www.alphaxiv.org/terms)。默认不下载、不发布第三方完整解读。取得 API 使用及内容分发授权后，才可在仓库 Settings → Secrets and variables → Actions → Variables 设置 `ALPHAXIV_CONTENT_PUBLICATION_AUTHORIZED=true`；这只是配置开关，不代表授权本身。启用后才会为已有解读下载 Markdown 并生成 `overview/content/{id}.json`，图片不额外下载或镜像，仍须具有展示许可。关闭后不恢复旧内容文件。
+
+发布目录：`overview/status.json` 为状态索引，`overview/content/` 为经授权的独立内容文件。没有状态记录表示未检查，不等于没有 AI Overview。状态是上一次构建的快照，而非实时结果；每次更新统计覆盖率并记录在 Actions 摘要。
 
 ## 采集与发布容错
 
