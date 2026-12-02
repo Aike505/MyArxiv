@@ -16,6 +16,16 @@
 | 作者与会议 | 保留上游规则 |
 | 构建引擎 | ArxivFeed v0.1.4 |
 
+## 渐进式论文初读
+
+展开论文后显示原始英文摘要、arXiv 和 alphaXiv 两个来源链接；通过 Abstract / AI Overview 切换阅读深度。保留现有 ArxivFeed、GitHub Pages、关键词高亮、更新计划和域名。批量展开快捷键改为 Alt+T，Tab 保留正常键盘导航。
+
+- 默认展示原始摘要，页面加载、展开论文及切换学科不会请求 alphaXiv。
+- `statics/alphaxiv.js` 提供可选的只读 HTTP 适配器：先 GET `/papers/v3/legacy/{arxiv_id}` 解析 `paper.paper_version.id`，再 GET `/papers/v3/{version_id}/overview/en` 读取 `overview` Markdown。接口路径和字段依据 [第三方 SDK](https://github.com/petroslamb/alphaxiv-py)，不是已确认的官方 REST 合约。
+- 由于 [alphaXiv 服务条款](https://www.alphaxiv.org/terms) 对复制及嵌入内容有限制，且实际 CORS 与返回格式尚未验证，远程 Overview 默认关闭；获得授权并验证浏览器请求后才能将 `ENABLE_REMOTE_OVERVIEW` 改为 true。关闭时可使用 alphaXiv 来源链接阅读。不使用爬虫、代理、MCP、API 密钥或模型。
+- 启用后只在读者首次选中 Overview 时请求，合并重复请求，成功结果缓存于当前页面内存（最多 100 篇，24 小时有效）；图片懒加载。404 保留摘要，不触发生成。接口错误可重试。
+- Markdown 采用安全 DOM 节点渲染，支持标题、列表、段落、粗体、代码、公式和允许的图片地址；不注入外部 HTML，不声称支持所有扩展 Markdown 语法。
+
 ## 使用与维护
 
 1. 在 Actions 页面运行 Update（提交 main 也触发构建）。

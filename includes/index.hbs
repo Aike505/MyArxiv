@@ -85,17 +85,27 @@
                                         {{#if (ne updated published)}}♻{{/if}} {{highlight_title title authors}} {{highlight_conference comment}}
                                     </summary>
                                     <div class="article-authors">
-                                        <a href="{{id}}">
-                                            <i class="ri-links-line"></i>
-                                        </a>
-                                        <a href="{{pdf_url}}">
-                                            <i class="ri-file-paper-2-line"></i>
-                                        </a>
+                                        <span class="paper-source-links">
+                                            <a class="arxiv-source" href="{{id}}" target="_blank" rel="noopener noreferrer">arXiv</a>
+                                            <a class="alphaxiv-source" hidden target="_blank" rel="noopener noreferrer">alphaXiv</a>
+                                        </span>
                                         {{highlight_author authors}}
                                     </div>
-                                    <div class="article-summary-box-inner">
-                                        <span>{{summary}}</span>
-                                    </div>
+                                    <section class="paper-reading" data-arxiv="{{id}}">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>{{summary}}</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
                                     {{#if comment}}
                                         <div class="article-summary-box-inner">
                                             <span class="chip">comment</span>: <span>{{comment}}</span>
@@ -127,4 +137,5 @@
     </div>
 </footer>
 <script src="index.js"></script>
+<script src="alphaxiv.js"></script>
 </html>
