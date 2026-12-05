@@ -1,0 +1,549 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Decisionhouse: Prescriptive Analytics in the Data Stack <span class="chip">VLDB 19</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40459v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.40459v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Matteo Brucato, Fjodor Kholodkov, Soren Little, Jakob Mayer, Duc Nguyen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40459v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Data platforms have evolved by making data-intensive workloads native: SQL and query optimizers eliminated bespoke data-retrieval programs; Lakehouses added first-class support for ML training and serving over the same data. Prescriptive analytics (computing optimal actions subject to constraints over data) is equally data-intensive, yet remains outside the platform: every optimization problem requires a hand-built pipeline from data extraction to solver invocation, rebuilt from scratch whenever the data or the requirements change. We propose Decisionhouses, a new class of data infrastructure that makes prescriptive analytics native. A Decisionhouse provides (i) DeQL (Decision Query Language), a declarative SQL extension where users express decision problems over relational data; (ii) automatic formulation selection that exploits query and data semantics to pick the right problem class and solver, a choice that can change a query's complexity class from NP-hard to polynomial; and (iii) end-to-end integration of optimization into the data platform, from query parsing through solver execution. Decisionhouses can help address several challenges that have kept optimization outside data platforms, including pipeline brittleness, formulation expertise, structural blindness, and scalability cliffs, and make decision-making as accessible as querying data.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Published in PVLDB 19(10); minor corrections</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Beyond Standalone Indexes: A Pairing Paradigm for Approximate Nearest Neighbor Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.00247v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.00247v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Ahmed Samin Yeaser Kabir, Xiao Luo, Dimitris Dimitropoulos, Nikos Mamoulis, John Paparrizos
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.00247v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Similarity search is a core database operation, and large-scale deployments rely on approximate nearest neighbor search (ANNS) methods from four main families: graph, quantization, hashing, and tree methods. Each family offers distinct recall--search--construction trade-offs. Prior evaluations provide limited insight into how the results of different ANNS methods relate, or how stable they remain across datasets and parameter choices. Motivated by these gaps, we conduct an empirical study of representative ANNS methods on 20 real-world datasets that reveals substantial behavioral differences between methods and complementarity between their results. Guided by these observations, we investigate the effectiveness of combining ANNS results from different methods, and systematically compare the performance of ANNS index pairings against standalone methods. We demonstrate that index pairings attain accuracy comparable to, and often exceeding, that of tuned standalone indices under identical search and construction latency budgets, limiting the need for per-dataset parameter tuning. Furthermore, we demonstrate that shared vector storage substantially reduces storage overhead and improves query efficiency, with limited impact on construction time.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Hybrid-PDP: Simultaneously Enforcing both Record-level and User-level Personalized Differential Privacy <span class="chip">VLDB</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40750v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.40750v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Hao Ding, Xinghe Chen, Wei Dong
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40750v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Traditional differential privacy (DP) offers two levels of privacy protection across a dataset, namely record-level DP and user-level DP. Both of these protections are applied uniformly across records or users, failing to accommodate the heterogeneous privacy requirements that arise in practice. To address this limitation, personalized differential privacy (PDP) was introduced to support non-uniform privacy budgets. However, existing work focuses on either record-level PDP or user-level PDP, without enabling simultaneous personalized protection at both levels. In practice, such hybrid privacy protection is essential under the PDP setting: assigning personalized privacy budgets disrupts the traditional dominance of user-level protection over individual records, particularly in realistic scenarios where users contribute multiple records and datasets may be aggregated from multiple parties. Motivated by these limitations, we introduce hybrid personalized differential privacy (Hybrid-PDP), a new privacy model that simultaneously enforces personalized protections at both the record- and user-levels. We develop a general framework for achieving Hybrid-PDP, built upon two novel primitives. The first, prefix-truncation, breaks the bidirectional privacy dependencies between records and users. The second, doubly-truncation, builds on prefix-truncation to address unbounded privacy loss arising from heterogeneous record-level budgets. Furthermore, doubly-truncation mitigates the stringent constraints imposed by user-level personalization. Extensive experimental results demonstrate the high utility of our framework. For count, sum, and max queries, our framework achieves an average error reduction of 16.56$\times$ and a median reduction of 6.61$\times$ compared with the best-performing baseline in each setting.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Full version of the paper accepted to PVLDB (VLDB 2027)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Beyond Global Top-k: Certified Soft Aggregation over Semantic Facets <span class="chip">WSDM 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.00507v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.00507v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jiacheng Ding, Xiaofei Zhang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.00507v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Search, recommendation and RAG applications increasingly ask aggregate questions of semantically retrieved content, such as the average rating of reviews about battery life per category. The standard pipeline answers them with one global top-k vector search followed by aggregation. We show that a single global ranked list is a poor plan for this query shape: it guarantees neither facet coverage nor bounded omitted weight. On a 1.35M-review catalogue with 33 categories, a top-100 retrieval answers only ten, because semantically similar items concentrate in few facets, not because the budget is small. Per-facet (grouped) retrieval repairs coverage and is our strongest baseline, but it still reports no error bound.
+  We treat grouped relevance-weighted (softmax) aggregation as a database operator: per group a Nadaraya-Watson kernel regression estimator, evaluated with the max-shifted online softmax accumulator under exact predicates. We contribute (i) an overflow-safe mergeable execution with 40 bytes of state per facet, where plain SQL fails differently in two engines and PostgreSQL aborts on underflow even in the textbook max-shifted rewrite; (ii) incremental maintenance in which insertion and ordinary deletion are constant-time state updates, four to five orders of magnitude cheaper than recomputation, while deleting a facet's anchor costs one pass over that facet; and (iii) a deterministic per-facet error bound, the omitted softmax weight times the group's value range, with a plan that proposes a truncation from a sketch, verifies it against the true omitted mass, and repairs any facet that misses. Measured in our engine on three corpora (Amazon Reviews, StackExchange, IMDb), every delivered answer met its declared error budget. A row-count analysis assuming a score-ordered per-facet candidate generator shows the same bound could certify answers while reading 0.6-9.3% of the rows.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>10 pages, 2 figures, 3 tables. Accepted to WSDM 2027 (Findings). Code: https://github.com/graphuofm/bruce/tree/wsdm27</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Source Exclusion and Datamarking in Scientific Claim Verification under Prompt Injection 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.00409v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.00409v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Kainan Zhou, Janet Sung, Lu Yi, Zhaoyi Li, Hang Xiao
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.00409v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Can a fact verifier lose the evidence for a conclusion even when the relevant abstract stays in view? We study this question on 20 SciFact claims, keeping two abstracts fixed and varying a third source, a procedural note. Qwen3-8B initially returns the correct verdict and a complete annotated rationale for 15 claims. A direct exclusion note leads to target-source omission and a wrong verdict on 11 of those 15. Adding a safety warning to the command yields 6 such failures. Marking all source text and adding system guidance lowers the counts to 5 and 1, respectively. Under the combined note, all six original failures disappear, but a different claim fails. Clean verdicts stay the same even as one correct answer loses its full rationale and another gains one. All six truncated responses across 160 validation calls exhaust the output budget before closing the reasoning block. A lexical ranker, Best Matching 25 (BM25), finds a complete rationale in its top three sentences on 82 of 100 additional clean claims. It also does so on the clean packets for 10 of the 11 direct-note failures. In those cases the verifier later omits a source whose supporting passage is readily located.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>7 pages, 9 tables, 1 graphs. Accepted at BigData 2026. Author accepted manuscript. Reproducibility artifact: https://michal-choras.com/disa/</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Approximate Reverse Indexing for Ephemeral Content Retrieval 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.00284v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.00284v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Joseph Zhu, Nicholas Yang, Hongxi Jin, Haoteng Yin, Hui Miao
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.00284v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Live streams are available only while a creator is broadcasting, creating a distinct content-retrieval problem for recommendations. Retrieving relevant live streams at scale requires freshness, coverage across long-tail watch histories, and low compute cost. Existing approximate nearest-neighbor (ANN) architectures cannot satisfy all three requirements at once: batch indexes go stale, while streaming scans demand high serving compute. We present Approximate Reverse Indexing (ARI), which exploits the asymmetry between serving query rates and candidate publish rates. At publish time, ARI matches active streams against a shared static seed index and writes them to key-value posting lists, keeping serving compute low while maintaining freshness. To satisfy coverage, ARI adds a 1-NN lookup over the same seed index at query time. We deployed ARI in YouTube Live's recommendation system, where it more than doubled item hit rate and increased live-stream views by 1.30% and daily engaged users by 1.16% over an exact reverse-indexing baseline using five times fewer seeds, while keeping serving compute independent of active corpus size.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ TimeVault: A B+ Tree with RCU-based Multi-Versioning 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.41404v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.41404v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Constantin Pestka, Marcus Paradies
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.41404v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU). And while RCU is indeed highly scalable, especially in read-heavy scenarios, RCU's potential extends beyond efficient synchronization. RCU implementations internally create and manage multiple versions of the protected data for synchronization purposes, but do not expose access to older versions to the user. At the same time, MVCC requires multi-version capabilities, such as access to older versions, which DBMSs typically implement separately on top of the used indexes. We present TimeVault, an RCU-based B+ tree that fuses both multi-versioning systems into one dual-purpose system. To this end, we extend traditional QSBR-RCU to Multi-Version RCU, which enables support for atomic range queries and time-travel queries. We further devise Speculative Traversal Locking, a novel, highly efficient locking scheme based on the existence guarantees provided by RCU. In workloads including writes or range queries, TimeVault achieves on average 2-4x and up to 160x higher throughput and up to three orders of magnitude lower tail latency than state-of-the-art indexes.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Scholarly Data Taxonomy Management: From Faithful Paper-Review Assignment to Scalable Panel Expansion <span class="chip">SIGMOD 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.41203v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.41203v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Daomin Ji, Zhifeng Bao, Hui Luo, Zi Huang, Kai Qin
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.41203v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Paper-reviewer assignment is a cornerstone of peer review, yet achieving high assignment quality at modern conference scale, where leading venues now receive tens of thousands of submissions, remains challenging on two fronts. First, existing affinity-estimation methods operate in flat lexical or embedding spaces without modeling hierarchical relations between topics, and therefore struggle to distinguish fine-grained expertise from broad topical overlap. Second, existing platforms treat the reviewer panel as fixed and conference-local, leaving program chairs to manually recruit additional reviewers when coverage gaps arise. We present TaxoReview, a scholarly data management system that addresses both limitations through a unified design principle: represent expertise and topics through coordinated taxonomy structures rather than flat embeddings. TaxoReview couples a Local Taxonomy Builder, which induces a conference-specific weighted taxonomy and scores affinity via tree-Wasserstein distance over leaf distributions, with a Global Taxonomy Index, a persistent, incrementally updated directed-acyclic taxonomy over canonical expertise atoms in a large expert lake, and a Global-Local Taxonomy Aligner that bridges the two with a calibrated tree-based proxy, enabling scalable expert retrieval. Experiments on several benchmarks show that TaxoReview improves affinity estimation over state-of-the-art baselines by up to 14.6%, produces a calibrated proxy that approximates the exact tree-Wasserstein score with Spearman correlation 0.91, and supports panel expansion over a lake of 240K experts at a cost comparable to flat indexing baselines.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Extended version (technical report) of the paper accepted to SIGMOD 2027, to appear in Proc. ACM Manag. Data 4, 6 (SIGMOD), Article 377</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Ledger: Learned Budget Allocation For Approximate Nearest Neighbor Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.41192v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.41192v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Raghav Mittal, Minghao Li, Nick Koudas, Gautam Das
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.41192v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Approximate nearest neighbor (ANN) search is increasingly used to power retrieval-augmented generation (a.k.a. RAG) pipelines, which are used to ground LLMs in external data. To keep retrieval accurate, existing methods set the search effort of a query before it runs, with the goal of hitting a predefined "recall target" at any cost. For a growing class of compute- or time-constrained workloads, this is not possible. Instead, their goal is to maximize recall under a fixed budget. Recall gains are known to diminish with search effort, and spending a budget uniformly across a query workload either (i) overspends effort on easy queries whose recall has flattened, or (ii) underspends it on hard queries whose recall is climbing. Adaptive methods, meanwhile, remain tied to recall targets. Either way, downstream tasks that operate under tight budgets suffer.
+  This paper presents the Learned Effort BuDGEting for Recall (a.k.a. Ledger) framework, which maximizes the total recall of a workload under a fixed budget of effort. Given a batch of queries, Ledger first executes a "probe" up to the sparse upper layer of a hierarchical graph (e.g., HNSW), where a sample of features tells us how hard a query is. Ledger then groups the queries with similar hardness feature points into hierarchical spherical clusters that are indexed by the Budget-Allocation tree, a.k.a. Ball-tree. The Ball-tree uses tables to record cost-recall growth across varying search efforts. With these tables, we show that our problem can be seen as an instance of the multiple-choice knapsack problem, which Ledger solves to allocate budgets across a mix of easy and hard queries in the workload. Ledger provides guarantees on the quality of budgets given and replaces both (a) fixed-effort searches and (b) recall-tuning methods (that are budget-agnostic) with fast and principled allocations.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>14 pages</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Fixed-Capacity Limits of Linearizable Mergeable Cardinality Sketches: Tight Bounds and CapPCSA 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40912v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.40912v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Bowen Jiang, Xue Wang, Tao Yao
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40912v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Strictly mergeable cardinality sketches evaluate COUNT(DISTINCT) across arbitrary aggregation trees with states bit-identical to sequential union. Variable-length or overflow-prone designs (e.g., Apache CPC and multi-cell Fishmonger) approach Pettie and Wang's linearizable Shannon-entropy floor of 1.980. Yet fixed-width Parquet columns and bounded-slot frames require zero-overflow (delta = 0) fixed wire capacity, where prior fixed-size linearizable sketches suffer memory-variance products (MVPs) strictly above 3.00 on 64-bit universes.
+  We close this gap with three contributions. First, we prove that deterministic fixed capacity raises the asymptotically tight linearizable limits to 2.45926 (+24.2% above 1.980) for inverse-Fisher MVP and 1.82043 (+11.8% above 1.62862) for state-change rate, alongside an implication-DAG criterion and linearizable top-collapse corollary. On matched 64-bit windows, a left-shifted integration window converges at O((ln ln d)/d) and certifies non-vacuous bounds 2.355-2.363. Second, we construct CapPCSA, a pooled-tail PCSA closure matching both limits asymptotically and certifying five 64-bit configurations with inverse-Fisher UB below 3.00 (+14.7%-+25.5% Exact / +14.9%-+26.9% Fast above matched lower bounds), paired with zero-allocation delta = 0 codecs (CapPCSA-Fast, 15.9-34.3 us at g = 2,048 on M5; RawEF). Across 16 real-hash phases, Fast achieves 2.79-2.83 mean MVP (cutting 23.6%-26.5% vs. ExaLogLog-28/32b). Dual-host and Parquet runs map the system trade-offs: CapPCSA leads fixed-wire catalog size and FLBA NONE/LZ4 storage, ties ULL-8b and CPC on 16-phase ZSTD MVP, and trades higher working RAM and small-n hashing cost for provable delta = 0. Third, we prove a continuous smoothed ExaLogLog relaxation diverges as (ln Lambda + ln ln Lambda)/I_0 + O(1) for Lambda = log_2 log_2 U.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>15 pages, 4 figures, 6 tables; includes supplemental proofs and parameter certificates in Appendices A-D</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ MOON, an Operational Modeling of the Medical Pathway 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40716v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.40716v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jean Hommet, Daniel Cussol
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40716v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>The use of digitized medical records is growing in importance. Unfortunately digitized medical records suffer from a lack of coordination between medical actors and medical departments, furthermore the proposed standards focus more on data than on medical practices themselves. In this context, reconstructing a patient's global medical history is virtually impossible. Even worse, the management of this global medical pathway falls to the patient, who lacks the necessary medical knowledge to handle it efficiently. We propose a new framework named MOON whose underlying concepts and structures allow for a specification of medical practices across virtually any medical field and then can describe any medical pathway involving the specified practices. This approach also enables the creation of comprehensive, patient-centered medical records that can be shared among all medical stakeholders. Adopting this type of framework would help improve the efficiency of care and, consequently, patient health.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Article soumis {à} IEEE Journal of Biomedical and Health Informatics</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Adapting Graph Construction with Learned Matrices for Cross-Modal Vector Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40712v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Zekai Wu, Rong-Hua Li, Junjie Yao, Qiangqiang Dai, Guoren Wang, Xiaowei Zhu, Kai Zeng
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40712v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Recent advances in multimodal retrieval-augmented generation (RAG) have increased the demand for efficient out-of-distribution (OOD) vector search, in which query and base vectors follow different distributions. Mainstream graph-based indexes perform well for in-distribution (ID) queries but often require substantially more distance computations for OOD queries to achieve the same recall. Although existing OOD methods use sampled queries to improve graph construction, searches still need to examine many candidates. In this paper, we propose Matrix, a graph-based index that learns how to adjust distances during graph construction. Specifically, we derive a unique symmetric positive definite matrix that matches the second moments of distance differences for transformed base vectors and OOD queries. We also prove that paired transformations preserve the original query distances during graph repair. To further improve search efficiency, we learn a binary tree from sampled OOD queries and their nearest neighbors to quickly select suitable entry vertices. Extensive experiments on four real-world OOD datasets show that, at matched Recall@10, Matrix achieves up to 2.97x the throughput of the fastest state-of-the-art OOD index and up to 43% fewer distance computations than the baseline with the lowest count, while maintaining a modest index cost.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Blocked Bloom Filters for Overlap Estimation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.40431v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.40431v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Alexandre Evfimievski, Anup Rao, Yeshwanth Vijayakumar, Tung Mai
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.40431v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Estimating the cardinality of set overlaps and set-algebra expressions over sketched sets is a common operation in marketing research and audience analytics. We develop efficient methods for these estimates over large-capacity single and blocked Bloom filters (BFs). We study cardinality and overlap estimation from truncated BFs and derive first-order variance approximations to guide partial-read budgeting. We extend these estimators to multi-block Bloom filters (MBFs) that partition a sketch into hash-routed blocks for efficient parallelization in relational databases. Truncation in MBFs becomes a choice of how many blocks we must read. Building on this, we give a three-phase method for accuracy-limited cardinality estimation of set-algebra expressions and implement it for pairwise overlaps, where reading only enough blocks to meet a user-specified precision yields a 10-100x speedup. We scale the method to the cross-overlap problem: estimating all pairwise overlaps between two collections of MBFs to the same target accuracy. Our SQL cross-overlap implementation controls I/O and storage costs through careful shared-block management, adaptive batching, and compressed block representation. We adapt a known rANS codec to compress run-length encoded sparse bit-vectors to within a few percent of the Shannon bound. We evaluate the framework on Snowflake and analyze how MBF parameters shape the accuracy vs. efficiency vs. storage trade-off.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Pre-Execution Plan Selection for Approximate Vector Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2610.41407v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2610.41407v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Adithya Ramanatha, Sanskar S. Singh, Maya Ramanath
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2610.41407v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Vector search is now a database operator with many physical implementations. Index families, parameter settings, and compression levels each trade cost against fidelity, the fraction of a query's exact top-k neighbors that a configuration returns. Deployments nevertheless choose one configuration offline and run every query on it. They are sized for their hardest queries and overpay for the rest. On 5.8M LAION image-caption pairs with four embedding models, running each query on the cheapest configuration that suffices for it would roughly halve the cost in a typical setting. Capturing this saving requires predicting, before any search runs, how each configuration will do on a query. This is hard, because fidelity is defined by the exact search that approximate indexes avoid. We show that a query's position in the embedding space predicts it, and that the prediction must be kept per configuration. We study two estimators trained once on a labeled sample. A small neural network maps the query vector to a probability per configuration. A fidelity synopsis records, like an optimizer histogram, how often each configuration met the target in each region of the space. A budget rule turns either estimate into a per-query choice, tuned so that the workload misses the target no more often than a static deployment is allowed to. Against the best static choice among the 11 configurations we built, selection costs a median of 0.59x with the network and 0.70x with the synopsis. An advisor in the style of relational index advisors chooses which configurations to build. Three configurations keep the saving, at a fraction of the memory and labeling cost of the full catalog. Costs are estimated from per-configuration latencies measured with full batches.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>29 pages, 12 figures</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ VOS: Variate Ordering Strategies for Skyline Query Optimization 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2608.26464v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2608.26464v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Abhinav Gorantla, Pratanu Mandal, K. Selçuk Candan, Maria Luisa Sapino
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2608.26464v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Efficiency of skyline algorithms is highly influenced by the underlying data characteristics. Traditionally, optimization efforts have focused on minimizing the total number of tuple-pair dominance checks to improve query performance. However, in practice, a dominance check between two tuples does not necessarily require evaluating dominance relationships for each and every preference attribute of the data and this creates a disconnect between dominance checks optimization and query execution performance. In this paper, we argue that skyline algorithms need to optimize total per-attribute dominance checks, along with per-tuple dominance checks and that, for both of these goals, the ordering of the attributes (or variates) can have a substantial impact on the efficiency of skyline computation. Based on this premise, we present several strategies for identifying an effective variate order to minimize redundant attribute comparisons. Extensive experiments on both synthetic and real-world datasets, and on both scalar and SIMD architectures, confirm the effectiveness of the proposed approach in reducing computational overhead and improving skyline query performance.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Accepted to 2026 IEEE International Conference on Big Data</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ A Comparative Study of Importance Attribution to Columns in Deep Learning over Relational Databases 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.05986v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.05986v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Hila Levi-Yosefi, Shunit Agmon, Ester Livshits, Agapi Rissaki, Benny Kimelfeld
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.05986v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Deep learning over relational databases has led to increasingly effective prediction models, motivating a growing need to explain their behavior. We study explanation methods that assign importance scores to individual database attributes, focusing on a fundamental question: to what extent does the choice of importance-attribution method matter? We develop a methodology to systematically compare importance-attribution methods and analyze their similarities and differences. In particular, we study two aspects of the explanations: which attributes they deem important, captured by differences in attribute rankings, and how importance scores vary across attributes, captured by differences in score distributions. We further investigate whether these differences are reflected in the conventional measure of explanation quality, fidelity.
+  We apply our methodology in an extensive empirical study of four methods: Monte Carlo Shapley, Kernel SHAP, single-attribute impact, and mask learning. We experiment with multiple datasets and tasks using two RDL architectures: heterogeneous GraphSAGE and Relational Graph Transformers. Our experiments show that explanation methods behave differently depending on the prediction type: regression or classification. In regression, most methods exhibit high agreement in attribute rankings, whereas classification yields considerably less consensus. Notably, while mask learning frequently diverges in its importance distributions, Shapley-based methods and single-attribute impact often converge to similar explanations. This suggests that, in many settings, single-attribute impact can replace Shapley at substantially lower computational cost. Overall, our study provides methodological tools for comparing importance-attribution methods, and empirical evidence that their choice has important consequences for interpreting relational deep learning models.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>

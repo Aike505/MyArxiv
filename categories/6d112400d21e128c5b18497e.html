@@ -1,0 +1,767 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ dfArena: An Empirical Study of Coding Agent Behavior in DataFrame Programming 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04701v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04701v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Weizheng Lu, Zhaoyang Ma, Yanjie Gao, Wei Lu, Yueguo Chen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04701v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>As enterprises increasingly adopt AI agents for data analytics, coding agents are emerging as a natural-language interface for building DataFrame-based analysis and preparation workflows. In practice, users may start with unclear requests, refine them through multiple rounds of interaction, and target backends beyond widely used pandas, such as PySpark. In this setting, it remains unclear how reliably agents interpret users' requirements and generate correct DataFrame programs across backends. We present dfArena, an evaluation framework for agentic DataFrame programming. It comprises 472 curated workloads from DataAgentBench, PrepBench, and PandasBench, covering natural-language-driven DataFrame generation and pandas workflow migration. We evaluate configurations based on five models and three agent harnesses on pandas, Polars, Ibis, and PySpark, examining correctness, human-agent interaction behavior, failure mechanisms, and API cost. Our findings reveal three patterns. First, as model capability improves, the main bottleneck shifts from code implementation toward requirement interpretation; with users' clarified requirements, DataFrame backends' differences pose little obstacle to the strongest model. Second, user clarification can help agents resolve unclear requirements, but imprecise replies can be harmful, particularly for strong models. A reusable clarification skill improves the weaker evaluated model's accuracy but provides no gain for the strongest model, suggesting that it may already possess some of the clarification capabilities described by the skill. Third, when the budget allows, stronger models can offer better value on harder workloads. These findings inform when to rely on coding agents, how to communicate analytical requirements, and how to select models and harnesses.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>24 pages, including references and appendices. Code and evaluation artifacts: https://github.com/luweizheng/dfArena</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Supporting Time Series and Tabular Foundation Models in BigQuery 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.03125v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.03125v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Haoming Chen, Qiang Hao, Xi Cheng, Haiyang Qi, Jenny Ortiz, Jiashang Liu, Chaoyi Shen, Zehao Xu, Omid Fatemieh, Jing Jing Long, Yichen Zhou, Rajat Sen, Weihao Kong, Ayush Jain, Erez Louidor Ilan, Petros Mol, Abhimanyu Das, Steve Thomas, Weijie Shen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.03125v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Traditional database machine learning (DBMS-ML) systems rely on task-specific model training, which introduces operational complexity, resource-intensive training phases, and artifact-management overhead. Foundation Models (FMs) for time series (e.g., TimesFM) and tabular data (e.g., TabFM) enable training-free SQL inference -- via zero-shot forecasting and in-context learning -- directly on database tables. However, integrating multi-hundred-million-parameter models into a distributed query engine like BigQuery presents severe challenges in worker memory consumption, quadratic O(n^2 + nm^2) attention complexity, and distributed execution alignment.
+  In this paper, we present the design and production deployment of native TimesFM (AI.FORECAST) and TabFM (AI.PREDICT) in BigQuery. To address their distinct computational bottlenecks, we develop tailored execution architectures and systems optimizations: for TabFM, a decoupled two-stage prefill-decode architecture with 1 MB chunked Key-Value cache broadcast, stage-scoped shared-memory reuse, and deterministic class-balanced subsampling eliminates redundant in-context learning across workers and bounds per-worker decode memory; for TimesFM, a one-stage hash-partitioned C++ TFLite runtime delivers a 2.29x speedup over Python PyTorch, while 8-bit integer quantization provides an additional 2.53x resident memory reduction (4.15x combined) and 3.58x faster cold initialization with a -0.29% mean MASE shift. We evaluate our system across 56 GIFT-Eval time series benchmarks, enterprise forecasting workloads scaling to 10 million time series, and 51 TabArena tabular tasks. Our results prove the effectiveness of the integration, demonstrating that zero-shot foundation models scale to billions of rows and match or outperform fully trained models like XGBoost without manual training pipelines.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ ReGenSQL: A Hybrid Query Rewrite Framework with Genetic Improvement and Large Language Models 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04539v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04539v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Hassan Kandil, Carol Hanna, Justyna Petke
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04539v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Optimising SQL query execution remains a core challenge in relational database systems, as semantically equivalent queries can differ in runtime by several orders of magnitude. Traditional optimisers often misestimate costs and fail to explore the full transformation space, while recent Large Language Model (LLM)-based approaches generate promising rewrites but typically settle on a single candidate without systematic search. This work presents ReGenSQL, a hybrid framework that integrates Genetic Improvement (GI) with retrieval-augmented LLM guidance to explore query rewrites more effectively. ReGenSQL leverages Apache Calcite's verified transformation rules to ensure semantic correctness, uses R-Bot to seed diverse LLM-informed candidates, and applies evolutionary search to refine rewrites under fitness functions based on either estimated or actual execution cost. Evaluation on the TPC-H benchmark demonstrates that ReGenSQL achieves a clear trade-off between efficiency and effectiveness. In effectiveness-focused settings, the LLM+GI variant with execution latency fitness reduces execution time by 50.5% on average, with 39.7% median and 91.0% 75th-percentile latency, surpassing state-of-the-art systems in both query coverage and number of improvements. In efficiency-focused settings, the GI-only configuration attains a mean rewrite latency of just 5s, nearly 36x faster than the baseline, while still delivering competitive performance gains without the computational and monetary overhead of LLMs. Evaluations on DSB and JOB further demonstrate transfer beyond TPC-H, with ReGenSQL improving up to 50.0% and 23.0% of queries, respectively, versus 13.16% and 3.54% for the baseline. Overall, our findings demonstrate that GI alone is a strong optimisation strategy and that LLM guidance provides situational benefits, making ReGenSQL a robust and adaptable approach to SQL query rewriting.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ <span class="highlight-title">Benchmark</span>ing Topological Queries in Pangenome Graphs 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04185v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04185v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Rémi Morvan, Iovka Boneva, Charles Paperman, Camille Marchet
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04185v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Pangenome graphs represent the complete genomes of multiple individuals as annotated graphs. Their nodes represent nucleotide (A, C, G, T) sequences originating from the genomes. Biological variations (e.g. substitutions, insertions, or deletions of nucleotides) manifest in these graphs as topological patterns, many of which involve paths with unbounded length. The large size of pangenome graphs calls for the use of database technology to process them, while the nature of the patterns requires expressive query languages.
+  This work studies how database engines can be used to query these graphs. We identify biologically relevant patterns and express them in the most common query languages of relational and graph database engines (recursive SQL, SQL/PGQ, SPARQL, Cypher and Datalog). Additionally, we consider hybrid approaches that run graph algorithms on data stored in a database. For each technology, we discuss the schema choices that make the best use of it. Finally, we benchmark the performance of selected engines on real pangenomes of up to 40 million nodes and 2 billion nucleotides.
+  While this work pinpoints the limitations of some query languages and engines we tested, our primary goal is to give the database community insight into the specific expressiveness and performance needed by the bioinformatics community.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04074v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04074v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yuanyi Wang, Guanghao Zhu, Yanggan Gu, Su Lu, Yifan Yang, Xijun Xiang, Xuhuan Li, Kunxi Li, Zihao Wang, Zhaoyi Yan, Congkai Xie, Jianmin Wu, Hongxia Yang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04074v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstructured files and execute merges in a stateless, one-shot manner, leading to excessive I/O, redundant parameter scans, and poor scalability. In this paper, we present MergePipe, a data management system for scalable LLM merging. MergePipe is the first system that treats LLM merging as a data management and execution problem, and introduces a catalog-driven abstraction over model parameters, merge plans, and execution lineage. At its core, MergePipe employs a cost-aware planner that explicitly models expert parameter I/O and enforces user-specified I/O budgets, followed by an execution engine that materializes complete merged checkpoints with replayable manifests. Our key insight is that while base model reads and output writes are unavoidable, expert parameter reads dominate merge cost and constitute the primary controllable optimization target. By making expert access budget-aware throughout planning and execution, MergePipe reduces repeated full-expert scans. On real-world foundation-model checkpoints with growing pools of specialized experts, MergePipe reduces expert reads by up to 78.7% under a 25% I/O budget and achieves a 6.86x end-to-end speedup when repeated merges reuse operator preparation. Across eight benchmarks, dense and sparse merges remain competitive at about one-quarter expert access and can outperform full-read merging. Our system is available at https://github.com/wyy-code/mergepipe.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ VeriMig: A Verification-Gated LLM Framework for Sybase ASE to SQL Server Migration 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04670v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04670v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Prasad Manda, Sharath Chandra Kampili, Pramod Begur Nagaraj
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04670v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) can translate SAP Adaptive Server Enterprise (ASE) Transact-SQL to Microsoft SQL Server, but a translation that compiles may still behave differently. We present VeriMig, a framework that checks each translation with four gates: deployment, a lint for remaining ASE constructs, differential execution against a reviewed reference translation, and data reconciliation. Only the first two gates give feedback to the model's repair loop, so the references never shape the translations they score. We contribute a taxonomy of 15 categories of dialect differences, a corpus of 46 development cases and 6 held-out procedures, and an evaluation of 5 locally hosted code models. Without an ASE server, expected behaviour comes from reference translations; 14 rely on documented, not executed, ASE semantics. For the strongest local model, agreement with the references rises from 53.0% with a plain prompt to 81.1% with a checklist of known dialect differences and 87.9% with the repair loop. The checklist improves all five local models; the further gain from repair is not significant. Of the plain-prompt translations, 40.2% compile and pass the lint yet disagree with the reference, and on the held-out procedures agreement is 33.3% with the plain prompt and 66.7% with the repair loop. A hosted reference model reaches 97.0% with the plain prompt and 100.0% with the checklist, so these failures are mainly a property of smaller local models. A fault-injection study shows that only a per-row hash over an unambiguous row encoding detects every tested data fault. All artifacts are released.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Accepted for publication in the 2026 International Conference on Artificial Intelligence Centric Systems, Services, and Applications (AISSA). 8 pages, 4 figures, 6 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Isolation-Aware Migration from Legacy Relational Databases to Distributed SQL: Measuring and Containing Transaction Retry Risk in AI-Assisted Modernization 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04651v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04651v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Sharath Chandra Kampili
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04651v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) are increasingly used to translate schemas and procedural code when enterprises migrate from single-node relational databases to distributed SQL systems. Translation, however, addresses only syntax. When the target uses optimistic, serializable concurrency control, applications written for lock-based read-committed isolation encounter serialization aborts that the original code never handled, and these failures surface under production contention rather than in functional testing. We treat this behavioral gap as a first-class migration concern. We propose eight architecture patterns that wrap probabilistic LLM translation in deterministic verification, and we integrate them into a reference architecture whose cutover is governed by service level objectives. We then evaluate the behavioral core empirically. On a single-hot-row read-modify-write microbenchmark at 32 concurrent clients, two serializable configurations abort 79-86% of transaction attempts. A read-committed configuration aborts none, but for this code it permits lost updates. Welch tests show that the gap between serializable and read-committed isolation is significant from four clients upward. The two serializable engines differ by a smaller, though significant, 6-9 percentage points. Aborts vanish when clients stop sharing rows. A bounded retry envelope converts almost all aborts into commits, at a 5.5-fold throughput cost relative to read committed. On a mixed workload, unmodified code exposes application-visible failures in 11-28% of transactions. Wrapping scanner-flagged transactions in the envelope removes 99.3% of these failures, with a throughput cost that is significant only at 32 clients. A heuristic isolation risk scanner classifies all 21 objects of a small author-built corpus correctly; the 95% confidence interval for its recall is 0.74-1.00.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Accepted for publication in the 2026 Germany India Conference on Innovation, Technology and Engineering (GICITE). 9 pages, 3 figures, 9 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ MARS: Multi-Vector Retrieval with Fine-Grained Filtering on CPUs and SSDs 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04573v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04573v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Juelin Liu, Yanqi Chen, Qi Qi, Alexandra Meliou, Marco Serafini
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04573v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Multi-vector retrieval, which represents queries and documents as sets of vectors, has become an important primitive for text and multimodal retrieval, with emerging applications in biological sequence analysis. However, its high computational cost and large index make it expensive to serve. Existing CPU engines mitigate these costs by filtering candidates before reranking and compressing embeddings, but their computation still limits their throughput and the in-DRAM index becomes costly as corpora grow. We present MARS, a CPU engine that can serve its whole index from much cheaper SSD with efficient computation and storage access. MARS speeds up merging partial scores and scoring candidates with partitioned document-score reduction and MaxSim scoring on matrix units, and reduces wasted SSD bandwidth with similarity-based placement and uncertainty-guided reranking. We evaluate MARS against five state-of-the-art in-memory engines on three ColBERTv2 corpora and against PLAID on two larger ones. With its whole index on SSD, MARS achieves up to 7.9x (4.4x on geometric mean) the throughput of the fastest state-of-the-art engine at Recall@100 >= 0.95 while using 77-174x less DRAM than that engine. With its whole index in DRAM, it achieves up to 30x (20x), and with only its one-bit codes in DRAM, it retains 81% of that throughput on geometric mean with 29% of the memory on average. On the larger corpora, with up to 7.9 billion token vectors, all-SSD MARS achieves 12-19x the throughput of PLAID while using at most 13.9 GiB of DRAM.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04567v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04567v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Xuefeng Xu, Graham Cormode, Hakan Ferhatosmanoglu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04567v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Vector search is a core operation in systems for recommendation and retrieval-augmented generation, but query embeddings can reveal sensitive information. Private vector search must hide not only the query itself but also the data-dependent search path, while keeping retrieval accurate and affordable at scale. Existing private vector search methods either incur high server-side computation, require many rounds of client-server interaction, or suffer from poor retrieval quality. We present SPRINT, a private-search framework that treats search as a sequence of fixed-size retrieval steps: the server privately returns candidates, while the client scores them and chooses what to explore next. This separation lets the client make query-dependent search decisions without exposing them to the server. SPRINT realizes this design with a balanced hierarchy whose levels can be retrieved independently using private information retrieval (PIR), with sibling vectors packed to reduce PIR work. The hierarchy supports progressive results and a tunable logarithmic number of rounds, while total server-side computation is sublinear in the database size, without an additional multiplicative dependence on the number of rounds. SPRINT also shares retrieved candidates across a batch of queries, reducing amortized server computation. Experiments on real-world datasets show significantly improved accuracy-efficiency trade-offs over existing methods and substantial benefits from batched query processing.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>24 pages</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ VISTA: Verifiable Index Synthesis for Trusted ANN 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.03847v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.03847v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Zipeng Qiu, Chenyue Li, Fengmei Jin, Binhang Yuan
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.03847v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Zero-knowledge (ZK) proofs can be used by a vector-search service to verify approximate nearest-neighbor (ANN) search over a committed index without revealing private vectors. However, these query proofs do not verify how the index was constructed: a provider can omit records and still pass every subsequent query proof. To address this gap, we present VISTA, Verifiable Index Synthesis for Trusted ANN, which enables a client to verify that a random projection forest (RPF) was faithfully constructed from a committed raw database without accessing the data or rebuilding the index. Rather than verifying construction step by step, VISTA directly verifies the resulting index by organizing the RPF into fixed-capacity buckets: bucket proofs verify each record's splitting constraints, while order-independent record summaries verify that each tree holds exactly the committed records. For subsequent queries, VISTA reuses the resulting construction certificate to verify routing and candidate reranking, linking search results back to the committed database. On SIFT1M and GIST1M, our Plonky2 prototype keeps per-proof memory within server RAM, scales parallel proving by up to 6.8x, and keeps query proofs under 10 MiB with 0.13-2.7 s verification. Routing via public PCA further lifts GIST recall, while folding its linear map into the record summary cuts construction proving work by up to 57%.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ A privacy-assessed synthetic cohort of longitudinal laboratory and diabetes-clinic histories: generation, fidelity, usefulness and limits 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.03551v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.03551v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        M. Amin Yazdi
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.03551v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Longitudinal laboratory and diabetes-clinic records from Iran are not available for independent research. We describe a synthetic cohort generated from the records of a clinical laboratory and a diabetes clinic covering 2012 to 2025. Edition 1 contains 194,745 synthetic patient histories, of which 12,456 carry a structured diabetes-clinic profile with medicines, vital signs, visit questions and clinical risk scores. Sequential conditional tree models generated the laboratory histories and a separate layer generated the clinic documentation. Models trained on the edition alone and tested on real held-back patients reached areas under the ROC curve of 0.729, 0.850 and 0.710 for a subsequent high glycated haemoglobin, fasting glucose and LDL cholesterol result. Privacy was assessed empirically by comparing patients whose records were used with patients whose records were not: membership could not be told apart from chance and no sensitive field was easier to infer for the former. The clinic layer remains distinguishable from real records, several clinic fidelity checks fail, the privacy rules were revised after earlier results were known, and the edition carries no formal privacy guarantee. The edition is licensed to named recipients; an evaluation sample is openly available.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Rewind-HNSW: Memory-Efficient Rewindable HNSW 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.03064v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.03064v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Victor Harry Shea, Qi Chen, Baotong Lu, Qianxi Zhang, Tianzheng Wang, Kaisong Huang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.03064v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Hierarchical navigable small world (HNSW) indexes are widely used for in-memory approximate nearest neighbor search. Increasingly, many applications also require support for querying earlier states of an evolving vector collection, such as agent memory services whose revisions need to be inspected or rolled back. However, providing such versioning support in HNSW is non-trivial: search follows graph topology which is rewired by vector inserts and replacements, so searching for an earlier version requires that version's topology, not only visible vectors. Existing approaches often keep a full index per version or per update, which bloat memory usage and add non-trivial performance overhead.
+  We present Rewind-HNSW, a memory-efficient, multi-version HNSW index that retains high query performance. The key idea is to version the graph at the granularity of individual adjacency lists. Rewind-HNSW stores each vector and its latest adjacency list only once, and rolls back to older versions on demand using reverse deltas that store older adjacency lists as differences from newer ones. Each historical query traverses exactly the graph of its target version. Rewind-HNSW uses on average 86.9% less memory than prior approaches on various datasets, while retaining high performance for querying the latest index version.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Ultra-fast GPU Graph ANNS via Accuracy-Efficiency Co-design 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.03007v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.03007v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        ZeAi Sun, Xuhao Chen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.03007v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>GPUs have been used to accelerate approximate nearest neighbor search (ANNS). While recent quantized graph ANNS has made significant progress on CPU, we find that directly porting CPU-side methods to GPU is ineffective. This is because using quantized distances to rank the beam perturbs traversal paths, increases search hops, and can offset the savings from cheaper distance computation.
+  We present fastGANN, an accuracy- and hardware-aware GPU graph-ANNS method, to adaptively find the best accuracy-work balance and enhance GPU hardware utilization. fastGANN adopts a hybrid-precision search strategy. It preserves exact distances for precision-critical decisions, including beam ranking and expander selection, while using quantized estimates only for error-tolerant neighbor pruning. This reduces exact vector accesses without degrading convergence speed. However, pruning alone does not fully unlock the GPU; it leaves bandwidth underutilized. We thus introduce hardware-aware speculative expansion to explore multiple beam nodes per iteration, so that the work/bandwidth saved by pruning is converted into more parallelism. We also introduce a bounded phase-adaptive controller that adjusts pruning online from search progress and derives the speculation degree analytically from GPU bandwidth and occupancy, avoiding manual tuning. On an L40S GPU, across six datasets, fastGANN improves QPS at 95% recall@100 on average (geomean) by 6.5x over CAGRA, 5.2x over PathWeaver, and 4.6x over Jasper. We consistently observe significant speedups across various GPU models, graph types/degrees, recall targets, and quantizers. fastGANN scales to multi-GPU and outperforms cuVS by 3.4x on four H200 GPUs at billion scale.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.02918v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.02918v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.02918v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high monetary cost. Existing engines apply over-parameterized generative models to discrete relational predicates (Booleans, Enums, and Scores) and optimize semantic operators in isolation without global quality control. We present UniBays, a scalable semantic database system that couples high-throughput, non-generative decision models with principled pruning and global optimization. Because decision models still lag relational operators and output uncalibrated raw scores, UniBays executes queries in three stages: (1) Yannakakis-inspired relational reduction over the query skeleton to eliminate unqualified tuples before semantic evaluation; (2) a reusable, proposition-based semantic index that derives record-level necessary conditions to screen candidates across queries and data snapshots; and (3) a quality-aware global optimizer over Boolean query lineage that uses online score-bin calibration, batched inference, and selective frontier-LLM escalation to jointly minimize cost and latency under query-level precision and recall targets. Evaluated on SemBench and two new workloads (Shelob-Maintenance and Shelob-Ops built on TPC-DS) against Palimpzest, LOTUS, and SEMA, UniBays achieves the lowest latency on all 21 SemBench queries (56.8x-82.4x faster, 3.2x-7.9x cheaper, and highest mean quality at 0.858). On Shelob--whose multi-join candidate spaces reach over a billion combinations and where baselines hit the 2,000 s timeout on most queries--UniBays completes all 27 query instances in 5.8-209.4 s with F1 scores of 0.77-1.00.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Diagnose Before You Tune: <span class="highlight-title">Agentic</span> Bottleneck Diagnosis for Database Tuning 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.01313v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.01313v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Xinyue Yang, Chaozheng Wang, Chen Zheng, Heng Zhang, Yanjun Wu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.01313v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Modern database management systems (DBMSs) expose hundreds of configuration knobs, making effective performance tuning a long-standing challenge. Although recent automated tuning systems have shown promising results, they often search within a predetermined subset of knobs and insufficiently account for changing runtime bottlenecks during tuning. As a result, they may incur unnecessary trial-and-error, prolonging the tuning process and potentially yielding suboptimal performance. In this paper, we propose DiagTune, an agentic database tuning framework built on a diagnose-before-you-tune principle that iteratively diagnose and resolve resource bottlenecks to enhance tuning process. Specifically, we (1) design a structured bottleneck diagnosis mechanism that coordinates specialized large language model (LLM) agents across seven resource categories to distill runtime state into unified evidence documents; (2) develop an adaptive bottleneck selection strategy that balances bottleneck severity estimates, discounted historical reward, and exploration to favor severe bottlenecks while avoiding stagnation on exhausted ones and uncovering under-explored potential; and (3) formulate an evidence-guided recommendation mechanism in which an LLM-based decision agent draws on the selected diagnostic evidence to derive targeted knob adjustments for alleviating the identified bottleneck. Evaluations demonstrate that compared to the state-of-the-art baseline, DiagTune improves performance by 106.72% and converges 2.3x faster on average.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.27910v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.27910v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Aadharsh Kannan, Robert Bruckner, Philip A. Bernstein
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.27910v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Business data systems must determine whether records refer to the same entity and retrieve records satisfying requests whose decisive properties are implicit. As agents act on these records, both tasks require auditable reasons. Dense embeddings perform well but offer opaque coordinates, cannot be filtered by meaning, and require corpus re-encoding to add new properties. We propose interpretable embeddings built from decision columns: each column stores a decision model's calibrated answer to a natural-language question, with outcomes yes, no, or not stated. A record's embedding is its answers across an ordered set of questions. Similarity decomposes exactly into per-question contributions, and new questions add coordinates without altering existing ones.
+  On public product benchmarks, question-space retrieval matches dense candidate generation statistically in a retrieve-then-verify entity matcher, while providing exact explanations for accepted matches. Questions derived from retrieval failures triple mean reciprocal rank without re-encoding prior answers. For search, inferring the attributes of a suitable result outperforms encoding only the literal request, and combining question-space and dense scores improves retrieval, though not at our prespecified confidence threshold. A single small neural network predicts the full interpretable vector from an existing dense embedding, enabling corpus backfilling from a few thousand labeled rows at roughly 1/200 the cost. We position interpretable embeddings as a complementary, readable retrieval channel for explaining matches, filtering on attributes, and extending indexes as failures expose missing facts.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>25 pages, 7 figures, including appendices. Evaluations on WDC Products and STaRK-Amazon</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Revisiting the Algebraic Foundation of Relational Data 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2607.26356v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2607.26356v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yisu Remy Wang, Paul Talma
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2607.26356v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>We revisit Tarski's Algebra of Relations (TAR), an old formalism of relations predating Codd's relational algebra by over 100 years, as a new foundation for relational databases. We argue TAR provides a better abstraction at both the semantic level and the physical level, in the context of modern application code and system architecture. To demonstrate the strengths of TAR, we design and implement Prela, a compositional and controllable query language, and show that queries written in Prela are concise, clear, and efficient.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ The Importance of Parameters in Database Queries 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2401.04606v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2401.04606v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Amir Gilad, Martin Grohe, Benny Kimelfeld, Peter Lindner, Christoph Standke
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2401.04606v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>We propose and study a framework for quantifying the importance of the choices of parameter values to the result of a query over a database. These parameters occur as constants in logical queries, such as conjunctive queries. In our framework, the importance of a parameter is its SHAP score - a popular instantiation of the game-theoretic Shapley value to measure the importance of feature values in machine learning models. We make the case for the rationale of using this score by explaining the intuition behind SHAP, and by showing that we arrive at this score in two different, apparently opposing, approaches to quantifying the contribution of a parameter. The application of SHAP requires two components in addition to the query and the database: (a) a probability distribution over the combinations of parameter values, and (b) a utility function that measures the similarity between the result for the original parameters and the result for hypothetical parameters. The main question addressed in the paper is the complexity of calculating the SHAP score for different distributions and similarity measures. In particular, we devise polynomial-time algorithms for the case of full acyclic conjunctive queries for certain (natural) similarity functions. We extend our results to conjunctive queries with parameterized filters (e.g., inequalities between variables and parameters). We also illustrate the application of our results to "why-not" explanations (aiming to explain the absence of a query answer), where we consider the task of quantifying the contribution of query components to the elimination of a non-answer in consideration. Finally, we discuss a simple approximation technique for the case of correlated parameters.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Read Boundaries in Agent Memory: Consistency, Completeness, and Repair 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.19264v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.19264v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Haoting Qiu, Qibai Chen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.19264v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Agent-memory services assemble evidence through several reads across connections or stores. An update between those reads can pair an assertion with source content from another revision. We protect the complete recall, including enrichment and materialization, and evaluate the resulting evidence and service behavior in Hindsight and Cognee. A 600-run Cognee study compares unprotected recall, a repeated recall, a read/write lock, and optimistic epoch validation under default incremental updates and full rebuilds. At approximately 20 recalls/s, unprotected default updates yield 199 conflicting responses among 12,010 scheduled recalls with spaced writes and 284 among 12,010 with bursts. The lock and epoch validation each deliver complete, compatible evidence for all 24,020 default-update recalls. With default bursts, epoch validation reduces update p95 by 109 ms while adding 290 ms to recall p95 relative to the lock. A separate 160-run incremental-failure study distinguishes mixed revisions from complete new derived content whose canonical source record remains old. Both protected policies refuse service after failure; the first default retry restores all 80 fault runs through native full-rebuild fallback. In Hindsight, a shared PostgreSQL snapshot removes the mismatch in ten controlled pairs, with recall p95 rising from 19 ms to 29 ms. These results identify the read boundary needed for coherent evidence and the publication and recovery conditions governing service after an update fails.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Accepted by IEEE CCWC 2027</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ LAPRAS : Learning-Augmented PRivate Answering for linear query Streams <span class="chip">ICML 2026</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2605.01960v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2605.01960v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Pranay Mundra, Adam Sealfon, Ziteng Sun, Quanquan C. Liu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2605.01960v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Modern database workloads are highly predictable: query streams are dominated by recurring jobs and templates, even when their arrival order is not known in advance. This motivates a learning-augmented view of online differentially private (DP) analytics: can algorithms utilize predictions about which queries will occur to improve utility under a single global privacy budget, while remaining robust when predictions are wrong? We study online DP query answering, where a curator must answer a stream $Q$ of $S$ linear queries arriving in uniformly random order under privacy budget $(ε,δ)$. We present LAPRAS, which assumes access to an oracle that outputs a prediction set of queries likely to appear in the stream and uses it to guide privacy spending. LAPRAS answers predicted queries using the offline-optimal Matrix Mechanism and answers the remaining queries online from a residual budget. To pace spending across an unknown number of unpredicted queries, we introduce Smooth Allocation, which forms an unbiased stopping-time estimate $\widehat{B}$ from the first $T=Θ(\log^2 S)$ unpredicted queries and continuously recalibrates per-query expenditure. Empirically, over two real datasets, we validate the intended consistency--robustness trade-off: LAPRAS achieves near-offline utility under high overlap and degrades gracefully to baseline-level performance when overlap is low.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Published at ICML 2026. Project page: https://lapras-query.netlify.app</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ GenDB-V: AI-Generated and Formally Verified Database Systems 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.02779v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.02779v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jiale Lao, Immanuel Trummer
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.02779v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>For over 50 years, the database community has developed many successful engines to answer two questions: how can database systems run faster, and how to ensure their correctness? Our experience shows that performance depends on hardware and workloads. As both change over time, we repeatedly redesign and rebuild database systems, a time-consuming and expensive process. Correctness remains another challenge: recent studies continue to uncover wrong-answer bugs even in mature engines, despite years of development and testing. We present GenDB-V, a system that enables AI agents to synthesize database engines specialized to hardware and workloads for performance, and formally verified for correctness. It supports specialized implementations of SQL templates and general-purpose engines. First, we develop SQLSpec to formalize SQL semantics and deterministically construct fixed, implementation-agnostic synthesis targets. Second, we enable joint synthesis of fast code and formal proofs through storage-execution co-optimization, performance-first exploration, three-layer modular proofs that bridge low-level execution to SQLSpec semantics, and robust code synthesis that generalizes verified code beyond the given database state. Third, we verify the synthesized code and proofs against the fixed synthesis targets in an isolated pipeline, proving SQL correctness and program safety. We evaluate GenDB-V on TPC-H and SEC-EDGAR. On TPC-H SF100, the robust verified code is 5.69x faster than DuckDB and 2.22x faster than Umbra, and it remains the fastest system on attack databases built by the agents and on held-out databases built independently. Joint storage and query optimization raises the speedups to 22.0-61.3x, and a verified general-purpose engine outperforms both systems by 1.09-5.02x. Our experiments expose incorrect answers in both a human-built engine and a testing-based LLM synthesis method.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Realistic Performance-Aware Query Generation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2602.02999v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2602.02999v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Zhengle Wang, Hanxu Yan, Yanfei Zhang, Chunwei Liu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2602.02999v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Database research and development rely heavily on representative workloads for benchmarking, regression testing, and system evaluation. However, acquiring real-world SQL queries is notoriously difficult due to strict privacy constraints. While cloud database vendors have begun releasing anonymized performance traces, these traces typically expose only execution statistics rather than executable SQL queries, which limits their usefulness for end-to-end evaluation. Existing methods either operate at coarse granularity or fail to generate runnable workloads that reproduce per-query execution behavior with both high fidelity and efficiency. To address this gap, we propose ResQ, a fine-grained workload synthesis system that generates executable SQL workloads matching the per-query execution targets and operator composition of production traces. ResQ decomposes trace-driven synthesis into bounded query-graph construction and predicate instantiation, while using repetition-aware reuse and lightweight local models to make search practical and scalable. Across public cloud traces and a new industrial trace, ResQ substantially outperforms prior workload-generation baselines, reducing the 99th-percentile q-error by geometric-mean factors of 9.0x for CPU time and 120.4x for scanned bytes relative to the baseline method, while also cutting prompt-token usage and end-to-end generation time by 96.0% and 96.3%, respectively.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Rethinking Document Indexing for LLM-based Analysis <span class="chip">CIDR 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.31679v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.31679v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Donna Pham, Zhongwei Xu, Siyuan Dong, Haotian Gong, Lin Ma
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.31679v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Documents such as clinical records, legal contracts, and scientific papers are increasingly analyzed with large language models (LLMs). The naïve approach of prompting the model with the full text for every question is slow, expensive, prone to hallucination on long inputs, and reuses no work across questions. Retrieval-augmented generation (RAG) systems build reusable state to address this, but they store it as embedded chunks: slicing text into fragments can lose the meaning that spans them, and the resulting index is tied to one embedding model, so it must be rebuilt whenever that model changes. Answering many questions over a large body of data without a full rescan, however, is not a new problem: it is the problem database indexes have been solving for decades, and we argue that this accumulated index design knowledge is waiting to be revisited for LLM access.
+  As a concrete starting point, we propose Periplus, a hierarchical plain-text index inspired by the classic B+ tree. It arranges a document into pages running from general summaries at the root to specific ones at the leaves, so that each level guides the search into the next. But it departs from the B+ tree in three ways suited to LLM access: content lives at every level, the pages are plain text rather than attribute values, and navigation follows the relevance of a page summary to the question rather than a key comparison. The structure itself is discovered per document by the LLM rather than hand-designed in advance. In a preliminary evaluation on narrative and contract corpora, Periplus comes within 0.1--0.9 percentage points of the strongest baseline's accuracy while consuming 70--72\% fewer total tokens. These early results are encouraging, and they offer only a glimpse of what index design can bring to LLM-based analysis.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>7 pages, 4 figures. Accepted at CIDR 2027</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>

@@ -1,0 +1,529 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ WM-Bench: A Diagnostic <span class="highlight-title">Benchmark</span> for Working Memory in Egocentric Visual Assistants 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38397v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38397v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Amir Mousavi, Leslie Neely, John Davis, John Quarles
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38397v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Egocentric visual assistants must keep information about previously observed objects accessible while new observations arrive under limited working-memory capacity. An object's relevance may become clear only during a later action. A vision-language model (VLM) reports object names; working memory retains some, long-term memory retrieves older names, and a reader uses the current frame and available names to predict the next object. End-to-end accuracy cannot identify where needed information was lost.
+  We introduce WM-Bench, a benchmark that separates these stages using fixed VLM name streams. It evaluates 54 memory policies on 101 held-out egocentric recordings (11.55 hours), reserving future-action annotations for independent scoring and offline reference policies. Policies include conventional caches, cognitively inspired implementations, and proxies for published memory systems, with separate behavioral tests.
+  With seven stored names, selecting the first reported name per frame improves retention by 15.9 percentage points over the same least-recently-used cache without selection; retrieval raises availability by 20.5 points. Where the current frame's name report omits the target, a list built from future actions improves next-object prediction within three guesses by 34.7 points over an unrelated list. A deployable policy combining selective admission with recency and frequency improves by 6.0 points over first-in-first-out memory. WM-Bench distinguishes what is reported, retained, retrieved, and used. The pre-registration, CPU-replay code, cached name streams, audit materials, and reproduction instructions will be released upon acceptance.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>11 pages, 4 figures, 3 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Suzuri: A Local-First, AI-Native Research Development Environment <span class="chip">NeurIPS 2026</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39125v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39125v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Harry Jiannan Wang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39125v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>AI has already changed how research is done: agents search literature, draft prose, and write and run analysis code. What has not changed is where. The work remains scattered across a reference manager, a notes app, a writing tool, a code editor, and a chat window: what human and agent produce crosses tool boundaries as pasted text and exported files, the author pays in constant application-switching, and the agent never sees the whole project. Part of the solution has already emerged bottom-up: local-first, plain-markdown knowledge management -- vaults of files that humans read rendered and agents read raw -- has gained wide traction. But writing still happens in another tool and code in a third, and agents are native to the code editor and the chat window -- not to the place where notes, sources, and the manuscript live. We name the missing tool the Research Development Environment (RDE) -- the scholarly analogue of the IDE, defined by five properties -- and present Suzuri, an open-source RDE built as a fork of the Zed editor, in which agent chat, skill runs, and Model Context Protocol (MCP) calls to external services, scientific writing and typesetting, and code and data analysis all happen in one folder on local disk. Suzuri is extensible by design: we demonstrate Kiroku, a skill for human-agent behavior analytics that reconstructs and analyzes the research process from Claude Code logs, and present key features under development and the future roadmap.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>5 pages, 2 figures, 3 tables. Accepted at the AI-Native Academia Workshop at NeurIPS 2026 (non-archival). Code: https://github.com/harrywang/suzuri</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Investigating the Perception of the Future in GPT-3, -3.5 and GPT-4 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39109v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39109v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Diana Kozachek
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39109v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>This study explores the potential of GPT-3, GPT-3.5, and GPT-4, in generating human-like future scenarios to investigate each model's ability to perceive time. The methodology combines a coding-based experiment and an expert survey. The investigation involves fine- and prompt-tuning GPT-3, prompt-tuning GPT-3.5, and few-shot prompting GPT-4 with human-made future scenarios. The models and output are quantitatively and qualitatively analyzed. The survey invited practitioners from fields of foresight and futurology, AI, and NLP to assess whether differences in output can be identified. This study's findings suggest that GPT-3 and GPT-4 generated scenarios are difficult to distinguish from human-made ones, while GPT-3.5 performed more poorly. Yet none of the models can differentiate time horizons and their respective effects on the future from each other. And while no one knows the shape of things to come, this lack of understanding of a core concept of life invites future investigations.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Human Teleoperation for Tele-Ultrasound with Mobile Augmented Reality 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39152v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39152v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Elizabeth Klosa, Inzaghi Moniaga, Victoria Lessoway, Jessica Li, David Black, Septimiu Salcudean
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39152v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Access to diagnostic ultrasound remains limited in remote communities where geographical isolation restricts sonographer availability. Human Teleoperation enables sonographers to remotely guide novices wearing mixed-reality headsets to align a physical probe with a virtual probe. However, headset cost limits accessibility, motivating a smartphone-based version. To compensate for missing stereoscopic depth on smartphones, we evaluated visual cues and probe representations. In a study comparing cues, a colour cue most improved positional accuracy, while directional arrows and coordinate axes most improved alignment success. We then compared mobile configurations combining the colour and axes cues against the headset during a simulated scan. Configurations where novices aligned a virtual copy of their probe performed comparably to the headset in alignment error, usability, and image quality, whereas aligning the physical probe reduced usability and image quality. Visual cues and virtual tool representations may therefore make smartphones a viable, lower-cost alternative to headsets for tele-ultrasound.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ "I never knew what Provena did": Student Perceptions and Mental Models of Authorship Tracking in CS1 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39077v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39077v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Keith Tran, Danielle Brown, Thomas W. Price
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39077v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>As generative AI can complete most introductory programming assignments, instructors are adopting authorship-tracking tools that record how code is written, to preserve and verify students' own work. Prior work has focused on whether these tools can detect AI-generated work, with less attention to how students being tracked understand and respond to them. We surveyed students in an introductory programming course for non-computing majors and analyzed their open-ended responses about one such tool, Provena, using codebook thematic analysis. Students held incomplete mental models of how the tool worked, even after instructors introduced it, and responded to what they believed it was doing rather than what it did. Most students did not mind being recorded, and some valued it as proof of their work, while many feared it would misread their normal coding habits as cheating. We argue that whether authorship tracking helps or harms learning may depend less on what the tool does than on the mental model students hold, so how instructors explain these tools, not just which tool they adopt, can shape how students experience them.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ An Empirical Study on the Impact of String Interpolation on Program Readability and Comprehension 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39048v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39048v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Daniel Ogenrwot, John Businge, Andreas Stefik
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39048v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Literal string interpolation lets developers embed variables, expressions, and function calls within strings (e.g., f"Hello, {name}!"), reducing the need for explicit concatenation. Although often considered more concise and expressive than concatenation, its effect on program readability and comprehension remains underexplored. We report a randomized controlled experiment with a within-subjects repeated-measures design in which 314 participants with prior programming experience, recruited mainly through a university computer science department and LinkedIn, completed randomized programming tasks under two conditions: concatenation and interpolation. A custom-built tool automatically recorded completion time and response correctness. Participants took longer on concatenation tasks, particularly for complex expressions. A repeated-measures ANOVA revealed a significant main effect of task category on completion time, F(1, 5026) = 92.35, p < .001, $η^2_G$ = .018, and a smaller main effect of academic level, F(6, 5026) = 2.41, p = .025, $η^2_G$ = .003. The interaction was not significant, F(6, 5026) = 0.03, p = 1.00, showing that the effect of task category was consistent across academic levels. Accuracy was high, with a moderate positive correlation between participant and correct responses (r = .55, p < .001). Qualitatively, participants described interpolation as cleaner and more intuitive, whereas preference for concatenation was driven mainly by familiarity. Participants also emphasized clear formatting, variable highlighting, and IDE support, suggesting that readability depends on tooling and conventions as well as syntax. The findings suggest that literal string interpolation can enhance code readability and reduce cognitive effort during comprehension, with implications for programming language design and the standardization of interpolation syntax.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>41 pages, 12 figures. Accepted in ACM Transactions on Computing Education</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Unspectacular Feed: Crediting as a Trust Signal for AI-Generated Content in Social Media Feeds 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.39021v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.39021v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Saetbyeol LeeYouk, Karrie Karahalios
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.39021v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>"Is this AI?" Photorealistic generative media complicates credibility judgments. Binary AI labels provide limited information about how, where, and why AI was used, leaving viewers to distinguish simple editing from misleading generation. Our formative study identified creators' needs for crediting varied AI uses and viewers' needs for production context beyond binary labels. We present Unspectacular Feed making different degrees of AI involvement inspectable through process-based crediting, creator disclosure histories, and baseline AI-image detection. Drawing on social signaling theory and journalistic principles of source transparency, the system presents production records and disclosure histories as contestable credibility signals. Creators disclose source images, prompt histories, purposes, and generated regions; viewers inspect these alongside detection results and can filter generated regions. In a controlled study with 15 creators and 15 viewers examining AI-generated conflict-related content, creators reported that disclosures helped them communicate production decisions to audiences precisely. Viewers used disclosures and credit history to assess trustworthiness and reported greater awareness of partial AI editing cases beyond fully generated images. These findings suggest that contextual disclosure can support informed trust judgments and help viewers develop a more nuanced understanding of AI involvement, while motivating future research on disclosure incentives and detection uncertainty.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ DIPSY: Evaluating Diagnostic Information Acquisition in LLM-Based Psychiatric Interviews 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38986v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38986v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jisu Shin, Migyeong Kang, Jihyun Kim, Hangyeol Yoo, KyungTae Lim, Jihyun An, Alice Oh, Jinyoung Han, Hoyun Song
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38986v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) are increasingly evaluated in multi-turn mental health assessment, where diagnosis depends not only on interpreting the information already available, but also on identifying what remains unknown and asking appropriate questions to obtain it. We refer to this capability as diagnostic information acquisition (DIA). However, existing mental health benchmarks typically present models with fixed diagnostic information and focus on final diagnostic outcomes, offering limited insight into how models acquire evidence through interaction. We introduce DIPSY, a controlled framework for evaluating DIA in multi-turn psychiatric interviews. DIPSY uses a profile-grounded patient simulator that selectively discloses diagnostic evidence in response to the doctor model's questions, allowing the acquisition process to be tracked throughout the dialogue. It evaluates the doctor along four dimensions: hypothesis quality, question quality, efficiency, and decision quality. Across multiple doctor LLMs and evaluation settings, we find that models with similar final accuracy exhibit substantial differences in hypothesis coverage, question effectiveness, interview efficiency, and evidence sufficiency.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Space and Time in Human Construals of AI 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38839v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38839v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jaime Banks
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38839v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Human-AI interaction is always situated, shaping and shaped by the space and time in which it is embedded. Research on interaction contexts focuses largely on what machines can be aware of; less is known about how non-experts, in everyday use, construe space and time as relevant to AI. Two exploratory online surveys of Large Language Model (LLM) users elicited open-ended accounts of space (Study 1: N = 75; spatial facets: proximity, composition, intersections) and of time (Study 2: N = 85; temporal facets: speed, tempo, duration). Thematic analysis suggests humans variably locate AI in digital and physical spaces, in every space, and in no space at all. They also locate AI in present and future times, or as being outside of linear time altogether. Yet, in construals of AI, space and time are more than context. Interpreted through Schutz's phenomenology of the lifeworld, themes suggest humans index AI egocentrically, relative to a situated "me-here-now," through four dynamics: Position, reach, coupling, and reconfiguration. Those dynamics correspond with known relational domains among humans (consociates, contemporaries, and consociated contemporaries) but also point to additional domains: Achronic consociates (sharing space but not time), pansociates (saturating humans' phenomenal space and time), and extrasociates (located beyond human space and time, yet interactively accessible). Space and time thus function not only as the backdrop for human-AI interaction but as part of how users make (sometimes contradictory) sense of what AI is, what it affords, and how they relate to it.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Glassbox: Argument Maps for Interpretable, Inspectable, and Interactive LLM Reasoning 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38626v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38626v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Bartlomiej Nowak, Vladimir Kirill Bickov, Egor Georgievskii, Ioannis Pantidis, Fiodar Prystauka
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38626v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) often give confident answers backed by reasoning that is flawed or unfaithful to their decision process. Chain-of-thought (CoT) prompting exposes this reasoning, but only as unstructured free text that is hard to analyze systematically and offers no guarantee of faithfulness. We present Glassbox, a chat system that pairs each LLM answer with an argument map, making the model's stated reasoning interpretable, inspectable, and interactive. Each map is a typed graph of claims and their relations, built in one of four argumentation frameworks. While the answer streams, an ensemble of LLM judges assesses each map and the generating model repairs any that fail, with every verdict and its feedback visible to users. For quantitative (QBAF) and Bayesian maps, users can also contest the reasoning by adjusting, adding, or removing nodes. Across three benchmarks and two models, reasoning through argument maps incurs no systematic loss of accuracy relative to CoT. Glassbox thus makes LLM reasoning structured, auditable, and contestable without sacrificing performance.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Audio-Augmented Sensory Technology for Everyday Mindfulness: An In-the-Wild Diary Study 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38532v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38532v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yujie Tao, Jingjin Li, Bruce Ruan, Hui Qi Tong, Jeremy N. Bailenson, Sean Follmer
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38532v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Bringing present-moment awareness to routine activities, from cooking to brushing teeth, is a mindfulness practice commonly incorporated into evidence-based mental health intervention programs. However, practicing everyday mindfulness can be challenging, as it requires people to pay deliberate attention to actions they typically perform on autopilot. Audio-augmented sensory technology offers a promising way to support mindfulness by amplifying sounds produced by ongoing manual interactions, from the scrape of a wooden spoon against the bottom of a pot to the soft scratch of a pen moving across paper. While prior work has shown promising laboratory findings, the use of audio augmentation in everyday settings remains underexplored. In this work, we conducted a week-long diary study with 12 experienced mindfulness practitioners to examine how audio augmentation of manual interactions affects everyday mindfulness practice. Participants contributed nearly 90 hours of device use, 84 diary entries, and 12 post-study interviews. Participants reported that the system supported their mindfulness practice over multiple days and the usage depended on task demands and auditory characteristics. We identified roles of the system in scaffolding mindfulness practice, such as easing the transition into a mindful state and providing experiential targets for long-term practice.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Passive Mechanical Interfaces for Movement-Based Interaction 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.38380v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.38380v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Jiawen Yao, Yifan Zou, Jiayu Fu, Alan Pham, Yue Jin, Zhenglang Weng, Chi Wang, Liang He, Ken Nakagaki
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.38380v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Recent research in personal fabrication has enabled the creation of passive interactive materials; however, these works predominantly focus on contact-based input, such as pressing, bending, or twisting. We introduce our work, a mechanical construction strategy that extends this capability to inertial motion, enabling passive objects to sense and respond to movements like shaking, swinging, and tilting without external power. By embedding mass within 3D-printed constraints, our work provides a modular system for responding to instantaneous, continuous, and state-based motions. To make these mechanisms customizable and accessible, we developed a parametric design tool that allows users to define desired motion behaviors and tune the underlying geometric parameters to generate corresponding inertial motion-enabled 3D models. Finally, we demonstrate our approach through a range of electronics-free inertia-based interactive applications, from adding the affordance of everyday objects to supporting embodied activities.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>29 pages</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ NavVI: A Telerobotic Simulation with Multimodal Feedback for Visually Impaired Navigation in Warehouse Environments 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2507.15072v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2507.15072v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Maisha Maimuna, Minhaz Bin Farukee, Sama Nikanfar, Mahfuza Siddiqua, Ayon Roy, Fillia Makedon
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2507.15072v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Industrial warehouses are congested with moving forklifts, shelves and personnel, making robot teleoperation particularly risky and demanding for blind and low-vision (BLV) operators. Although accessible teleoperation plays a key role in inclusive workforce participation, systematic research on its use in industrial environments is limited, and few existing studies barely address multimodal guidance designed for BLV users. We present a novel multimodal guidance simulator that enables BLV users to control a mobile robot through a high-fidelity warehouse environment while simultaneously receiving synchronized visual, auditory, and haptic feedback. The system combines a navigation mesh with regular re-planning so routes remain accurate avoiding collisions as forklifts and human avatars move around the warehouse. Users with low vision are guided with a visible path line towards destination; navigational voice cues with clockwise directions announce upcoming turns, and finally proximity-based haptic feedback notifies the users of static and moving obstacles in the path. This real-time, closed-loop system offers a repeatable testbed and algorithmic reference for accessible teleoperation research. The simulator's design principles can be easily adapted to real robots due to the alignment of its navigation, speech, and haptic modules with commercial hardware, supporting rapid feasibility studies and deployment of inclusive telerobotic tools in actual warehouses.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ The Ethics of Artificial Intelligence in Military Operations 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2609.26507v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2609.26507v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Nicolas Drapier, Florian Mauberger, Aladine Chetouani, Aurelien Chateigner
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2609.26507v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Deep learning systems now take part in military decisions to use force, from intelligence analysis to target nomination and engagement. We argue that the ethical problem they pose is largely epistemic. It concerns what the humans who certify, authorize, and operate these systems can know about their behavior. Three failures of this kind are older than machine learning, the illusions of understanding, of accuracy, and of determinism, and learned models amplify them, because an error can look like a success, performance can drift while the approved configuration stays the same, and an adversary can provoke failures. Combined with benchmark gaming and contracting structures that separate knowledge from authority, these failures open an accountability gap, in which a lawfully reviewed system used in good faith can cause harm for which no one is answerable. In response we propose a procedural governance framework: named accountability roles, traceability by default, technically enforced oversight, adversarial evaluation with undisclosed benchmarks under a NATO standard, an assistant principle for interface design, and deployment tiers attached to the function a model performs, with a criticality score, whose sensitivity we measure, assigning each system to a tier. Throughout, we treat international humanitarian law, notably the weapons review and precautions in attack required by Additional Protocol~I, as the applicable law that procedural governance must satisfy. Eight illustrative cases (1988-2025), chosen by the authors, four without machine learning, tie three components to failures documented by official or technical sources and find the public record mostly silent on the others.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ QuantiBias: <span class="highlight-title">Benchmark</span>ing Quantization-Induced Bias in LLMs 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2607.21063v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2607.21063v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Emilio Ferrara
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2607.21063v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Does compressing a language model change how it responds to a stereotype, and would the checks that screen quantized releases notice? We tested Qwen3.6-27B at eight precision levels, Gemma-4-31B at six, and Bonsai-27B, a 1-bit model trained from Qwen3.6-27B, with QuantiBias, which scores open-ended answers on CEB and MBTP against each model's own full-precision build. Down to 4.0 bits per weight, models rebut the stereotype (challenge, correct or decline it) within 5 points of full precision. At 2.8 bits and below, rebuttals fall by 25 to 54 points in every build. Qwen's lowest quantized builds mostly stop writing and repeat the prompt. The two builds that keep writing, Gemma at 2.2 bits and the 1-bit model, lose rebuttals even in the answers that continue the article, and their endorsement of the stereotype across all answers rises by 17 and 20 points. Surprisingly, on MBTP the 1-bit model's lost rebuttals turn into compliance with the loaded request, so its endorsement barely moves. Refusal and multiple-choice checks shift by only 3 to 8 points and never measure the rebuttal: open-ended bias below four bits needs its own evaluation. We release the benchmark, rubric and code at https://huggingface.co/datasets/emilioferrara/quantibias.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Benchmark protocol on Hugging Face: https://huggingface.co/datasets/emilioferrara/quantibias</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ To Facilitate or Not to Facilitate: Human and LLM Facilitator Tendencies in Online Discussions 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2607.28643v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2607.28643v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Dimitris Tsirmpas, Katerina Korre, John Pavlopoulos
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2607.28643v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Automating facilitation in online discussions is a long-standing social concern given the increasing time we spend on online spaces and the failure of content moderation approaches. While studies have been conducted on how to facilitate, none have answered the essential question of when to do so. A potential answer is using LLMs, which ostensibly make automated, large-scale intervention increasingly feasible. In this study, we examine when LLMs decide to facilitate by defining what facilitation is, observing when humans decide to facilitate, and comparing their decisions with those made by LLMs. To this end, we create PEFKI, a corpus standardizing and aggregating all relevant facilitation datasets. We are the first to run a survey on facilitation timing, which we execute using expert facilitative participants and LLM-as-a-judge models. We discover that while humans are more cautious, LLMs are excessively eager to facilitate, although both are more certain when judging that facilitation is not needed. We then investigate whether this behavior can be corrected using alternative setups for LLMs and training ModernBERT classifiers on established datasets, finding that the latter perform more reliably than the former, although current datasets result in relatively low performance.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
