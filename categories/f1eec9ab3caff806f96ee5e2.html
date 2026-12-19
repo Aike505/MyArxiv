@@ -1,0 +1,548 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Are We Testing the Target or the Stub? A Study of LLM-Generated Fuzz Harnesses for Autonomous Driving Software Stack 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19864v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19864v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Md Wasiul Haque, Sagar Dasgupta, Mizanur Rahman, Md Rayhanur Rahman
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19864v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Fuzz testing relies on harnesses that connect generated inputs to the software under test. Large language models (LLMs) increasingly automate harness generation and compiler-guided repair, but successful compilation does not guarantee that the resulting harness exercises its intended target. Repairs may satisfy build requirements while introducing incomplete artifacts or substituting locally defined code for the original implementation. These failures raise a question about target fidelity: whether generated harnesses preserve and exercise the software they are intended to test. We introduce FIDAGENT, a target-fidelity-centered framework for evaluating agentic fuzz-testing workflows. The framework combines harness generation and repair with an independent, multi-level assessment that traces artifacts from source code through compilation, binary provenance, runtime execution, and crash attribution. We demonstrate FIDAGENT on Autoware, an integrated autonomous-driving software stack, evaluating 2,960 harnesses generated for 740 prioritized code sites using two open-weight LLMs with and without static-analysis context. Although compiler-guided repair substantially improves compilation success, our analysis reveals recurring failures where compilation accepts artifacts unsuitable for fuzzing, and repairs increasingly introduce local substitutes for target implementations. Binary and runtime assessment further exposes the gap between build success and actual target execution, with only one of 652 fuzzed harnesses reaching its designated target-file code under the evaluated linking configuration. These findings demonstrate the need to evaluate target fidelity independently of conventional build and fuzzing metrics. FIDAGENT provides a systematic basis for identifying misleading testing outcomes and developing stronger acceptance criteria for agentic software testing workflows.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages, 6 figures, 6 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Predicting LLM Deobfuscation Failure from Structural Code Complexity 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19865v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19865v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Sebastian Raubitzek, Ammara Zamir, David Schmidt, Philip König, Paolo Falcarin, Claudio Lucchese, Kevin Mallinger, Sebastian Schrittwieser
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19865v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) are increasingly used for reverse engineering native binaries, raising concerns about the effectiveness of code obfuscation against automated analysis. Existing studies have evaluated how successfully LLMs reconstruct obfuscated programs, but provide limited insight into the structural properties associated with deobfuscation failure. In this work, we investigate whether structural code-complexity measurements can help predict when LLM-based deobfuscation fails, before a reverse-engineering attempt is performed. We reuse a benchmark of C programs protected with single and layered Tigress transformations and combine the recorded deobfuscation outcomes with complexity measurements derived from the corresponding code samples. We formulate deobfuscation failure prediction as a binary classification problem using 56 structural features and train a CatBoost classifier using the deobfuscation outcomes obtained with Binary Ninja (Binja). For the Binary Ninja setting, the dataset contains 12,372 samples, of which 27.06% correspond to failed deobfuscation attempts. The classifier achieves a mean balanced accuracy of 0.8660, failure recall of 0.8215, and failure PR-AUC of 0.8786. We further use SHAP analysis to identify the structural features and value ranges associated with successful and failed deobfuscation. Our findings show that, within the evaluated benchmark, structural code complexity provides useful information for predicting LLM deobfuscation outcomes, allowing us to study resistance at the level of individual protected programs rather than relying only on the obfuscation techniques applied. Failed deobfuscation, and thus higher resistance, is associated with code and decision logic concentrated in single large functions, many conditional statements and compound conditions, few explicit loops, and few parameters per function.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>17 pages, 6 figures, 7 tables. Sebastian Raubitzek and Ammara Zamir contributed equally to this work</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks <span class="chip">ICSE 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20146v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20146v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Haomin Qi, Xingliang Wang, Siyu Chen, Xin Zhang, Yu Kang, Pengfei Gao, Qingwei Lin, Saravan Rajmohan
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20146v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Coding agents have become everyday collaborators in software teams, yet they are still evaluated as patch generators: a benchmark hands them a fully specified issue and runs the tests. Real developer sessions tell a different story. Developers ask agents why an incident happened, how a system fits together, or whether a change is safe, and they reveal the details that matter only as the conversation unfolds. In sessions from 23 Microsoft internal product repositories, two thirds of the requests are such Analytical tasks. Because these sessions already record what developers asked for, when each requirement surfaced, and which evidence settled the answer, we turn the sessions themselves into the benchmark. We present SWE-SessionSift, a pipeline that sifts recorded developer-agent sessions into executable evaluation cases. It isolates each request from the surrounding conversation, stamps every requirement with the turn at which it appeared so that a scripted user policy can release it at the same point, and grounds acceptance in the project's own code, tests, and runtime records, with tests for Modification tasks and evidence-backed claims for Analytical tasks. From 12,660 sessions, 2,184 internal product and 10,476 open source, it builds SiftBench, a benchmark of 6,713 execution-ready cases in ten categories, at about one case for every two sessions, the highest yield among comparable construction pipelines. Evaluating four command-line coding agents shows what public benchmarks leave out. Agents complete internal product Analytical tasks 17 percentage points less often than open source ones, and delivering the same information over several turns instead of upfront lowers internal product completion by 11.9 points. Failed analyses are often built entirely from supported statements; what they omit is the dependency, the incident evidence, or the authorization the developer needs to act.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>20 pages, 6 figures, 4 tables. Accepted at ICSE 2027</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Beyond Correctness: <span class="highlight-title">Benchmark</span>ing and Improving API-Level Efficiency in LLM-Generated Code <span class="chip">AAAI 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19722v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19722v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Weifeng Sun, Siyao Yu, Jieke Shi, Chengyan Ma, Hongyan Li, Zhou Yang, Quanjun Zhang, Rubing Huang, David Lo, Meng Yan
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19722v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models (LLMs) have made substantial progress in code generation, yet functionally correct programs may still incur considerable runtime and memory overhead. Existing studies primarily examine inefficiencies arising from algorithmic and data-structure choices, leaving API selection underexplored as a distinct performance factor. Moreover, the relative efficiency of functionally equivalent APIs may vary with input characteristics, requiring evaluation under controlled, task-specific workloads. We introduce EffiAPI, an executable benchmark for evaluating API efficiency in LLM-generated code. Constructed from real-world performance discussions on Stack Overflow, EffiAPI contains 2,436 tasks in which the surrounding execution context is fixed and performance differences primarily arise from localized API choices. Across 17 proprietary, open-weight, general-purpose, and code-specialized LLMs, our study reveals that, among functionally correct solutions, 25.8% are significantly slower and 29.2% consume significantly more peak traced Python memory than their human-written references. To mitigate this inefficiency, we propose DOVE-API, an execution-guided framework that explores alternative API implementations and distills validated transformations, applicability conditions, and failure modes into an evolving natural-language skill. Across five backbone LLMs and six baselines, DOVE-API outperforms every baseline on average across backbones, with relative gains of at least 17.4% in runtime OverallEff and 14.7% in memory OverallEff.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>This paper has been accepted by the AAAI 2027 conference</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ History Matters: A Case Study of Group Review at Mozilla <span class="chip">ICSE '27</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19692v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19692v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Monica Daniella Homescu, Marco Castelluccio, Gunnar Kudrjavets, Ayushi Rastogi
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19692v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Modern Code Review is widely used to improve software quality, yet it remains unclear how review assignment practices influence regression risk. Recent work at Mozilla Firefox found that group reviews, in which a reviewer is selected from a group, are associated with fewer regressions. This study investigates the factors influencing the authors' choice between individual and group reviews and how that choice relates to regression. We combine Phabricator code review and Bugzilla bug-tracking data from Mozilla Firefox (2008-2026) with a survey of Mozilla professionals for our analyses.
+  Our findings reinforce previous results: group review remains associated with an approximately five percent reduction in regression risk after controlling for factors at the author-, reviewer-, and component-level. Authors' historical use of group review strongly predicts their current choices, while component-level history plays a similar role for first-time submitters. Survey responses suggest these patterns reflect established practices, informed reviewer selection, and contextual factors such as automated group matching. Overall, review assignment reflects both individual experience and organizational conventions, underscoring the importance of understanding when and why teams adopt them.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages. In 49th International Conference on Software Engineering (ICSE '27), Software Engineering in Practice (SEIP), April 25 - May 1, 2027, Dublin, Ireland</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Do Reference Architectures Deliver? A Practitioner-Informed Research Agenda 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20303v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20303v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Pouya Ataei, Babak Basharirad, Daniel Staegemann, Gerrit Muller, Elisa Yumi Nakagawa
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20303v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Context: Reference architectures (RAs) codify domain knowledge and have guided system design for over three decades. Problem: Yet evidence on their actual benefits and success conditions remains fragmented, with most RAs in a three-decade mapping classified below the levels of industrial case-study application or use in industry. Objective: We present an evidence-based, practitioner-informed research agenda for promoting RA adoption. Method: We used a sequential mixed-methods design. In Phase 1, we identified empirical evidence in the literature and derived six knowledge gaps (G1--G6) and five priorities (P1--P5) from a 57-publication corpus (1994--2026). Gap admission is evaluated over the full corpus, with deep thematic coding concentrated on a seven-publication core. In Phase 2, we reframed them through interviews with nine industry practitioners, using thematic analysis, Likert ratings, and forced ranking. Results: Three interpretations emerged from the practitioner accounts: (i) missing measurement instruments may impede assessment of RA benefits; (ii) domain tempo is a candidate influence on perceived gap significance; and (iii) our synthesis of contrasting success-condition accounts motivates codification alongside discovery and empirical testing. Conclusion: We contribute a practitioner-informed research agenda, four conceptual moves to guide adoption decisions, and concrete designs for follow-on empirical studies. On this evidence, RA adoption is best treated as a contextual decision rather than a default best practice.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ An Empirical Evaluation of CWE-Specific Experts for Line-Level Vulnerability Localization 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19705v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19705v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Kazuma Yamasaki, Kazumasa Shimari, Kenichi Matsumoto
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19705v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>This study investigates whether mixture-of-experts (MoE) architectures that combine models trained for individual Common Weakness Enumeration (CWE) categories improve line-level vulnerability localization. Automated vulnerability detection helps developers screen large codebases for potentially vulnerable functions. To fix a vulnerability, developers also need to narrow down which lines to inspect after a vulnerable function has been detected. Prior work has reported that MoE can improve function-level vulnerability detection, motivating us to test whether it can also improve line-level localization within vulnerable functions. We compared two MoE architectures with a single model. For each expert, MoE-Exclude omitted vulnerable functions from other CWEs from training, whereas MoE-OneHot treated those from other target CWEs as negatives alongside non-vulnerable functions. We targeted the five most frequent known CWEs in each BigVul split. We evaluated 300 vulnerable functions in the original split and 330 in the project-disjoint split, each from a target CWE and with at least one labeled vulnerable line among the scored candidates. We used LineVul-based scoring and averaged results over five seeds. Neither MoE architecture consistently improved line-level vulnerability localization over the single model. Across the two splits, the largest absolute differences from the single model were 0.0008 in Line AP and 0.33 percentage points in Top-1 accuracy. The experts' line rankings closely agreed with each other and with those of the single model. Ranking lines by token count alone also outperformed the single model's attention-based ranking on all three metrics on both splits. These results suggest that, under LineVul-based scoring, CWE-specific experts offer little practical advantage over a single model for line-level vulnerability localization, despite their additional training cost.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>9 pages, 1 figure, 9 tables. Submitted to IEICE Transactions on Information and Systems</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale <span class="chip">NAACL 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19621v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19621v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Fritz Lekschas, Emily Reif
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19621v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>AI agents that operate web apps can increase accessibility and productivity, but users should be able to take over at any point. Such human-AI parity is hard to achieve when agents act through a different path than the user, such as a backend MCP server. We argue that designing a web app around declarative reactive state makes parity straightforward: every state only needs to be reachable by the user through the GUI and by the agent through tools generated from the state's schema. For large schemas, the tools are the hard part: strict tool calling rejects them, and it remains unclear which alternative works best. We present MCP-Web, a set of open-source libraries that expose a web app's state, actions, and UI as Model Context Protocol (MCP) tools even when the state is large. To find a scalable design, we compared JSON and code interfaces, with one tool for the whole schema or many small tools, on three visualization grammars with schemas of 42k to 385k tokens, using six model settings over 4,320 generations. With full documentation, one JSON or code tool reached similar quality, but many small tools averaged 9-19x more tokens than one program calling them. Hence, MCP-Web defaults to JSON tools and offers a code tool with a schema index for large schemas.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>8 pages, 3 figures, 1 table. Submitted to NAACL 2027 System Demonstrations. Code and demos at https://mcp-web.dev</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Are Good First Issues Still Good for OSS Newcomers in the GenAI Era? 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19582v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19582v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Shunzi Yang, Shuoran Dou, Xin Tan
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19582v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Good First Issues (GFIs) are widely used in open-source software (OSS) to facilitate newcomer onboarding and sustained participation. However, advancing generative AI (GenAI) capabilities raise questions about whether GFIs still fulfill this role. We conduct a mixed-methods study of 437 GitHub repositories using GFIs in both the Pre-GenAI and GenAI periods, comparing newcomer participation and contribution outcomes and analyzing AI-related discussions on emerging challenges and community responses. Our results reveal a growing gap between participation and contribution outcomes. Despite a 37.0% decline in the monthly supply of newly labeled GFIs per repository, newcomer participation in GFI-related development increased, with multi-author PR competition nearly doubling. Yet aggregate task completion did not improve significantly, and the acceptance advantage of newcomers' first GFI-related PRs over Non-GFI-related PRs reversed from +4.35 to -1.24 percentage points. GFI newcomers also showed no within-repository retention advantage and remained less likely to transition to regular development tasks. Qualitative analysis identifies six AI-related challenges: low-quality AI-generated tasks, claiming noise and disorder, coding agents crowding out newcomer opportunities, increased review burden from unverified AI submissions, difficulty identifying and verifying AI contributions, and erosion of GFIs' learning value. Communities respond through three governance strategies: explicit AI usage norms, human-first task allocation, and contributor self-regulation and co-governance. However, defensive measures, such as eligibility requirements and GFI withdrawal, may also restrict genuine newcomer participation. These findings highlight the need to rethink how OSS communities design and govern newcomer-oriented tasks to preserve their onboarding value in the GenAI era.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ ShadowPatch: Taint-Guided Structural Evasion Against Vulnerability Detection Models 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19519v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19519v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Sabbir Rahman, Mohammad Farhad, Shuvalaxmi Dass
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19519v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>ML-based vulnerability detectors provide scalable source-code analysis, yet their predictions remain susceptible to adversarial modifications. Prior attacks show that code transformations can induce misclassification, but may also alter the underlying vulnerability, complicating the assessment of meaningful evasion. We present ShadowPatch, a taint-guided structural evasion framework that restricts transformations to regions outside identified vulnerability-relevant code. Using dependence-based taint analysis, ShadowPatch identifies protected statements and employs genetic search over 18 structural transformations to reduce vulnerability scores. Three complementary post-hoc checks assess protected-region identity, edit legality, and behavioral consistency independently of attack success. We evaluate ShadowPatch against four established vulnerability detectors (LineVul, ReVeal, IVDetect, and GraphCodeBERT) across four C/C++ datasets (BigVul, Devign, DiverseVul, and PrimeVul). ShadowPatch achieves up to 69.9% attack success rate, with cross-model transfer reaching 57.1% without target-model queries. Approximately 85% of generated variants satisfy both structural preservation checks. We further investigate whether these transformation constraints can support adversarial detection. To this end, we propose D5, a PDG-taint-based defense that achieves 89.8% detection, 4.0% false positives, and 92.7% F1 against previously generated variants. These findings highlight the sensitivity of vulnerability detectors to constrained structural transformations and the potential of taint-aware adversarial detection.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Specular: Push-Button Model Checking of Real-World Systems 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2607.25333v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2607.25333v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Qian Cheng, Saad Mohammad Rafid Pial, Ruize Tang, Mahdiya Rahman Sukanya, Munim Thahmid, Bingzhuo Li, Xudong Sun, Todd Lipcon, Murat Demirbas, Markus Kuppe, Yu Huang, Tianyin Xu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2607.25333v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Model checking finds deep bugs in concurrent and distributed systems, but applying it to real-world system code requires substantial expertise and expensive manual effort to construct formal models, identify correctness properties, and keep models consistent with evolving implementations.
+  We present Specular, an agentic tool that makes model checking of real-world system code fully automatic, bringing formal reasoning within reach of every developer. Specular uses AI agents to infer correctness properties and construct formal models (in TLA+) from system artifacts, with no human intervention. For every bug it finds, Specular produces an executable test that replays the bug on the original code, giving developers actionable results without requiring formal-methods expertise. Specular addresses two key challenges. First, model checking requires effective abstractions to make state-space exploration tractable. Specular uses properties to guide abstraction and specializes models for operational scenarios, enabling deep, efficient bug finding. Second, AI-generated models and properties can be incomplete, incorrect, or reward-hacked. Specular pits code-level validation against model-level reasoning in evolving loops, making model checking faithful to the code and effective at finding bugs.
+  Specular is maintained as an active open-source project and is used by engineers from major companies that develop large-scale software systems. It has found thousands of critical bugs in open-source projects and proprietary production systems.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>23 pages, 16 figures</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Do Language Models Still Need the Compiler? Direct Editing of Executables and the Decoding Bottleneck 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.35246v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.35246v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Camilo Chacón Sartori
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.35246v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>When source code is lost or cannot be rebuilt, maintenance means patching the executable, which a language model could do. Six models receive an AArch64 executable of about 1.5 kilobytes, written as bits, and a change request, and answer once with edits on the bits; hidden tests run the edited file. Across 100 generated tasks and 6,000 runs, the prompt includes or omits a disassembler listing and gives one of five levels of source information. Whether a model still needs the compiler's tools depends on the model. Claude Opus 5.5 solves 94 of the 100 tasks with neither source information nor the listing. The listing raises the runs solved for the other five models and takes DeepSeek-V4.1-Flash from 48 to 98 percent. Control conditions are consistent with two bottlenecks that a tool can take over: bytes given in hexadecimal recover most of the gain of DeepSeek-V4.1-Flash, and an assembler that writes the bytes doubles or triples what three other models solve. With the source file and the compiler, five models solve 95 to 100 percent. With tools to read the file, two models solve about as many tasks on executables about 350 times larger and on x86-64 as on the study's executables, and Claude Opus 5.5 solves about six in ten runs on 17 real changes to Toybox, a toolbox of Linux commands, and none of its solved patches breaks a test of another command. Tasks and runs are released.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ When Feedback Misleads the Teacher:Behavioral Credit Assignment for Recursive Self-Distillation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2610.08514v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2610.08514v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yunbo Long, Guangya Hao, Xiaofang Wen, Yuhan Liu, Yiting Duan, Longyan Tan, Yunchen Long, Hao Wu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2610.08514v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Execution feedback can help a coding model revise a program, yet it does not follow that every feedback message should change the model's parameters. A test result may increase confidence in a failing program, and several messages may reinforce or cancel one another. We examine the difference between feedback influence and its value for learning. We introduce SHARD (Shapley-guided Reward-Aligned Distillation), which selects the execution feedback given to a self-teacher before distillation. It scores the same candidate programs under alternative subsets of public execution feedback, then compares the resulting token-probability shifts with correctness on separate calibration tests. The resulting behavioral value rewards feedback that favors better-performing programs. Signed Shapley contributions identify eligible messages, a joint subset criterion captures interactions, and an abstention rule prevents unsupported updates. Accepted feedback is distilled through direction-aware token weights and reverse-KL training; the updated policy produces fresh candidates in the next round. On RunBugRun, the three-round Qwen2.5-Coder-7B experiment reaches 50.00% all-tests Pass@1, compared with 46.88% for its frozen reference. The five-round experiment with 64 public tests reaches 48.44% versus 45.31% frozen, and gives the highest mean test-pass fraction among seven evaluated methods. The experiments separate two decisions in self-distillation: whether to learn from execution feedback, and which parts of that feedback deserve learning credit.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ GateCheck: Executable Semantic Contracts for Silent Failures in Learned Gates and Attention Components 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.04394v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.04394v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Siddhant Agarwal
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.04394v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Neural attention and gating code can train and preserve tensor shapes while silently ignoring a mask, option, branch, or gradient path. We present GateCheck, executable semantic contracts for component dynamics, forward effect, gradient connectivity, batch independence, protected-input invariance, and declared-option influence. GateBench-v2 contains 63 semantic-mutant configurations and 33 valid controls evaluated through 17,280 executions. The full suite detects every controlled mutant and flags no controls (exact 95% intervals: recall 0.943-1.00; specificity 0.894-1.00), whereas runtime/shape checks detect 9.5%. Matched PyTorch and JAX implementations yield identical decisions for five definitions. A public-patch pilot contributes five buggy/fixed micro-replay pairs: every buggy replay violates its prespecified contract and every fixed replay passes, although these reductions are not full historical environments and the exact interval is wide (0.478-1.00). Retrospective verification by two external engineers identifies nine unanimous inclusion candidates in a frozen 35-change pool; four remain unexecuted. A patient-grouped brain-tumor study proves that singleton softmax creates an identity gate with zero parameter gradient. Repairs restore mechanism but do not establish a clean Dice benefit on 35 held-out patients. GateCheck supports pre-training software-integrity checks; passing contracts does not establish model quality or universal defect detection.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages, 3 figures, 3 tables. Final version; accepted at the International Conference on Artificial Intelligence and Networking (ICAIN) 2026</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Analyzing the Adoption of Database Management Systems Throughout the History of Open Source Projects 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2605.06817v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2605.06817v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Camila A. Paiva, Raquel Maximino, Frederico Paiva, Rafael Accetta Vieira, Nicole Espanha, João Felipe Pimentel, Igor Wiese, Marco Aurélio Gerosa, Igor Steinmacher, Leonardo Murta, Vanessa Braganholo
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2605.06817v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Database Management Systems (DBMSs) are widely used to store, retrieve, and manage the data handled by modern applications. Although prior work has studied the co-evolution of DBMSs and application source code, less is known about DBMS adoption, co-use, and replacement in real systems. This paper presents a historical study of DBMS usage in 362 popular open-source Java projects hosted on GitHub. We investigated the adoption of the top DBMSs ranked by DB-Engines, covering relational and non-relational systems. Using source-code heuristics, we analyzed DBMS popularity, stability, migration patterns, co-occurrence, and the role of Object-Relational Mappers (ORMs). Our findings show that MySQL and PostgreSQL are the most popular DBMSs in our corpus. Among non-relational DBMSs, Redis and MongoDB are the most frequently used and tend to remain stable after adoption. In contrast, systems such as HyperSQL are more often replaced as projects evolve. We also observed frequent co-use of multiple DBMSs, suggesting patterns of polyglot persistence in which projects combine systems to handle different data needs. Finally, we found that ORM frameworks are commonly used to mediate interactions between applications and DBMSs. Overall, our study provides empirical evidence on how DBMSs are adopted, combined, and replaced over time, offering guidance for developers, architects, educators, and DBMS vendors.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Published at EMSE</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ A level is not a rank: an empirical audit of quantile-to-index conversion in 10 released conformal-prediction libraries 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2611.23329v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2611.23329v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Shivam Lalakiya
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2611.23329v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Context. A conformal interval at 0.90 keeps that guarantee only at the right rank: a fresh score falls at or below the rth smallest of n with probability r/(n + 1). The libraries we study instead hand a level to a quantile function, which can land elsewhere. At n = 20, the upper end of statsforecast's interval sits at position 18.05 where rank 19 is required. Objective. Where does installed code resolve the wrong rank, at what cost in coverage, and what does it return when no rank reaches the level? Method. We audit 39 sites where a level becomes an index in 10 pinned packages, a named set rather than a systematic search. 12 are classified by running them, 11 through their shared numpy method, the rest from source. Coverage is paired against the required rank on the same scores. Results. All 7 tabular implementations reach the required rank. In darts, on one code path, coverage is unchanged (0.0000) where the ranks agree and 0.0280 to 0.0560 lower where they differ; a second archive repeats that split but not its range. Below the feasibility floor, $n < 1/α- 1$, of 14 public call paths 5 silently return a finite number; the rest raise or warn. Conclusions. Quantile interfaces take only a level; statsforecast's default calibrates below its floor. 6 of 19 upstream filings have merged, one fixing a coverage shortfall. A conformance suite classifies helpers by the rank they reach, and a checklist guides review.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>34 pages, 3 figures, 7 tables. Online Resource (45 pages) included as an ancillary file. Code, probe outputs and pinned environments: doi:10.5281/zenodo.21799203</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>

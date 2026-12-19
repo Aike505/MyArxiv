@@ -1,0 +1,373 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ An <span class="highlight-title">Ontology</span> Extension for Reproducible <span class="highlight-title">Workflow</span> Energy and Carbon Accounting 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20123v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20123v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yagmur Kati, Ulf Leser
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20123v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Workflow evidence is often scattered across repositories, traces, and monitoring systems, making computations harder to reproduce and resource use harder to compare. We extend the ontology of VIVO, an open-source research information system, with classes that separate reusable workflows and steps from their runs and step executions, and connect them with researchers and publications in a public, searchable graph. Run and step records store their resource values together with how they were obtained: method, data source, coverage, carbon-intensity source and time window. The records are also linked to code and engine versions, inputs, execution environments, and, where archived, traces. Kubernetes and Slurm collectors import cluster records into the same model. Users can follow a publication to its computational evidence and compare selected runs using means and sample standard deviations for energy, carbon, CPU time, and duration. The records follow the FAIR principles, and openly sharing them supports controlled comparisons of code or configuration changes aimed at reducing energy use and emissions. We evaluate the extension with five competency questions, answered by SPARQL queries over 100 runs on a Kubernetes and a Slurm cluster. All runs use measured node energy and grid carbon intensities matched to their run time. Step values reconcile with run values wherever both share the same accounting scope and coverage. The extension is deployed in the VIVO portal of the collaborative research center SFB 1404 FONDA. Other institutions can adopt the model through local collectors.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>6 pages, 3 figures, 2 tables. Accepted at Mid4CC '26 (4th International Workshop on Middleware for the Computing Continuum), co-located with ACM Middleware 2026, Tarragona, Spain</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Kustodian: Discovering Cloud Telemetry Semantics for <span class="highlight-title">Agentic</span> Querying 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20169v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20169v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Lucas Castanheira, Philip A. Bernstein, Jonathan Mace
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20169v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Production telemetry is easy to collect but hard to interpret. Tables expose column names and types, but not what the data means, creating a semantic gap between telemetry data and the entity model of the service it observes. LLM-driven agents resort to query-time exploration: they sample values, calculate statistics, and pattern-match the data, and often settle on the first plausible interpretation. When agents misinterpret telemetry semantics they suffer silent failures: queries appear correct and execute without errors but the results are misleading or wrong. To improve agent correctness, we circumvent query-time exploration. Our solution, Kustodian, instead directly informs agents with semantic schemas: reusable descriptions of the service entity model, the physical telemetry, and how to map between the two. Kustodian discovers those semantics a priori with an agent-based discovery pipeline and records them in a knowledge graph. Several challenges arise when using agents in this setting: agents often improvise inefficient and error-prone investigation strategies, and terminate prematurely without full coverage. To address these challenges, Kustodian supplies agents with source code, query logs, documentation, and precomputed analyses of the data; guides them with investigation strategies for known classes of semantics; and tracks their progress to prevent early termination. In our production evaluation across three cloud services, agents using Kustodian answer questions with 82.8% accuracy, compared to 27.5% without it. Simultaneously, Kustodian reduces agents' total database CPU load by 11.3x.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ BHASHAVEDA: <span class="highlight-title">Benchmark</span>ing Cultural Knowledge and Contextual Understanding Across Languages 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20240v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20240v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Arpan Phukan, Gopendra Vikram Singh, Avinash Kumar, Suruchi, Shibam Pharikal, Samarjit Santra, Asif Ekbal
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20240v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large language models and vision-language models are increasingly deployed across culturally diverse settings, yet their ability to interpret fine-grained regional practices remains limited and uneven. We introduce BHASHAVEDA, a platform for assessment of reasoning across multilingual perspectives and cultural heritage, for evaluating whether models can move beyond cultural recall to produce evidence-supported, community-sensitive reasoning. BHASHAVEDA contains 1,782 human-curated scenarios and 21,384 language-specific instances of question-answer pairs drawn from videos, transcripts, regional websites, reference pages, and cultural articles spanning English, Hindi, Bengali, Assamese, mixed Hindi-English, and Urdu-influenced Hindi. Each scenario is paired with three complementary questions that converge on the same cultural interpretation while probing context recognition and the significance of specific cultural elements. A fourth manually supervised question targets cultural knowledge that a reference model omits, flattens, hallucinates, or answers only after substantial human correction. These questions are organized into four intervention levels, from directly answerable cases to questions, answers, and rationales authored entirely by human annotators using verified local knowledge. The benchmark covers eight cultural dimensions, including festivals, ritual food, clothing, folklore, performance, kinship, ecology, and misconception correction, while explicitly representing regional and intra-community variation. Across evaluated models, scenario grounding substantially improves answer similarity, but the gains do not eliminate unsupported claims, low cultural-entity recovery, or inconsistencies across complementary questions.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>43 pages</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Instance-Weighted Fractional Hypertree Width: Choices, Separations, Hardness, and Approximation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20273v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20273v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Weiheng Su, C. R. Ramakrishnan
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20273v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Tree decompositions play a central role in conjunctive query evaluation. Ordinary fractional hypertree width (FHTW) evaluates tree decompositions based only on the query structure, whereas bounds on intermediate result sizes also depend on relation cardinalities. We study instance-weighted fractional hypertree width (IFHTW), which incorporates these cardinalities into the fractional edge-cover objective for selecting a single fixed tree decomposition, and investigate how weighting changes decomposition selection, bounded-width classes, and approximation complexity.
+  First, we show that FHTW-optimal and IFHTW-optimal decompositions can incur unbounded multiplicative gaps under the other objective. Second, we establish separations between the bounded-width classes defined by FHTW, IFHTW, submodular width, and instance-weighted submodular width, exhibiting families in which one measure remains bounded by a constant while another grows arbitrarily large. Third, assuming the Small Set Expansion Hypothesis and $P\neq NP$, we prove that no algorithm can approximate IFHTW within a factor of $f(w')$ in time $n^{g(w')}$, for any computable functions $f$ and $g$ depending only on the optimal IFHTW $w'$, where $n$ is the number of vertices. Fourth, we give a polynomial-time $\mathcal{O}(\log^2 n)$-approximation algorithm whose guarantee is independent of the ratio between the logarithms of the largest and smallest relation cardinalities. Given a threshold $w'$, the algorithm either constructs a tree decomposition of weighted width $\mathcal{O}(w'\log^2 n)$ or correctly concludes that the optimum exceeds $w'$.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ From ICL to SFT: Rethinking Workload-Adapted Enterprise NL-to-SQL with Fine-Tuned SLMs <span class="chip">KDD</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20252v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20252v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Ayush Agarwal, Ashish Talreja, Manasi Patwardhan, Sunita Sarawagi
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20252v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large Language Models (LLMs) have significantly advanced natural language to SQL (NL-to-SQL) capabilities, enabling intuitive database interfaces. Enterprise databases present a unique setting in that they contain rich logs of historical NL-SQL queries, commonly referred to as the database workload that could be leveraged to boost the NL-to-SQL capabilities of LLMs. However, due to limited availability of labeled workload data, In-Context Learning (ICL) with proprietary LLMs has emerged as the dominant approach in the literature. In this work, we challenge this reliance on ICL by exploring the efficacy of fine-tuning open-source, task-aware Small Language Models (SLMs) directly on the available workload. Our findings demonstrate that Vanilla Supervised Fine-Tuning (SFT) with SLMs over workload, with and without augmentation of LLM-generated synthetic data, matches few-shot ICL with an LLM while reducing inference latency substantially. We thus propose a compelling, robust, and efficient alternative to proprietary LLMs for workload-adapted NL-to-SQL task.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>10 pages. Accepted at ACM IKDD CODS 2026</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Findings of the SIMBig 2026 Shared Task on Automatic Speech Recognition and Language Resources for Indigenous Languages of South America 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20019v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20019v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Elwin Huaman, Johanna Cordova, Juan Antonio Lossio-Ventura, Hugo Alatrista-Salas, Damien Nouvel, Anna Korhonen
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20019v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>This paper presents the findings of the SIMBig 2026 Shared Task. Task 1 asked for ASR of Puno Quechua, trained on Mozilla Common Voice data and evaluated on a new, separately recorded test set of scripted and spontaneous speech. Task 2 invited ASR for any Indigenous language of South America without one, and Task 3 asked for educational and literacy resources. Thirty-five teams from 14 countries registered. Ten teams submitted 12 Task 1 systems, one team a Task 2 system for Mapuzugun, and eight teams a Task 3 resource. The best Task 1 systems adapt a large multilingual model already trained on Puno Quechua and select among many candidate transcriptions (word error rate 11.9\%). The best Task 3 resource, Wasi-y-kuna-pi, is a morphology reader that aligns each Puno Quechua word to Common Voice recordings, so that learners can hear every word and suffix.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages, 2 figures, 4 tables, SIMBig 2026 Proceedings</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ The fine-grained complexity of bounded-variable first-order queries revisited 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.20017v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.20017v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Michael Lampis, Yiren Lu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.20017v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>We revisit the fine-grained complexity of evaluating Boolean queries with a bounded number of variables over sparse structures. In a recent work [PODS 2027], Nakamura and Uezato asked for fragments of $\mathsf{FO}^k$ where the trivial $O(n^k|φ|)$ algorithm can be improved to $f(|φ|)m^{k-\varepsilon}$. Their findings indicate that such improvements are impossible (unless $k\le 3$), even if we restrict ourselves to primitive positive ($\mathsf{PP}^k$) formulas, subject to the Max-3-SAT hypothesis. We provide two counterpoints to these findings.
+  First, we take into account the recent falsification of the Max-3-SAT hypothesis. Leveraging new algorithms for finding hypercliques, we show that not only is the hypothesis used by Nakamura and Uezato false, but in fact their conclusion is false as well. Specifically, we obtain for each $k\ge 3$ an algorithm with running time $2^{O(|φ|)}m^{k-\varepsilon}$ for all of $\mathsf{FO}^k$. For $\mathsf{PP}^k$ we improve this to also have a linear dependence on $|φ|$.
+  Second, we argue that Nakamura and Uezato's approach of considering fragments that contain $\mathsf{PP}^k$ neglects interesting families where even larger algorithmic improvements are possible. To this end we consider $\mathsf{FO}^k_{\mathtt{UQ}}$, a fragment obtained via a natural syntactic restriction on the order of re-quantification. We observe that $\mathsf{FO}^k_{\mathtt{UQ}}$ formulas are general enough to capture many important applications, but can be model-checked in time $O(m^{k-1}|φ|)$. More importantly, we use this fragment to make a tight connection with fine-grained parameterized complexity: we show that the existential fragment of $\mathsf{FO}^k$ (or $\mathsf{FO}^k_{\mathtt{UQ}}$) can be model-checked in time $m^{k-1-\varepsilon}|φ|^{O(1)}$ if and only if the Treewidth-SETH is false.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ In-Place Weight-Space Surgery for Learned Cardinality Estimators Under Long-Tail Errors and Data Drift 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19953v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19953v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Kaixin Zhang, Songyang Xu, Jiejun Sheng, Yingze Li, Yu Yan, Qiushi Zhang, Hongzhi Wang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19953v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Deployed learned cardinality estimators suffer from severe static long-tail Q-errors and distribution shift under data updates. Gradient-based continual learning perturbs shared representations and triggers costly join-order regressions, whereas full retraining is slow and language-model editors break causal masks and multi-table joins. We propose an in-place weight-space surgery framework that repairs query-driven (QD) and star-join autoregressive data-driven (DD) estimators with zero gradient-descent iterations, zero added parameters, and no inference overhead. The framework combines automatic computational-graph introspection with a memory-bounded differentiable star-join contraction (1.44 GiB vs. over 73.1 GiB for naive autograd), solves mask-preserving multi-layer updates in the dual tangent space via re-linearized functional Schur-complement generalized cross-validation, and enforces physical plan safety through a four-gate sandbox with validation ray calibration. Across 7 architectures and 23 static and multi-ratio drift snapshots on STATS and 36.2M-row IMDB, our method wins or ties on 93.5% of tasks against warm baselines (89.5% to 98.0% against continual-learning and model-editing baselines), achieves the fastest DuckDB 2.0.1 SQL execution time, and runs 15.4x to 49.5x faster than QD retraining (17.9x warm and 10.7x cold-start faster than IMDB DD retraining) while supporting zero-API cached replay.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ XML-Streamability is Undecidable 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.19827v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.19827v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Bartosz Jan Bednarczyk
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.19827v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>We study languages T of finite, ordered, unranked trees through their XML encodings: each tree is written as the word of its opening and closing tags in depth-first order, and xml(T) collects the encodings of trees in T. We call T XML-streamable if some finite word automaton accepts, among the encodings of all trees, exactly those in xml(T). We show that XML-streamability is undecidable for regular tree languages, even for those given by DTDs (Document Type Definitions). This answers a question of Segoufin and Sirangelo (ICDT 2007).</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>15 pages plus references and a 22-page optional appendix, mostly for the reader's convenience; 5 figures. A Lean 4 formalisation of the results will be archived on Lax (https://laxarchive.org)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ EpiCastBench: A Unified <span class="highlight-title">Benchmark</span> for Multivariate Epidemic Forecasting 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2605.11598v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2605.11598v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Madhurima Panja, Danny D'Agostino, Huitao Li, Tanujit Chakraborty, Nan Liu
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2605.11598v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Reliable epidemic forecasting is essential for public health decision-making, yet systematic comparisons of forecasting methods remain challenging due to the limited availability of standardized benchmarks spanning diverse infectious diseases, geographical settings, and epidemic dynamics. To address this gap, we introduce EpiCastBench, a comprehensive benchmark comprising 40 publicly available multivariate epidemic incidence datasets covering eight infectious diseases. EpiCastBench establishes standardized preprocessing and evaluation protocols across short-, medium-, and long-term forecasting horizons and supports three complementary forecasting tasks: (i) temporal point forecasting, comparing 20 statistical, machine learning, deep learning, and pretrained foundation models; (ii) temporal probabilistic forecasting, evaluating 13 approaches in terms of distributional accuracy, calibration, and prediction interval quality; and (iii) spatiotemporal forecasting, comparing five statistical and graph-based spatial models with temporal approaches on geographically referenced datasets. Using complementary evaluation metrics and statistical comparisons, we investigate the relative effectiveness of forecasting methods across diverse epidemic settings. Our findings reveal that pretrained models generally achieve favourable aggregate performance in temporal forecasting, although their relative advantages depend on the evaluation metric and forecasting horizon. The probabilistic evaluation further reveals that strong distributional performance does not necessarily imply well-calibrated prediction intervals, while the spatiotemporal benchmarking indicates that explicit modelling of spatial dependencies does not consistently outperform the leading temporal models.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ PDG: A Power-Decoupled Graph Index for High-Dimensional Approximate Reverse $k$-Nearest Neighbor Search 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.12994v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.12994v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Siyuan Liang, Zhiqiu Zou, Rong-Hua Li, Qiangqiang Dai, Hongchao Qin, Guoren Wang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.12994v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Reverse $k$-nearest neighbor (R$k$NN) search identifies all database vectors that include a query vector $q$ among their $k$ nearest neighbors. Existing high-dimensional approximate R$k$NN approaches either rely on indirect original-space filtering with costly online verification, or materialize bulky reverse-neighbor lists that inflate memory overhead and hinder general deletions. In this paper, we study metric-topology decoupling for varying-$k$ approximate R$k$NN search, navigating a single $k$-independent original-space proximity graph directly by power distance. Our analysis of exact $k$-NN power-distance fields reveals a shared radial-contraction structure across all supported $k$ together with a conditional $k$-invariant navigation residual bound, motivating topology reuse across arbitrary query ranks. Guided by asymmetric cross-scale candidate coverage, we further pool transposed reverse candidates before monotonic relative neighborhood pruning to preserve escape links toward remote large-radius answers. Building on these ideas, we present PDG, a compact single-graph index that pairs this reverse-before-prune graph with Bounded Monotonic Radius Compression (BMRC) for lightweight radius decoding without storing uncompressed radius tables. By eliminating materialized reverse lists, PDG also supports sequential interleaved insertions and logical deletions through local radius refreshes. Empirical evaluations on large-scale high-dimensional benchmarks demonstrate that PDG achieves higher query throughput across fixed and varying-$k$ workloads with a substantially smaller auxiliary memory footprint, accurate dynamic maintenance, and strong scalability compared with state-of-the-art methods.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>14 pages, 11 figures. Updated with reverse-before-prune graph construction, refreshed Exp-1 to Exp-6 results, unified running example and figures, and BigANN 2M-10M scalability experiments (Exp-7)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
