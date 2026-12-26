@@ -1,0 +1,584 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ GO-KGC: A Family of Compact Open LLMs for <span class="highlight-title">Knowledge Graph</span> Extraction from Text <span class="chip">ESWC 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31092v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31092v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Fina Polat, Ilaria Tiddi, Paul Groth
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31092v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Extracting knowledge from text is central to building and maintaining knowledge graphs. This requires a number of steps ranging from relation extraction to entity linking. However, extraction is challenging in practice because: (1) existing methods can be difficult to use, and usually cover only part of the task, leaving out, for example entity typing or entity linking; (2) many models are tied to a fixed schema; and (3) using frontier LLMs, while flexible, has issues in terms of costs and privacy. To address these challenges, we present GO-KGC, a family of compact open knowledge extraction models and a corresponding pipeline for their usage. GO-KGC can run locally, requiring only 8 GB of memory for the smallest model variant. Importantly, GO-KGC performs the entire knowledge extraction task including entity linking. Additionally, GO-KGC can be used with any input ontology allowing it to be used in different domains. We release the fine-tuned models (8B, 14B, 32B parameters) both full-precision and quantized, the corresponding pipeline, and the GO-KGC dataset. The dataset is an enriched version of the OSKGC dataset containing 10,171 texts with 19,763 triples that are anchored to text along with curated entity links to DBpedia, Wikipedia, and Wikidata. The models reach state-of-the-art performance. For example, on multi-sentence documents, the 4-bit 8B model achieves 87.5 F1 on triple extraction beating the best performing frontier model, Gemini 4 Neon, by 4.9 points.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>This work has been submitted to the Resources Track of the 24th European Semantic Web Conference (ESWC 2027)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Decision Certificates Without a Shared Snapshot: Budgeted Evidence <span class="highlight-title">Planning</span> for Tool-Using Agents 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31172v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31172v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        K. Bhargavi, Muralidhar Kurni
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31172v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Tool-using agents often face a decision after reading independent systems at different times. When those systems expose only aggregates, the agent must decide which additional counts to request and when the available evidence cannot justify a verdict. We introduce a certificate for threshold rules over a matched roster and an evidence planner with a fixed observation budget. Two local revision fences bound the observation window at each source. A dynamic program computes the strongest bounds the verifier could obtain by refining selected group counts optimistically. If even those bounds cannot settle the threshold, the agent can abstain without losing a verdict the interval verifier could issue within budget. Across 6,435 procurement and county replay scenarios, adding this stopping rule to a greedy observation policy preserved its verdict on every task. At a budget of four, the rule reduced additional group requests by 26.8% in procurement and 37.9% in the county replay. Every issued verdict agreed with the reference. Controlled PostgreSQL and SQLite fixtures demonstrate independent checks of two decisions using only the source-wide and requested group receipts. We release the planner, replay fixtures, and verifiers.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>12 pages, 5 figures, 4 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Tell me about your data Data profiling with EDaM 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.30466v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.30466v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Lina Razouk, Valerie Restat, Kevin Kramer, Uta Störl, Meike Klettke
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.30466v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Data profiles have been developed to provide an abstract overview of the characteristics of datasets. In our tool EDaM (Extracting Data Metadata), we combine the calculation of statistical metrics, data type information, syntactical patterns, and semantic information. By integrating these aspects, we can not only uncover the data characteristics of specific single datasets but also pairwise compare two different datasets. Our tool has a wide variety of applications: the profiles for single datasets can be used for data exploration and to detect hidden patterns in the data. The pairwise data profile comparison can be used in data matching to find similar data and to monitor data changes in data engineering workflows.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ From Search Knobs to Workload Depth: Workload-Calibrated ANNS Evaluation for Cross-Modal Retrieval 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.30078v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.30078v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Hyojeong Yun, Hyunjoon Kim, Wook-Shin Han
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.30078v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Approximate Nearest Neighbor Search (ANNS) benchmarks commonly compare indexes at fixed small retrieval depths such as K=10 or K=100. This convention can misrepresent cross-modal candidate generation, where the first-stage index must retrieve a candidate pool large enough to include task positives for a downstream reranker. We show that this depth is a workload property rather than a benchmark constant: on image-text workloads, the exact embedding depth needed for semantic coverage can range from hundreds to hundreds of thousands of candidates. We present a workload-calibrated experimental analysis of ANNS indexes in this large-K regime. We distinguish semantic coverage depth, which measures how deep exact embedding search must retrieve to include task positives at a target coverage level, from reranker-effective depths, which identify representative measured depths with near-optimal downstream utility. Using these depths, we re-evaluate representative raw-distance graph, out-of-distribution (OOD)-specialized graph, graph-quantization hybrid, partition-based, and scan-like methods under both KNN-Recall@K and task-level Target-Hit@K. Our results show that ANNS leaderboards are depth-dependent. Graph-quantization hybrids such as SymphonyQG are strong at shallow and moderate depths, but workload-calibrated depths expose different winners depending on the dataset, depth, and accuracy objective. Representative latency breakdowns explain this shift: raw graph search increasingly exposes frontier and visited-state costs, compressed graph search reduces scoring cost while retaining traversal overhead, and partition-based methods can benefit from contiguous scoring over selected partitions. These findings support depth-aware ANNS evaluation: measure semantic coverage and reranker utility, specify the accuracy objective, and compare routing and scoring implementations at the resulting depths.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>42 pages, 28 figures</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Text2EER: Evaluating Structural Recovery and EER Modeling Correctness 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31621v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31621v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Ali Ansari, Eduard Dragut
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31621v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Natural-language-to-Enhanced Entity-Relationship (EER) systems must both recover schema-relevant information from text and represent that information correctly using EER constructs. Existing evaluations largely conflate these two sources of error. We introduce Text2EER, a diagnostic benchmark that evaluates them separately through structural recovery and EER modeling correctness. Text2EER includes 917 schemas with controlled wording variants and 54 independently authored instructional texts, and introduces EER Rule Compliance (EER-RC), which measures whether EER properties such as keys, cardinalities, participation constraints, weak entities, and higher-order relationships are represented correctly. Across six LLMs, strong structural recovery does not imply correct EER modeling: on the independently authored texts, schema-element recovery, measured by node F1, exceeds EER-RC by 0.19-0.38 across models. To investigate this gap, we introduce Fact-Extraction -> Verify (FEV), which first makes recovered schema facts explicit and then verifies and refines the resulting EER graph. FEV improves EER-RC for all six models on the independently authored texts, with comparatively small changes in structural recovery. Much of this improvement arises from making recovered facts explicit rather than from subsequent refinement. However, verification remains limited by fact recovery: the EER properties identified from extracted facts match those identified from the gold design for only 42.6% of generated schemas. Together, Text2EER and FEV provide a diagnostic evaluation framework for distinguishing failures in fact recovery from errors in EER modeling. These results suggest that text-to-EER generation may benefit from explicit intermediate representations rather than being treated solely as an end-to-end text-to-schema mapping.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Tracing Semantic Table Annotations at Scale with MammoTab 2026 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31350v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31350v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Marco Cremaschi
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31350v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>We present MammoTab 2026 (v3.0 alpha), a dataset of 1,640,075 English Wikipedia tables for semantic table interpretation. Its annotations link 43,244,466 cells to Wikidata entities, assign classes to 1,903,853 columns and specify Wikidata properties for 524,932 ordered pairs of columns. The dataset contains 1.67 times as many tables as the 2022 edition and 1.95 times as many as the 2025 edition. Earlier editions relied on Wikipedia links spanning entire cells to identify entities. The 2026 edition also uses repeated mentions and column context to resolve unlinked or ambiguous names. Each table record includes the cell text, retained links, entity resolution decisions and direct type information. We used these records to examine whether agreement with Wikipedia and Wikidata is sufficient to establish semantic correctness. In a retrospective experiment, we masked Wikipedia links on validation pages. Using other occurrences of the same name, we predicted entities for 34.83% of eligible repeated mentions. Of these predictions, 99.94% matched the hidden entities and all coincided with direct title lookup. In a separate AI-assisted review, we judged 46 of 301 previously flagged property assignments incompatible with the roles of the columns, even though Wikidata supported each property for a majority of eligible entity pairs. MammoTab thus enables researchers to examine where annotations agree with the source data yet misrepresent the table's meaning. Estimating accuracy across the dataset requires independent human assessment.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>33 pages, 6 figures, 14 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ PG-SB: <span class="highlight-title">Benchmark</span>ing Schema Discovery for Property Graphs <span class="chip">SIGMOD 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31027v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31027v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Sophia Sideri, Georgia Troullinou, Elisjana Ymeralli, Vasilis Efthymiou, Themis Palpanas, Dimitris Plexousakis, Haridimos Kondylakis
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31027v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Property Graphs (PGs) enable flexible and evolving data modeling, but the absence of explicit schemas hinders data management. Despite recent advances, the field lacks a shared evaluation target and a standardized benchmark for reproducible evaluation. Primarily targeting GQL graph types with key-label-set typing, we introduce PG-SB, a benchmark-oriented specification of the discovery task: a fixed target language, input-relative validity conditions, and an explicit convention that selects one reference among the many valid schemas of a graph. PG-SB unifies ten heterogeneous real and synthetic datasets with systematically constructed reference schemas, a configurable perturbation framework, and a multi-metric evaluation suite, enabling controlled stress-testing across nine structural and semantic choke points. Our study reveals that no method is universally best: label-driven approaches excel on clean, fully labeled graphs but degrade sharply under missing labels and synonymy, whereas structure-aware methods remain more robust yet underperform on edge-type inference. Moreover, high F1 scores can coexist with inaccurate schemas, underlining the need for schema-level metrics. By relating failures to the conditions that cause them, PG-SB helps explain why methods fail and establishes a reproducible foundation for systematic progress in PG schema discovery.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>28 pages. Accepted for publication in the Proceedings of the ACM on Management of Data (SIGMOD 2027)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ pricu: a Python interface to harmonized intensive care data 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31738v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31738v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Manuel Burger, Gunnar Rätsch
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31738v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo datasets, with data import, cohort filtering, per-stay time series and event export. We validated pricu against ricu 0.6.3 on the same raw data. The validation revealed defects in ricu, which we corrected in the reference. Against the corrected reference, 1,878 of 1,882 pairs of concept and data source met the predefined agreement criteria, with the remaining differences explained. With eight threads, pricu ran 1.9 to 20 times faster.
+  pricu is written in Python (version 3.11 or later) and released under the GNU General Public License, version 3. Source code: https://github.com/ratschlab/pricu; archived release: https://doi.org/10.5281/zenodo.24970393; installation: pip install pricu; documentation: https://pricu.readthedocs.io.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>20 pages, 1 figure; supplementary material (8 tables, 4 figures) included. Reproduction code and results: https://github.com/ratschlab/pricu-paper</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Spatiotemporal cultural scenes indicators for the United States from Google Places data 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31687v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31687v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Gustavo H. Santos, Daniel Silver, Terry Clark, Thiago H. Silva
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31687v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Point-of-interest (POI) data from location-based platforms are widely used to study cities but typically describe amenities rather than their cultural meanings. Scenes Theory provides a sociologically grounded framework for representing places through fifteen cultural dimensions, yet large-scale longitudinal implementations remain limited. We release annual Scenes profiles for all 50 U.S. states and the District of Columbia from 2015 to 2021. Previously established Yelp-based Scenes scores are transferred to 4.9 million Google Places venues through semantic mapping, and 658.6 million reviews are used to estimate venue activity periods. Venue-level Scenes vectors are aggregated into H3 cells at resolutions 6, 7, and 8, ZIP Code Tabulation Areas, and Census tracts. Each geography-year record includes fifteen Scenes dimensions plus venue and category counts. The release also provides the Google Places category-to-Scenes mapping, processing code, and a synthetic sample. Technical validation assesses geographic coverage, temporal stability, spatial-resolution sensitivity, and sensitivity to the choice of embedding model.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ ReFine: Reuse Framework for Private Interactive Decision Support Exploration <span class="chip">SIGMOD 2027</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31669v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31669v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Nada Lahjouji, Shufan Zhang, Xi He, Sharad Mehrotra
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31669v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Complex decision support queries compare multiple aggregate statistics over sensitive data against thresholds using AND/OR operators. Accuracy-first differential privacy provides a framework that offers provable accuracy guarantees for these complex queries, such as bounds on false negative or false positive rates, while ensuring data privacy of individuals in the data. However, existing work treats each query independently. In practice, analysts work interactively, refining a sequence of related queries; answered independently, each refinement pays its full privacy cost, and the budget is exhausted after only a few queries. We present ReFine, a framework that makes accuracy-first decision support interactive: it reuses cached results from prior queries to answer related ones at reduced or zero additional privacy cost, with formal proofs that the false negative and false positive guarantees propagate under each type of refinement. When a request exceeds the remaining budget, ReFine negotiates the closest achievable bounds rather than denying the query. On three real-world datasets, ReFine reduces cumulative privacy cost by 64% to 83% and completes up to 3.6x more queries per session, with sub-millisecond overhead and no guarantee violations on admitted queries.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Extended version of the paper to appear in PACMMOD Vol. 5, No. 1 (SIGMOD 2027). 25 pages, 9 figures</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Policy-Constrained Query Placement at the Edge: A Catalog Architecture, Complexity Analysis, and Latency Trade-Offs 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.31443v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.31443v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Denys Tsomenko, Taras Panchenko
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.31443v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Edge databases must coordinate replica freshness, consistency requirements, and governance restrictions despite intermittent connectivity. This study specifies an Edge-Aware Database Management System (EA-DBMS) architecture centered on the Policy-Aware Distributed Edge Catalog (PADEC). Its architectural novelty within the reviewed literature is a shared metadata interface connecting these constraints to operator placement, local transaction admission, and reintegration. This design provides a basis for keeping permitted operations local during outages and combining authorized results across sites under explicit contracts. A worked example demonstrates how joint filtering rejects prohibited and stale candidates. The analysis formalizes policy-constrained operator placement and distinguishes NP-hard general cases from three subclasses admitting polynomial-time exact solutions. A reproducible analytical evaluation derives conditional latency trade-offs from published measurements, documented proxies, and explicit assumptions. At a 10 ms proxy catalog cost, local reads benefit in one of four paired network scenarios at the low end of the published execution-time range. Under baseline assumptions, reductive aggregation becomes beneficial above approximately 401 kB per window at a reduction factor of 0.189. In the modeled mixture, global coordination reduces the mean-latency advantage. The design targets industrial telemetry, disconnected local processing, and data-residency-constrained analytics, with catalog lookup cost and matched edge-cloud execution times as priorities for empirical evaluation.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Published in Future Internet. The full journal reference and DOI are provided below</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Matrix query languages for graph analytics 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.30531v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.30531v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Ashkey Elizabeth Bince, Robert Brijder
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.30531v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Data scientists often rely on operations from linear algebra to analyze large graphs. In order to provide scalable and principled data management systems that natively support linear algebra, a theory is needed that does the heavy lifting under the hood, akin to what relational algebra does for SQL in relational databases. The formal language for-MATLANG, which is an extension of a basic formal language MATLANG has been proposed as a candidate for such a theory. The expressive power of for-MATLANG is significant, mainly because the order of the rows and columns of matrices is exposed. For graph analytics, however, this order is irrelevant since queries should not depend on the ordering of the vertices used in constructing the adjacency matrix.
+  We instead extend MATLANG with an order-independent looping construct that is directly inspired by Chandra's looping, and show that this language can express matrix inversion, determinant, and rank---resolving in this way a question from the literature. We next carry over the nondeterministic witness operator introduced by Vianu and Abiteboul in first-order logic to the setting of matrices. We show that this further increases the expressive power while still being both order-independent and less expressive than for-MATLANG. Finally, we provide empirical evidence that this gap in expressive power can be leveraged for query optimization, supporting in this way another conjecture from the literature.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>27 pages, 2 figures</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Fitting Conjunctive Queries under Bag Semantics 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.30514v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.30514v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Pablo Barceló, Matthias Lanzinger, Miguel Romero
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.30514v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>The fitting problem for database queries is a fundamental reverse engineering task: it asks whether given data examples can be explained by a query. This problem has been studied extensively for conjunctive queries (CQs) under set semantics, whereas the case of bag semantics remains much less understood. In this paper, we systematically study CQ-fitting under bag semantics, where examples specify the desired output multiplicities. We show that CQ-fitting is coNEXPTIME-complete when output multiplicities are encoded in unary and coN2EXPTIME-complete when they are encoded in binary. Thus, unary encoding preserves the complexity of the problem under set semantics, whereas binary encoding incurs an additional exponential. These results hold regardless of whether the input relations are sets (bag-set semantics) or bags (bag-bag semantics). We also study the size of fitting CQs when one exists. Finally, we consider the fitting problem for unions of CQs (UCQs) and show that its complexity remains the same as in the CQ case.
+  Central to our approach is the homomorphism-count realizability problem: given relational structures $B_1,\dots,B_n$ and counts $k_1,\dots,k_n$, decide whether there exists a relational structure $A$ such that the number of homomorphisms from $A$ to $B_i$ is exactly $k_i$ for every $i$. We characterize realizability in terms of induced substructures of suitable direct products and establish tight complexity bounds for both unary and binary encodings of the counts.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.10198v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.10198v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.10198v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Semantic AISQL queries are increasingly used to analyze mltimodal data at scale by combining relational operators with semantic operators, in which semantic operators send requests to large language model (LLM) endpoints. As a result, in semantic queries, model inference dominate the execution cost, especially when a plan repeats requests or evaluates inputs that later operators discard. We present SWAN-AISQL, a query engine built as a DuckDB extension. At planning time, the optimizer uses semijoin reduction, limit pushdown, and semantic filter pull-up to restrict inference to rows that survive relational operations. At execution time, AIMaps evaluate each semantic operator once per distinct input and share its answer across rows. For semantic joins, a factorized representation lets the engine use these shared answers to prune candidate matches before materializing joined tuples and also limiting intermediate growth after semantic filter pull-up. The engine orders predicates at runtime based on evaluation cost, learned selectivity, and the number of rows that can reuse each answer. For the requests that remain, it schedules those with common prompt prefixes to take advantage of provider-side caching. In an evaluation of six AISQL systems across five workloads from three benchmarks, SWAN-AISQL ranks among the top two for answer quality on four workloads. SWAN-AISQL achieves the lowest average query latency on three of the five workloads. On the remaining two, MOVIE and ECOMM, it achieves the highest answer quality and ranks second in average query latency. On SWANBench 2.0, speedups in average query latency range from 1.3x over BlendSQL to 6.2x over PLOP-DP. On HybridBench, SWAN-AISQL uses PLOP-DP's semantic prompt templates and matches its answer quality with 17.5% fewer requests, 22.2% lower inference cost, and 17.8% lower average query latency.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Bolo: A Verified Model Hub with Ready-to-Run Inference Programs for Agents and Humans 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2608.20525v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2608.20525v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yunqi Li, Yongjoo Park
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2608.20525v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Both AI agents and human engineers can greatly benefit from the ability to use any public machine learning model. Unfortunately, most public models, including those on Hugging Face, are not usable out of the box, and manually writing inference programs does not scale because failures follow diverse, model-specific patterns. Even worse, existing coding agents often produce faulty or misleading inference programs that run successfully yet silently behave differently than intended. Addressing this requires more sophisticated, model-specific verification strategy that can identify the ways those generated programs deviate from user intentions. To this end, we introduce Bolo, a large-scale model hub for constructing and verifying model inference programs. Bolo verifies each generated program at two levels: behavioral checks that test whether outputs are valid for the model's task, and content-level verification that checks the implementation. Across five model-dependent tasks, agents using Bolo achieve higher-quality outputs than agents with direct Hugging Face access while reducing LLM cost by up to 26%. On 8,570 most widely downloaded Hugging Face models, Bolo covers 65.2%, compared with 41.6% for Hugging Face Transformers pipeline API, including 1,195 models outside its support. Finally, among 2,019 programs passing behavioral checks, Bolo's content-level verification judges 88.6% clean, compared with 57.2% for a binary LLM judge. Qualitative case studies further demonstrate that Bolo avoids unsupported rejections while identifying genuine implementation issues that output checks alone cannot detect.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>26 pages, 7 figures, 1 table</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Neuro-Relational Programs: Unifying Queries and Neural Computation over Structured Data <span class="chip">PODS 2026</span>
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2606.11946v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2606.11946v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Arie Soeteman, Balder ten Cate, Maurice Funk, Benny Kimelfeld, Carsten Lutz, Moritz Schönherr
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2606.11946v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>The conventional approach to deep learning over relational databases applies neural models, such as Graph Neural Networks (GNNs), to a graph representation of the database. Recent approaches instead operate on databases directly, associating tuples with embeddings and extending query mechanisms to jointly process embeddings and relational content. Inspired by these developments, we introduce Neuro-Relational Programs (NRPs), a declarative query language for relational databases whose facts carry numeric vector embeddings. NRPs extend Datalog-style rules with operations that combine, aggregate, and transform embeddings, thereby interleaving relational reasoning and learnable neural components within a single formalism. This yields a general approach to neural computation over relational data: an NRP can be read both as a query plan with trainable components and as a neural architecture with relational structure built in.
+  Natural syntactic fragments of NRPs recover existing architectures and query formalisms. Zero-ary NRPs correspond to non-adaptive query algorithms; monadic NRPs generalize GNN-style message passing and precisely capture Deep Homomorphism Networks, a connection that we extend to frontier-guarded NRPs over databases with row-ids. We characterize the expressive power of unrestricted NRPs with ReLU-FFN transformations by FOCQ, an extension of first-order logic with counting interpreted over real-weighted structures, yielding a precise connection with uniform TC$^0$ over ordered databases. Together, these results establish NRPs as a broad declarative framework for querying and neural computation over relational data.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>55 pages; Accepted at PODS 2026</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Cost-Gated Semantic Query Plan Arbitration and Data-Model-Invariant Five-Mode MCP Decision Dispatch Across Relational, Columnar, and Graph Databases 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.07061v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.07061v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Madhulatha Mandarapu, Sandeep Kunkunuru
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.07061v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Database systems repeatedly evaluate decisions over dynamic candidate sets---arbitrating physical query plans under stale statistics, triaging subgraphs, or dispatching schema-compiled MCP tools. Fixed-head classifiers require retraining when options change, whereas naive language-model prompting suffers position bias, miscalibration, and high OLTP latency. Across pre-registered hypotheses (H1--H4) and controls (NC1--NC4), we falsify letter binding ([A]--[F]) in Shoonya-Decision ($312.1\mathrm{M}$ and $1,065.1\mathrm{M}$), stalling at $40.83\%$ accuracy and $60.00\%$ flip rate on Samyama-KG-Decision-Bench-120. Batched Choice-Verify Margin Scoring and AdvKD yield $0.00\%$ flip rate, $67.50\%$ LoRA accuracy ($3.33\,μ\mathrm{s}$ switch), $66.67\%$ standalone accuracy ($\mathrm{ECE}=0.0823$, $100.0\%$ [ABSTAIN] recall), and $+22.92$ points on unseen options. On Samyama-DBPlan-Bench-100, cost gating ($5.0\,\mathrm{ms}$) prevents $338\times$ OLTP slowdowns (NC3), delivering $87.0\%$--$89.0\%$ accuracy, $0$ leaks (NC4), and $9.65\times$ online ($97.18\times$ pinned) speedups. Across five MCP modes and $2,311$ live queries on SQLite (Spider), DuckDB (TPC-H), and samyama-graph, Virtual Semantic Graph lifting plus dynamic cross-encoders (MiniLM-L6) reach $82.55\%$ on Spider's $70.54\%$ affirmative fragment in $5.55\,\mathrm{ms}$ ($577\times$ faster than DAIL-SQL GPT-4), retain $80.00\%$--$91.00\%$ under federation (vs. $0.00\%$--$3.33\%$ for fixed heads), and power cascades ($76.98\%$ Spider, $84.18\%$ DuckDB) over specialized engines ($55.50\times$ DuckDB; $1.50\times$--$62.59\times$ samyama-graph speedups).</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>17 pages, 5 figures, 6 tables. v2 adds data-model-invariant 5-mode Schema-Compiled MCP dispatch, Virtual Semantic Graph DDL Lifting, runtime federation, and 3-engine crossover across 2,311 live SQLite/Spider, DuckDB/TPC-H, and Samyama-Graph queries. Open weights & benchmarks (Apache-2.0): https://huggingface.co/VaidhyaMegha/Shoonya</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
