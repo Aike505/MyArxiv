@@ -1,0 +1,332 @@
+<article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ FlowBD-R1: <span class="highlight-title">Ontology</span>-guided evidence retrieval for redox flow-battery research 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.42468v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.42468v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Xiangru Wang, Xuan Zhou, Runfa Zhao, Chunming Xu, Tianhang Zhou
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.42468v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable. We developed FlowBD-R1, a retrieval-augmented generation (RAG) system that combines a source-linked, ontology-guided knowledge graph with hybrid text retrieval and rule-based screening of graph evidence. We tested FlowBD-R1, text-only hybrid RAG and a language model alone on 70 questions used during development and 20 held-out adversarial questions, with two responses per question and setting. Automated rubric-based pass rates were 168/180 (93.3%), 155/180 (86.1%) and 152/180 (84.4%), respectively. On the held-out subset, the two retrieval settings passed 36/40 and 30/40 responses (paired permutation p=0.125). Three domain experts rated the 90 first-round FlowBD-R1 answers with reference key points; mean scores for scientific accuracy, completeness and practical utility were 3.89, 4.44 and 3.96 out of 5. All 1,084 response-reference-number pairs resolved to retrieved documents. In an iron-chromium electrode case, researchers selected and tested a literature-informed precursor route at 900-1100 $^{\circ}$C. The 1000 $^{\circ}$C sample had the highest energy efficiency in the temperature comparison, while efficiency declined in the separate 300-cycle record. The retrieval log allows researchers to inspect evidence and screening decisions before evaluating an answer; the effects of individual system components and of retrieval on experimental decisions remain unmeasured.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>30 pages, 5 figures, 2 tables; includes Supporting Information (8 figures)</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ Small Vectors, Lost Meaning: Why Embedding Compression Reverses Fine-Grained Decisions that <span class="highlight-title">Benchmark</span>s Miss 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.43014v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.43014v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Muhammad Imran, Tayyab Rasheed, Carlos Gómez-Rodríguez
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.43014v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Embedding indexes are shrunk by truncation and quantization, justified by small benchmark losses. We ask whether benchmarks hide damage to fine-grained meaning. We score minimal pairs for negation, exclusion, negation scope, numbers and antonyms next to identically scored coarse controls, under 57 compression settings for ten open and commercial encoders. Binary codes keep 97% of benchmark performance yet reverse (flip) 30% of query--document negation decisions, against at most 7% on controls, while accuracy barely moves. One in eight answers of a retrieval-augmented LLM changes too. Fine-grained decisions are based on margins 10--100 times smaller than coarse ones. The geometry of the codes explains which decisions flip: sign codes measure angles, shrinking the gaps between moderately similar texts such as queries and documents, while scalar codes round away differences that near-identical texts do not share. Without fitting any parameters to observed flip rates, these models predict flips from full-precision vectors alone (r=0.995 over 648 conditions) and account for nearly all of the query--document excess; negation itself adds little. Negation fine-tuning protects decisions at a cost in general retrieval quality; shallow int8 rescoring removes most of the loss. We release the test sets and a tool that predicts flips before compression, and recommend reporting flip rates whenever embeddings are compressed.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ DriveMem: Graph Memory for Experience-Guided Trajectory Selection in Autonomous Driving 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.42869v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.42869v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Haipeng Liu, Ben Lu, Huimin Wang, Yiming Shu, Pei Liu, Bihao Cui, Teng Zhang, Kun Zhan, Jun Ma
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.42869v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Autonomous driving planners often generate multiple plausible trajectory proposals for the same scene. The challenge is to select the safest and most effective proposal when these candidates lead to different driving outcomes. We introduce DriveMem, a graph-memory framework for experience-guided selection from multimodal trajectory proposals. During offline candidate evaluation, DriveMem evaluates the selected trajectory and its alternatives. Successful selections and improved alternatives are organized into prototypes indexed by observable driving conditions and linked to their trajectory records. At inference time, a bounded, rarity-aware memory retrieves related prototypes, while a residual critic combines retrieved trajectory features with planner and scene features to predict each candidate's score change relative to the original choice. A risk gate switches candidates only when the predicted aggregate gain exceeds a calibrated threshold, and the predicted safety-score decreases remain within a specified tolerance. DriveMem achieves 91.6 PDMS on NAVSIM v1, 88.1 EPDMS on NAVSIM v2, and 24.67 combined EPDMS on NAVHARD. It also achieves the lowest reported displacement error at both 3s and 5s on the validation and test splits of WOD-E2E. These results show that offline-evaluated experience can improve selection among multimodal trajectory proposals without retraining the base planner or generating trajectories outside its candidate set.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ The Shape of Robustness: Understanding and Mitigating Corpus Poisoning Through Embedding Geometry 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.42831v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.42831v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Matan Ben-Tov, Yoray Herzberg, Mahmood Sharif
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.42831v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Dense text embeddings underpin retrieval applications from semantic search to Retrieval-Augmented Generation (RAG). Such systems are vulnerable to corpus poisoning, where adversaries insert malicious passages crafted to rank highly for many target queries. Susceptibility to corpus poisoning varies substantially across retrievers, yet its causes remain poorly understood. Additionally, existing defenses are typically post-hoc retrieval transformations that add query latency and alter the retrieval pipeline. In this work, we connect corpus-poisoning susceptibility to the geometry of retriever embedding spaces, and leverage our insights to design a training-time defense that reshapes those spaces for robustness. First, we comprehensively study 40 retrievers, finding that robust embedding spaces typically exhibit low intrinsic dimensionality, high uniformity, and low hubness. Second, we propose HEART, a modified contrastive fine-tuning defense that reshapes embedding geometry toward these three properties. HEART incurs no deployment costs beyond those of adopting a new retriever, and causes only negligible harm to benign performance. We find HEART effective against diverse, potent attacks--including adaptive ones--substantially reducing the success of every attack we evaluate, both in isolation and on an end-to-end RAG pipeline. HEART also consistently outperforms existing defenses and relevant methods we repurpose as defenses. Overall, our work shows that embedding geometry is a practical avenue for studying and building more robust retrievers.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ SAGE-I: Salience-Aware, Geometry-Free Compression of Multi-Vector Document Indexes 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.42790v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.42790v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Souhil Ouchene, Bilal Faye, Mustapha Lebbah, Hanane Azzag, Selma Khebbache
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.42790v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Late-interaction vision-language retrievers such as ColPali achieve strong visual document retrieval by representing each page with hundreds of patch-level vectors. This fine-grained representation, however, makes indexing and query-time scoring substantially more expensive, while existing compression methods often rely on backbone fine-tuning or attention-based proxies that are not directly aligned with the retrieval objective. We present SAGE-I, a post-hoc, query-agnostic framework for compressing late-interaction document indexes. SAGE-I consists of two modular components. First, a lightweight salience head is trained on a frozen backbone to predict patch importance distilled from MaxSim attribution, directly targeting the retrieval operation used at inference time. Second, a family of budgeted selection operators uses these salience scores while varying only in how much page geometry they exploit, from local spatial constraints to no geometric information. Across ViDoRe v2 and JinaVDR, SAGE-I reduces pages to a small fixed budget while preserving most of the uncompressed retrieval quality. With 64 vectors per page, our geometry-free operator SAGE retains 96.6% of the uncompressed nDCG@5, compared with 95% for AGC, while requiring no backbone fine-tuning. This reduces index size from 4575 to 256 KB per page (17.9x) and accelerates query-time scoring by 12.5x, with only 68 ms of GPU indexing overhead per page. Experiments on a multimodal RAG deployment further show that the most effective compression operator can depend on the document domain, motivating modular compression rather than a single universal compression strategy.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>Preprint. 15 pages, 8 figures, 11 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                         ☆ SMARTool: Structured Memory-Augmented Retrieval for Realistic Multi-Turn Tool Selection 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.42692v1" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.42692v1" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Guancen Li, Kailong Wang, Ling Shi, Yongxin Zhao
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.42692v1">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large tool libraries require information retrieval (IR) models to narrow tool candidates before LLM processing. In realistic multi-turn tool-use interactions, the current user request may omit evidence needed for the tool call, making accurate tool retrieval depend on whole context. Existing context-retrieval methods are not tailored to multi-turn tool use, while current benchmarks, featuring short histories and easily distinguishable gold tools, make this limitation difficult to detect. We present SMARTool, a context retrieval framework that organizes interaction history into typed, independently selectable records and ranks them by retrieval utility. To make this utility observable, we construct a stress setting that combines long histories with confusable, non-substitutable tools. Our Counterfactual Utility Learning (CUL) uses a frozen teacher to measure each record's effect on target-tool recall and distills this signal into a lightweight selector. SMARTool raises in-domain Recall@10 from 44.46 to 49.58 over query-only retrieval. More notably, under a one-record budget on T1, it achieves 40.74 Recall@10, outperforming the strongest evaluated relevance scorer by 20.56 points averaged across BGE and E5, while also improving two downstream pipelines without retraining.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>9 pages, 4 figures, 2 tables</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ All Explanations are Wrong, But Many Are Useful: Exploring the Rashomon Explanation Set with Large Language Models 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2607.09502v2" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2607.09502v2" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Pan Li
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2607.09502v2">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Explaining machine-learning models is increasingly important for decision-making and consumer trust, yet it is widely believed to come at a cost: existing Explainable AI (XAI) methods suffer from a persistent accuracy-explainability trade-off. We argue that this trade-off is not fundamental, but an artifact of treating explanation and prediction as separate objectives; when properly coupled, they become complementary, so that equipping a model to explain itself improves, rather than degrades, its accuracy. We introduce the Rashomon Explanation paradigm, which builds a set of faithful, prediction-guiding explanations rather than a single one, and prove that this set is generally non-empty and that explanation fidelity bounds the performance of the models it guides. To explore this set, we propose RashomonLLM, an Explanation-Prediction-Reflection agentic workflow that generates explanations in natural language by iteratively aligning them with predictions, and we prove it converges and recovers the full set. Across customer-churn classification, clinical survival regression, and industrial click-through prediction on large-scale live-streaming logs, RashomonLLM significantly outperforms state-of-the-art prediction and XAI baselines on both accuracy and explanation quality, with gains driven by explanation fidelity and robust to distribution shifts, temporal splits, and seeds. Our framework thus advances business performance while laying the groundwork for consumer trust.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ TMGRec: Unifying Transition Pattern Memorization and Generalization in Generative Recommendation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2612.21865v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2612.21865v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yuhao Ke, Hongsen Chen, Jingye Li, Xinbo Chen, Binquan Wu, Boyuan Li, Bin Deng, Xidi Cai, Shaowei Zhang, Qianli Ma
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2612.21865v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Memorizing seen transitions facilitates accurate recommendation and business conversion, while generalization to unseen transitions is crucial to overall performance as they account for the majority of recommendations. However, autoregressive generative recommendation (AGR) models based on semantic IDs (SIDs) suffer from insufficient transition pattern (TP) memorization due to weaker item discrimination, while the prevalence and generally poor prediction performance of unseen transitions call for stronger generalization. To this end, we propose TMGRec, comprising a base model TMGRec-B and a lightweight, plug-and-play collaborative retrieval-augmented recommendation module CRAR. In TMGRec-B, we encode user histories with textual soft tokens and bidirectional attention, then condense them into a global semantic interest via dynamic single-query aggregation and semantic contrastive learning for TP generalization. Guided by this interest, the decoder uses causal attention with recent item SIDs as its conditional prefix to focus on modeling local collaborative transitions for TP memorization. Furthermore, to explicitly leverage collaborative knowledge, CRAR organizes each training sample's semantic interest, target item, and model predictions into a collaborative memory bank. It performs local and global retrieval, expands the candidate space, and adaptively integrates collaborative preferences based on relevance, reliability, and prediction confidence to refine predictions. Through unified modeling of TP memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                        <div class="article-summary-box-inner">
+                                            <span class="chip">comment</span>: <span>13 pages, 13 figures, 8 tables. Code is available at https://anonymous.4open.science/r/AllRec_TMGRec-8C06/</span>
+                                        </div>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ Addressing Missing Data Issue for Diffusion-based Recommendation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2505.12283v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2505.12283v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Wenyu Mao, Zhengyi Yang, Jiancan Wu, Haozhe Liu, Yancheng Yuan, Xiang Wang, Xiangnan He
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2505.12283v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Diffusion models have shown significant potential in generating oracle items that best match user preference with guidance from user historical interaction sequences. However, the quality of guidance is often compromised by unpredictable missing data in observed sequence, leading to suboptimal item generation. Since missing data is uncertain in both occurrence and content, recovering it is impractical and may introduce additional errors. To tackle this challenge, we propose a novel dual-side Thompson sampling-based Diffusion Model (TDM), which simulates extra missing data in the guidance signals and allows diffusion models to handle existing missing data through extrapolation. To preserve user preference evolution in sequences despite extra missing data, we introduce Dual-side Thompson Sampling to implement simulation with two probability models, sampling by exploiting user preference from both item continuity and sequence stability. TDM strategically removes items from sequences based on dual-side Thompson sampling and treats these edited sequences as guidance for diffusion models, enhancing models' robustness to missing data through consistency regularization. Additionally, to enhance the generation efficiency, TDM is implemented under the denoising diffusion implicit models to accelerate the reverse process. Extensive experiments and theoretical analysis validate the effectiveness of TDM in addressing missing data in sequential recommendations.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
+                            <article>
+                                <details class="article-expander">
+                                    <summary class="article-expander-title">
+                                        ♻ ☆ LASAR: Latent Adaptive Semantic Aligned Reasoning for Generative Recommendation 
+                                    </summary>
+                                    <template class="paper-body-template">
+                                    <div class="article-authors">
+                                        <span class="paper-source-links">
+                                            <a class="paper-icon-link arxiv-source" href="http://arxiv.org/abs/2605.10207v3" target="_blank" rel="noopener noreferrer" title="arXiv" aria-label="arXiv"><i class="ri-links-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link pdf-source" href="https://arxiv.org/pdf/2605.10207v3" target="_blank" rel="noopener noreferrer" title="PDF" aria-label="PDF"><i class="ri-file-paper-2-line" aria-hidden="true"></i></a>
+                                            <a class="paper-icon-link alphaxiv-source" hidden target="_blank" rel="noopener noreferrer" title="alphaXiv" aria-label="alphaXiv"><i class="ri-book-open-line" aria-hidden="true"></i></a>
+                                        </span>
+                                        Yiwen Chen, Fuwei Zhang, Zehao Chen, Hehan Li, Jiqing Sun, Xiaohu Ren, Peizhi Xu, Hanmeng Liu, Deqing Wang, Fuzhen Zhuang, Zhao Zhang
+                                    </div>
+                                    <section class="paper-reading" data-arxiv="http://arxiv.org/abs/2605.10207v3">
+                                        <div class="reading-tabs" aria-label="Paper reading mode">
+                                            <button type="button" class="reading-tab" data-reading="abstract" aria-pressed="true">Abstract</button>
+                                            <button type="button" class="reading-tab" data-reading="overview" aria-pressed="false">AI Overview</button>
+                                        </div>
+                                        <div class="article-summary-box-inner reading-abstract">
+                                            <span>Large Language Models (LLMs) achieve strong reasoning through Chain-of-Thought (CoT), yet token-by-token generation is too slow for latency-sensitive recommender systems. Latent reasoning performs multi-step inference in continuous hidden-state space at much lower cost, but bringing it to mainstream Semantic ID (SID) generative recommendation raises three challenges: (1) prior-less SID tokens hinder joint optimization with latent reasoning; (2) continuous trajectories suffer representation drift without intermediate supervision; and (3) a globally fixed reasoning depth is suboptimal across diverse user histories. We propose LASAR (Latent Adaptive Semantic Aligned Reasoning), an SFT-then-RL framework. First, two-stage SFT grounds SID semantics before introducing recurrent latent reasoning, enabling fast convergence. Second, LASAR aligns each latent step with a corresponding CoT segment during SFT and switches to terminal-state alignment during RL, preserving semantic guidance across variable reasoning depths. Third, a Policy Head learns to allocate reasoning steps according to each user history by balancing recommendation rewards against computational cost, reducing average reasoning depth while improving accuracy. Across four real-world datasets, LASAR achieves the strongest overall recommendation performance while adding modest inference overhead and running over 20$\times$ faster than explicit CoT generation.</span>
+                                        </div>
+                                        <div class="reading-overview" hidden>
+                                            <div class="overview-header"><strong>AI Overview</strong><span>Source: alphaXiv</span></div>
+                                            <p class="overview-status" role="status" aria-live="polite"></p>
+                                            <div class="overview-content"></div>
+                                            <button type="button" class="overview-retry" hidden>Retry</button>
+                                        </div>
+                                    </section>
+                                    </template>
+                                </details>
+                            </article>
